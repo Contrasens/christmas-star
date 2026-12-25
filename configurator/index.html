@@ -86,10 +86,9 @@ textarea{width:100%;height:min(52vh,420px);font:14px/1.45 ui-monospace,Menlo,Con
     <fieldset><legend>Star type</legend><div class="row" id="c-type"></div></fieldset>
     <fieldset data-for="ball"><legend>Number of spikes</legend><div class="row" id="c-spikes"></div></fieldset>
     <fieldset data-for="flat"><legend>Number of arms</legend><div class="row" id="c-arms"></div></fieldset>
-    <fieldset data-for="flat"><legend>Shorter arms, counted clockwise from the top</legend><div class="row" id="c-short"></div></fieldset>
+    <fieldset data-for="flat"><legend>Shorter arms, counted clockwise from the cord</legend><div class="row" id="c-short"></div></fieldset>
     <div data-for="flat"><div id="short-size"><label class="lab" for="f-short">Length of the shorter arms <b id="f-short-v"></b></label><input type="range" id="f-short"></div></div>
     <div><label class="lab" for="f-diameter">Diameter <b id="f-diameter-v"></b></label><input type="range" id="f-diameter"></div>
-    <fieldset><legend>Hanging point</legend><div class="row" id="c-hang"></div></fieldset>
     <div data-for="flat"><label class="lab" for="f-body">Body size, share of diameter <b id="f-body-v"></b></label><input type="range" id="f-body"></div>
     <div data-for="flat"><label class="lab" for="f-depth">Thickness, share of diameter <b id="f-depth-v"></b></label><input type="range" id="f-depth"></div>
     <div data-for="ball"><label class="lab" for="f-core">Core size, share of diameter <b id="f-core-v"></b></label><input type="range" id="f-core"></div>
@@ -117,7 +116,7 @@ textarea{width:100%;height:min(52vh,420px);font:14px/1.45 ui-monospace,Menlo,Con
   <h3>How it works</h3>
   <ul class="how" id="how-ball"><li><b>Spikes</b> print in vase mode with 3 mm of solid layers at the bottom. These layers form a stiff flange with a large opening for the light.</li>
   <li><b>Hooks and clip</b>: two fixed hooks hold the flange on one side. One spring clip on the far side stays slightly bent when closed; its sloped tooth pushes the flange onto the plate, against the hooks and against a fixed stop, so the spike has no play.</li>
-  <li><b>Taking a spike off</b>: tilt it towards the hooks. A notch at the corner next to the clip takes a screwdriver. The spike on the hanger tube has no hooks and pulls off straight.</li>
+  <li><b>Taking a spike off</b>: tilt it towards the hooks. A notch at the corner next to the clip takes a screwdriver.</li>
   <li><b>The core</b> is made of flat plates, one per spike. Their slanted edges set the angles. The edges are glued; a clamp sits in the notches of each edge until the glue is hard, then it comes off.</li>
   <li><b>Numbers</b>: each plate shows its own number and, at every edge, the number of its neighbour. The parts list and the guide use the same numbers.</li>
   <li><b>The service plate</b> is not glued. M3 screws hold it, so the controller and the wires stay within reach.</li>
@@ -125,7 +124,7 @@ textarea{width:100%;height:min(52vh,420px);font:14px/1.45 ui-monospace,Menlo,Con
   <li><b>Printing</b>: every plate lies flat on the bed with the clip up. Nothing needs supports.</li></ul>
   <ul class="how" id="how-flat" hidden><li><b>Arms</b> print in vase mode with 3 mm of solid layers at the bottom. These layers form a stiff flange with a large opening for the light.</li>
   <li><b>Hooks and clip</b>: two fixed hooks hold the flange on one side. Two spring clips on the far side stay slightly bent when closed; their sloped teeth push the flange onto the plate, against the hooks and against a fixed stop, so the arm has no play.</li>
-  <li><b>Taking an arm off</b>: tilt it towards the hooks. The arm on the hanger tube has no hooks and pulls off straight.</li>
+  <li><b>Taking an arm off</b>: tilt it towards the hooks.</li>
   <li><b>Two shells</b>, front and back, continue the surfaces of the arms, so the middle of the star glows too. Each socket plate is screwed to both shells and holds them together.</li>
   <li><b>The centre plate</b> sits in notches between the shells. It carries the two middle LEDs and, if there is room, the controller.</li>
   <li><b>Printing</b>: the plates lie flat with the clips up. The shells print open side down and stand on a closed outline of walls. Nothing needs supports if the body is thick enough.</li></ul>
@@ -154,7 +153,7 @@ textarea{width:100%;height:min(52vh,420px);font:14px/1.45 ui-monospace,Menlo,Con
 // as multiples of the core radius. +z is up.
 const FACES = {"12":[[[0.7265,0.2361,1.0],[0.0,0.7639,1.0],[-0.7265,0.2361,1.0],[-0.449,-0.618,1.0],[0.449,-0.618,1.0]],[[-0.7265,1.0,-0.2361],[-1.1756,0.382,0.2361],[-0.7265,0.2361,1.0],[0.0,0.7639,1.0],[0.0,1.2361,0.2361]],[[-0.7265,-1.0,0.2361],[-0.449,-0.618,1.0],[-0.7265,0.2361,1.0],[-1.1756,0.382,0.2361],[-1.1756,-0.382,-0.2361]],[[-0.449,0.618,-1.0],[-0.7265,1.0,-0.2361],[0.0,1.2361,0.2361],[0.7265,1.0,-0.2361],[0.449,0.618,-1.0]],[[0.0,-0.7639,-1.0],[0.0,-1.2361,-0.2361],[-0.7265,-1.0,0.2361],[-1.1756,-0.382,-0.2361],[-0.7265,-0.2361,-1.0]],[[1.1756,0.382,0.2361],[0.7265,0.2361,1.0],[0.449,-0.618,1.0],[0.7265,-1.0,0.2361],[1.1756,-0.382,-0.2361]],[[0.7265,-1.0,0.2361],[0.449,-0.618,1.0],[-0.449,-0.618,1.0],[-0.7265,-1.0,0.2361],[0.0,-1.2361,-0.2361]],[[0.7265,1.0,-0.2361],[0.0,1.2361,0.2361],[0.0,0.7639,1.0],[0.7265,0.2361,1.0],[1.1756,0.382,0.2361]],[[-0.7265,-0.2361,-1.0],[-1.1756,-0.382,-0.2361],[-1.1756,0.382,0.2361],[-0.7265,1.0,-0.2361],[-0.449,0.618,-1.0]],[[0.0,-0.7639,-1.0],[-0.7265,-0.2361,-1.0],[-0.449,0.618,-1.0],[0.449,0.618,-1.0],[0.7265,-0.2361,-1.0]],[[1.1756,-0.382,-0.2361],[0.7265,-1.0,0.2361],[0.0,-1.2361,-0.2361],[0.0,-0.7639,-1.0],[0.7265,-0.2361,-1.0]],[[0.7265,-0.2361,-1.0],[0.449,0.618,-1.0],[0.7265,1.0,-0.2361],[1.1756,0.382,0.2361],[1.1756,-0.382,-0.2361]]],"14":[[[0.0,-0.6932,0.9992],[0.6004,-0.3466,0.9992],[0.6004,0.3466,0.9992],[0.0,0.6932,0.9992],[-0.6004,0.3466,0.9992],[-0.6004,-0.3466,0.9992]],[[-0.3466,-0.6004,-0.9992],[-0.6932,-0.0,-0.9992],[-0.3466,0.6004,-0.9992],[0.3466,0.6004,-0.9992],[0.6932,-0.0,-0.9992],[0.3466,-0.6004,-0.9992]],[[1.2129,-0.0,-0.1528],[1.0504,0.6064,0.1528],[0.6004,0.3466,0.9992],[0.6004,-0.3466,0.9992],[1.0504,-0.6064,0.1528]],[[0.0,1.2129,0.1528],[0.0,0.6932,0.9992],[0.6004,0.3466,0.9992],[1.0504,0.6064,0.1528],[0.6064,1.0504,-0.1528]],[[-1.0504,0.6064,0.1528],[-0.6004,0.3466,0.9992],[0.0,0.6932,0.9992],[0.0,1.2129,0.1528],[-0.6064,1.0504,-0.1528]],[[-1.0504,-0.6064,0.1528],[-0.6004,-0.3466,0.9992],[-0.6004,0.3466,0.9992],[-1.0504,0.6064,0.1528],[-1.2129,-0.0,-0.1528]],[[-0.0,-1.2129,0.1528],[0.0,-0.6932,0.9992],[-0.6004,-0.3466,0.9992],[-1.0504,-0.6064,0.1528],[-0.6064,-1.0504,-0.1528]],[[0.6064,-1.0504,-0.1528],[1.0504,-0.6064,0.1528],[0.6004,-0.3466,0.9992],[0.0,-0.6932,0.9992],[-0.0,-1.2129,0.1528]],[[1.2129,-0.0,-0.1528],[0.6932,-0.0,-0.9992],[0.3466,0.6004,-0.9992],[0.6064,1.0504,-0.1528],[1.0504,0.6064,0.1528]],[[0.0,1.2129,0.1528],[0.6064,1.0504,-0.1528],[0.3466,0.6004,-0.9992],[-0.3466,0.6004,-0.9992],[-0.6064,1.0504,-0.1528]],[[-1.0504,0.6064,0.1528],[-0.6064,1.0504,-0.1528],[-0.3466,0.6004,-0.9992],[-0.6932,-0.0,-0.9992],[-1.2129,-0.0,-0.1528]],[[-1.0504,-0.6064,0.1528],[-1.2129,-0.0,-0.1528],[-0.6932,-0.0,-0.9992],[-0.3466,-0.6004,-0.9992],[-0.6064,-1.0504,-0.1528]],[[-0.0,-1.2129,0.1528],[-0.6064,-1.0504,-0.1528],[-0.3466,-0.6004,-0.9992],[0.3466,-0.6004,-0.9992],[0.6064,-1.0504,-0.1528]],[[0.6064,-1.0504,-0.1528],[0.3466,-0.6004,-0.9992],[0.6932,-0.0,-0.9992],[1.2129,-0.0,-0.1528],[1.0504,-0.6064,0.1528]]],"16":[[[-0.269,-0.5985,1.0],[0.2335,-0.5985,1.0],[0.6528,0.0663,1.0],[0.4016,0.5014,1.0],[-0.3838,0.5322,1.0],[-0.635,0.0971,1.0]],[[0.2335,-0.5985,1.0],[0.5993,-0.9906,0.2686],[0.9574,-0.7152,0.0487],[1.096,-0.0449,0.3878],[0.6528,0.0663,1.0]],[[-0.5868,-0.9267,0.3878],[-0.269,-0.5985,1.0],[-0.635,0.0971,1.0],[-1.1576,-0.0237,0.2686],[-1.0981,-0.4716,0.0487]],[[-0.3838,0.5322,1.0],[0.4016,0.5014,1.0],[0.5583,1.0143,0.2686],[0.1406,1.1868,0.0487],[-0.5092,0.9716,0.3878]],[[0.4016,0.5014,1.0],[0.6528,0.0663,1.0],[1.096,-0.0449,0.3878],[1.0625,0.5395,-0.103],[0.5583,1.0143,0.2686]],[[-1.1576,-0.0237,0.2686],[-0.635,0.0971,1.0],[-0.3838,0.5322,1.0],[-0.5092,0.9716,0.3878],[-0.9985,0.6504,-0.103]],[[-0.064,-1.1899,-0.103],[0.5993,-0.9906,0.2686],[0.2335,-0.5985,1.0],[-0.269,-0.5985,1.0],[-0.5868,-0.9267,0.3878]],[[1.096,-0.0449,0.3878],[0.9574,-0.7152,0.0487],[0.837,-0.4825,-0.6923],[0.9556,0.4091,-0.5763],[1.0625,0.5395,-0.103]],[[-0.8321,0.623,-0.5763],[-0.9985,0.6504,-0.103],[-0.5092,0.9716,0.3878],[0.1406,1.1868,0.0487],[-0.0007,0.9661,-0.6923]],[[-0.1235,-1.0321,-0.5763],[-0.064,-1.1899,-0.103],[-0.5868,-0.9267,0.3878],[-1.0981,-0.4716,0.0487],[-0.8364,-0.4836,-0.6923]],[[0.5583,1.0143,0.2686],[1.0625,0.5395,-0.103],[0.9556,0.4091,-0.5763],[0.3101,0.6633,-0.9457],[-0.0007,0.9661,-0.6923],[0.1406,1.1868,0.0487]],[[0.9574,-0.7152,0.0487],[0.5993,-0.9906,0.2686],[-0.064,-1.1899,-0.103],[-0.1235,-1.0321,-0.5763],[0.4194,-0.6002,-0.9457],[0.837,-0.4825,-0.6923]],[[-0.8364,-0.4836,-0.6923],[-1.0981,-0.4716,0.0487],[-1.1576,-0.0237,0.2686],[-0.9985,0.6504,-0.103],[-0.8321,0.623,-0.5763],[-0.7295,-0.0631,-0.9457]],[[0.837,-0.4825,-0.6923],[0.4194,-0.6002,-0.9457],[0.0,0.0,-1.1635],[0.3101,0.6633,-0.9457],[0.9556,0.4091,-0.5763]],[[0.4194,-0.6002,-0.9457],[-0.1235,-1.0321,-0.5763],[-0.8364,-0.4836,-0.6923],[-0.7295,-0.0631,-0.9457],[0.0,0.0,-1.1635]],[[0.0,0.0,-1.1635],[-0.7295,-0.0631,-0.9457],[-0.8321,0.623,-0.5763],[-0.0007,0.9661,-0.6923],[0.3101,0.6633,-0.9457]]],"20":[[[-0.6082,0.4623,1.0],[-0.0963,-0.7578,1.0],[0.7044,0.2956,1.0]],[[0.7044,0.2956,1.0],[-0.0963,-0.7578,1.0],[0.9841,-0.748,0.2361]],[[-1.1398,-0.4782,0.2361],[-0.0963,-0.7578,1.0],[-0.6082,0.4623,1.0]],[[-0.1557,-1.2262,-0.2361],[-0.0963,-0.7578,1.0],[-1.1398,-0.4782,0.2361]],[[0.9841,-0.748,0.2361],[-0.0963,-0.7578,1.0],[-0.1557,-1.2262,-0.2361]],[[-0.6082,0.4623,1.0],[0.7044,0.2956,1.0],[0.1557,1.2262,0.2361]],[[1.1398,0.4782,-0.2361],[0.7044,0.2956,1.0],[0.9841,-0.748,0.2361]],[[0.1557,1.2262,0.2361],[0.7044,0.2956,1.0],[1.1398,0.4782,-0.2361]],[[-1.1398,-0.4782,0.2361],[-0.6082,0.4623,1.0],[-0.9841,0.748,-0.2361]],[[-0.9841,0.748,-0.2361],[-0.6082,0.4623,1.0],[0.1557,1.2262,0.2361]],[[1.1398,0.4782,-0.2361],[0.9841,-0.748,0.2361],[0.6082,-0.4623,-1.0]],[[0.0963,0.7578,-1.0],[0.1557,1.2262,0.2361],[1.1398,0.4782,-0.2361]],[[0.0963,0.7578,-1.0],[1.1398,0.4782,-0.2361],[0.6082,-0.4623,-1.0]],[[-0.7044,-0.2956,-1.0],[-1.1398,-0.4782,0.2361],[-0.9841,0.748,-0.2361]],[[-0.9841,0.748,-0.2361],[0.1557,1.2262,0.2361],[0.0963,0.7578,-1.0]],[[-0.7044,-0.2956,-1.0],[-0.9841,0.748,-0.2361],[0.0963,0.7578,-1.0]],[[-0.1557,-1.2262,-0.2361],[-1.1398,-0.4782,0.2361],[-0.7044,-0.2956,-1.0]],[[0.6082,-0.4623,-1.0],[0.9841,-0.748,0.2361],[-0.1557,-1.2262,-0.2361]],[[0.6082,-0.4623,-1.0],[-0.1557,-1.2262,-0.2361],[-0.7044,-0.2956,-1.0]],[[0.0963,0.7578,-1.0],[0.6082,-0.4623,-1.0],[-0.7044,-0.2956,-1.0]]],"32":[[[-0.4332,0.055,0.9901],[-0.2643,-0.3477,0.9901],[0.169,-0.4027,0.9901],[0.4332,-0.055,0.9901],[0.2643,0.3477,0.9901],[-0.169,0.4027,0.9901]],[[0.8821,-0.3962,0.4859],[0.7898,-0.0518,0.738],[0.4332,-0.055,0.9901],[0.169,-0.4027,0.9901],[0.2612,-0.7471,0.738],[0.6178,-0.7439,0.4859]],[[-0.7842,-0.5658,0.4859],[-0.4397,-0.6581,0.738],[-0.2643,-0.3477,0.9901],[-0.4332,0.055,0.9901],[-0.7777,0.1473,0.738],[-0.9531,-0.1631,0.4859]],[[-0.479,-0.9673,-0.0779],[-0.1346,-1.0596,0.1742],[-0.1149,-0.905,0.5822],[-0.4397,-0.6581,0.738],[-0.7842,-0.5658,0.4859],[-0.8038,-0.7204,0.0779]],[[0.6178,-0.7439,0.4859],[0.2612,-0.7471,0.738],[-0.1149,-0.905,0.5822],[-0.1346,-1.0596,0.1742],[0.222,-1.0563,-0.0779],[0.5982,-0.8985,0.0779]],[[-0.0979,0.962,0.4859],[-0.3501,0.7099,0.738],[-0.169,0.4027,0.9901],[0.2643,0.3477,0.9901],[0.5164,0.5998,0.738],[0.3353,0.907,0.4859]],[[1.0772,0.0688,-0.0779],[0.9849,0.4132,0.1742],[0.8412,0.3529,0.5822],[0.7898,-0.0518,0.738],[0.8821,-0.3962,0.4859],[1.0258,-0.3359,0.0779]],[[0.3353,0.907,0.4859],[0.5164,0.5998,0.738],[0.8412,0.3529,0.5822],[0.9849,0.4132,0.1742],[0.8038,0.7204,-0.0779],[0.479,0.9673,0.0779]],[[-0.9531,-0.1631,0.4859],[-0.7777,0.1473,0.738],[-0.7262,0.552,0.5822],[-0.8503,0.6463,0.1742],[-1.0258,0.3359,-0.0779],[-1.0772,-0.0688,0.0779]],[[-0.5982,0.8985,-0.0779],[-0.8503,0.6463,0.1742],[-0.7262,0.552,0.5822],[-0.3501,0.7099,0.738],[-0.0979,0.962,0.4859],[-0.222,1.0563,0.0779]],[[0.7777,-0.1473,-0.738],[0.9531,0.1631,-0.4859],[1.0772,0.0688,-0.0779],[1.0258,-0.3359,0.0779],[0.8503,-0.6463,-0.1742],[0.7262,-0.552,-0.5822]],[[0.1346,1.0596,-0.1742],[0.479,0.9673,0.0779],[0.8038,0.7204,-0.0779],[0.7842,0.5658,-0.4859],[0.4397,0.6581,-0.738],[0.1149,0.905,-0.5822]],[[0.4332,-0.055,-0.9901],[0.2643,0.3477,-0.9901],[0.4397,0.6581,-0.738],[0.7842,0.5658,-0.4859],[0.9531,0.1631,-0.4859],[0.7777,-0.1473,-0.738]],[[-0.9849,-0.4132,-0.1742],[-1.0772,-0.0688,0.0779],[-1.0258,0.3359,-0.0779],[-0.8821,0.3962,-0.4859],[-0.7898,0.0518,-0.738],[-0.8412,-0.3529,-0.5822]],[[-0.2612,0.7471,-0.738],[-0.6178,0.7439,-0.4859],[-0.5982,0.8985,-0.0779],[-0.222,1.0563,0.0779],[0.1346,1.0596,-0.1742],[0.1149,0.905,-0.5822]],[[-0.7898,0.0518,-0.738],[-0.8821,0.3962,-0.4859],[-0.6178,0.7439,-0.4859],[-0.2612,0.7471,-0.738],[-0.169,0.4027,-0.9901],[-0.4332,0.055,-0.9901]],[[-0.5164,-0.5998,-0.738],[-0.3353,-0.907,-0.4859],[-0.479,-0.9673,-0.0779],[-0.8038,-0.7204,0.0779],[-0.9849,-0.4132,-0.1742],[-0.8412,-0.3529,-0.5822]],[[0.8503,-0.6463,-0.1742],[0.5982,-0.8985,0.0779],[0.222,-1.0563,-0.0779],[0.0979,-0.962,-0.4859],[0.3501,-0.7099,-0.738],[0.7262,-0.552,-0.5822]],[[0.3501,-0.7099,-0.738],[0.0979,-0.962,-0.4859],[-0.3353,-0.907,-0.4859],[-0.5164,-0.5998,-0.738],[-0.2643,-0.3477,-0.9901],[0.169,-0.4027,-0.9901]],[[0.169,-0.4027,-0.9901],[-0.2643,-0.3477,-0.9901],[-0.4332,0.055,-0.9901],[-0.169,0.4027,-0.9901],[0.2643,0.3477,-0.9901],[0.4332,-0.055,-0.9901]],[[-0.1149,-0.905,0.5822],[0.2612,-0.7471,0.738],[0.169,-0.4027,0.9901],[-0.2643,-0.3477,0.9901],[-0.4397,-0.6581,0.738]],[[0.5164,0.5998,0.738],[0.2643,0.3477,0.9901],[0.4332,-0.055,0.9901],[0.7898,-0.0518,0.738],[0.8412,0.3529,0.5822]],[[-0.7262,0.552,0.5822],[-0.7777,0.1473,0.738],[-0.4332,0.055,0.9901],[-0.169,0.4027,0.9901],[-0.3501,0.7099,0.738]],[[0.7842,0.5658,-0.4859],[0.8038,0.7204,-0.0779],[0.9849,0.4132,0.1742],[1.0772,0.0688,-0.0779],[0.9531,0.1631,-0.4859]],[[-0.8821,0.3962,-0.4859],[-1.0258,0.3359,-0.0779],[-0.8503,0.6463,0.1742],[-0.5982,0.8985,-0.0779],[-0.6178,0.7439,-0.4859]],[[0.0979,-0.962,-0.4859],[0.222,-1.0563,-0.0779],[-0.1346,-1.0596,0.1742],[-0.479,-0.9673,-0.0779],[-0.3353,-0.907,-0.4859]],[[-0.9849,-0.4132,-0.1742],[-0.8038,-0.7204,0.0779],[-0.7842,-0.5658,0.4859],[-0.9531,-0.1631,0.4859],[-1.0772,-0.0688,0.0779]],[[1.0258,-0.3359,0.0779],[0.8821,-0.3962,0.4859],[0.6178,-0.7439,0.4859],[0.5982,-0.8985,0.0779],[0.8503,-0.6463,-0.1742]],[[-0.222,1.0563,0.0779],[-0.0979,0.962,0.4859],[0.3353,0.907,0.4859],[0.479,0.9673,0.0779],[0.1346,1.0596,-0.1742]],[[-0.2612,0.7471,-0.738],[0.1149,0.905,-0.5822],[0.4397,0.6581,-0.738],[0.2643,0.3477,-0.9901],[-0.169,0.4027,-0.9901]],[[-0.5164,-0.5998,-0.738],[-0.8412,-0.3529,-0.5822],[-0.7898,0.0518,-0.738],[-0.4332,0.055,-0.9901],[-0.2643,-0.3477,-0.9901]],[[0.169,-0.4027,-0.9901],[0.4332,-0.055,-0.9901],[0.7777,-0.1473,-0.738],[0.7262,-0.552,-0.5822],[0.3501,-0.7099,-0.738]]]};
 
-const FORMAT = "christmas-star-configuration", VERSION = 3;
+const FORMAT = "christmas-star-configuration", VERSION = 4;
 
 // Usable print volume in mm (width, depth, height), from the makers' specifications and
 // slicer profiles, checked 2026-12. Where the two differ, the smaller value is used.
@@ -179,7 +178,6 @@ const OPTIONS = {
   starType: {ball: "Ball of spikes", flat: "Flat star"},
   spikes: {16: "16", 12: "12", 14: "14", 20: "20", 32: "32"},
   arms: Object.fromEntries([4, 5, 6, 7, 8, 9, 10, 12].map(n => [n, String(n)])),
-  hang: {tip: "At a tip", valley: "Between tips"},
   petgColor: {white: "White", red: "Red", clear: "Clear"},
   light: {off: "Off", "warm-white": "Warm white", yellow: "Yellow", red: "Red", rainbow: "Rainbow"},
   wallMm: {0.4: "0.4 mm", 0.6: "0.6 mm", 0.8: "0.8 mm"},
@@ -192,17 +190,16 @@ const RANGES = {
 };
 const NAMES = {
   starType: "Star type", spikes: "Number of spikes", arms: "Number of arms", shortArms: "Shorter arms", shortPercent: "Short arm length", bodyPercent: "Body size",
-  depthPercent: "Thickness", hang: "Hanging point", diameterCm: "Diameter", corePercent: "Core size", petgColor: "PETG colour", light: "Light",
+  depthPercent: "Thickness", diameterCm: "Diameter", corePercent: "Core size", petgColor: "PETG colour", light: "Light",
   wallMm: "Spike wall", ledType: "LED type", controller: "Controller", cordLengthCm: "Hanging cord", cableLengthCm: "Power cable",
   printer: "Printer", printXmm: "Print width", printYmm: "Print depth", printZmm: "Print height", flowMm3s: "Print flow"
 };
 const DEFAULTS = {
-  starType: "ball", spikes: 14, diameterCm: 56, corePercent: 27, arms: 5, shortArms: [], shortPercent: 77, bodyPercent: 40, depthPercent: 30, hang: "tip", petgColor: "white", light: "warm-white", wallMm: 0.6, ledType: "strip-30",
+  starType: "ball", spikes: 14, diameterCm: 56, corePercent: 27, arms: 5, shortArms: [], shortPercent: 77, bodyPercent: 40, depthPercent: 30, petgColor: "white", light: "warm-white", wallMm: 0.6, ledType: "strip-30",
   controller: "d1-mini-esp8266", cordLengthCm: 100, cableLengthCm: 200, printer: "custom", printXmm: 400, printYmm: 400, printZmm: 400, flowMm3s: 10
 };
-// Keys added in version 2, and the hanging point that version 1 used without asking.
-const SINCE_2 = ["starType", "arms", "shortArms", "shortPercent", "bodyPercent", "depthPercent", "hang"];
-const usualHang = () => "tip";
+// Keys added in version 2.
+const SINCE_2 = ["starType", "arms", "shortArms", "shortPercent", "bodyPercent", "depthPercent"];
 const LED_INFO = {
   "strip-30": {name: "WS2812B LED strip, 30 LED/m, 5 V", wled: "WS281x", mA: 60, unit: "strip piece"},
   "round-rgb": {name: "Round 10 mm LED module, RGB, WS2812B", wled: "WS281x", mA: 60, unit: "round module"},
@@ -224,6 +221,9 @@ function toFile(name, params, progress) {
 // Version 3 replaced the long core with 16 triangles by a round one with 12 pentagons and 4 hexagons.
 const NEW_16 = "the 16-spike star now has a round core with 5- and 6-sided spikes, parts printed for the old shape do not fit it, and its checklists start again";
 
+// Version 4 dropped the printed hanger tube: every star hangs between its spikes.
+const NEW_HANG = "the star now always hangs between its spikes instead of from a tube in the top one, its plates have new numbers, and its checklists start again";
+
 // Returns {name, params, progress, notes}; throws an Error with a readable message.
 function fromFile(text) {
   let f;
@@ -233,7 +233,7 @@ function fromFile(text) {
   if (f.version > VERSION) throw new Error("This file was made by a newer configurator (version " + f.version + ").");
   if (!f.parameters || typeof f.parameters !== "object") throw new Error("The file has no parameters.");
   const {params, notes} = checkParams(f.parameters, f.version);
-  const list = v => !notes.includes(NEW_16) && Array.isArray(v) ? v.filter(x => typeof x === "string") : [];
+  const list = v => !notes.includes(NEW_16) && !notes.includes(NEW_HANG) && Array.isArray(v) ? v.filter(x => typeof x === "string") : [];
   return {name: typeof f.name === "string" && f.name.trim() ? f.name.trim().slice(0, 60) : "Untitled star", params,
     progress: {parts: list(f.progress?.parts), steps: list(f.progress?.steps)}, notes};
 }
@@ -261,8 +261,9 @@ function checkParams(input, version = VERSION) {
     }
   }
   if (params.printer !== "custom") [params.printXmm, params.printYmm, params.printZmm] = printerVolume(params.printer);
-  if (input.hang === undefined) params.hang = version < 2 && params.starType !== "flat" && params.spikes === 16 ? "valley" : usualHang();
-  if (version < 3 && params.starType !== "flat" && params.spikes === 16) notes.push(NEW_16);
+  const round16 = params.starType !== "flat" && params.spikes === 16;
+  if (version < 3 && round16) notes.push(NEW_16);
+  else if (version < 4 && (round16 || input.hang !== "valley")) notes.push(NEW_HANG);
   params.shortArms = params.shortArms.filter(i => i <= params.arms);
   return {params, notes};
 }
@@ -315,9 +316,9 @@ const turned = (m, v) => m.map(row => dot(row, v));
 // Each arm is a pyramid on a diamond base; the body between them continues the same surfaces.
 function flatGeometry(p) {
   const R = p.diameterCm / 2, n = p.arms, half = Math.PI / n, T = R * p.depthPercent / 100, v = R * p.bodyPercent / 100, a = v * Math.cos(half);
-  const tube = p.hang === "tip", shift = tube ? 0 : half, shell = [];
+  const shell = [];
   const spikes = Array.from({length: n}, (_, i) => {
-    const f = 2 * i * half + shift, short = p.shortArms.includes(i + 1), L = short ? R * p.shortPercent / 100 : R;
+    const f = (2 * i + 1) * half, short = p.shortArms.includes(i + 1), L = short ? R * p.shortPercent / 100 : R;
     const at = (ang, d) => [Math.sin(ang) * d, 0, Math.cos(ang) * d], ax = at(f, 1), m = T * (1 - a / L), c = at(f, a);
     const left = at(f - half, v), right = at(f + half, v), front = [c[0], -m, c[2]], back = [c[0], m, c[2]], tip = at(f, L), base = [left, front, right, back];
     for (const y of [-1, 1]) { const q = y < 0 ? front : back; shell.push({arm: i, y, pts: [left, q, [0, y * T, 0]]}, {arm: i, y, pts: [q, right, [0, y * T, 0]]}); }
@@ -325,35 +326,35 @@ function flatGeometry(p) {
     const d = L * v * Math.sin(half) / Math.hypot(L - v * Math.cos(half), v * Math.sin(half));
     return {base, c, n: ax, tip, h: L - a, depth: a, no: i + 1, half: "both", lean: Math.atan2(T, d) * 180 / Math.PI, reach: L, ...measure(base, c, tip)};
   });
-  const types = sortTypes(spikes), top = tube ? spikes[0] : null;
+  const types = sortTypes(spikes);
   let led = 0;
-  for (const s of spikes) { s.leds = s === top ? 2 : 1; s.first = led; led += s.leds; }
+  for (const s of spikes) s.first = led++;
   const extra = [{no: n + 1, name: "Centre, front", first: led, leds: 1}, {no: n + 2, name: "Centre, back", first: led + 1, leds: 1}];
   // Free depth in the middle for the centre plate with the controller; it shrinks towards the arms.
   const strip = p.ledType === "strip-30", dMin = Math.min(...spikes.map(s => T / Math.tan(s.lean * Math.PI / 180)));
   const inside = a > 3.95 && T * (1 - 3 / dMin) > .8;
   // The star hangs straight only if its weight lies below the hanging point.
   const mass = spikes.reduce((s, q) => s + q.area, 0), com = [0, 2].map(k => spikes.reduce((s, q) => s + (q.c[k] * .7 + q.tip[k] * .3) * q.area, 0) / mass);
-  const anchor = tube ? [0, 0, spikes[0].reach] : [0, 0, v];
-  return {flat: true, R, r: v, T, a, v, spikes, shell, types, chain: spikes, extra, top, tube, anchor, turn: uprightTurn([0, 0, 1]), leds: led + 2, inside,
+  const anchor = [0, 0, v];
+  return {flat: true, R, r: v, T, a, v, spikes, shell, types, chain: spikes, extra, anchor, turn: uprightTurn([0, 0, 1]), leds: led + 2, inside,
     tilt: Math.atan2(com[0], anchor[2] - com[1]) * 180 / Math.PI, lean: Math.min(...spikes.map(s => s.lean)),
-    joints: jointsFit(spikes, top, true, strip), ledFits: a > (strip ? 2.9 : 2) && seatsFit(spikes, top, true, strip), roundFits: a > 2 && seatsFit(spikes, top, true, false),
+    joints: jointsFit(spikes, true, strip), ledFits: a > (strip ? 2.9 : 2) && seatsFit(spikes, true, strip), roundFits: a > 2 && seatsFit(spikes, true, false),
     hops: n * (2 * a * Math.tan(half) + 4) + 4 * (a + 3) + 6, edge: Math.min(...spikes.flatMap(s => s.edges)), inradius: Math.min(...spikes.map(s => s.inradius)),
     width: Math.max(...spikes.map(s => s.width)), longest: Math.max(...spikes.map(s => s.h)), coreWidth: 2 * v, coreHeight: 2 * T, coreSpan: 2 * Math.max(v, T)};
 }
 
 function ballGeometry(p) {
   const R = p.diameterCm / 2, r = R * p.corePercent / 100;
+  // The 16-spike core is turned over: it then hangs from the corner opposite a hexagon and looks alike on three sides.
   const spikes = FACES[p.spikes].map(face => {
-    const base = face.map(v => v.map(c => c * r)), c = mean(base);
+    const base = face.map(([x, y, z]) => p.spikes === 16 ? [x * r, -y * r, -z * r] : [x * r, y * r, z * r]), c = mean(base);
     let n = cross(sub(base[1], base[0]), sub(base[2], base[0]));
     n = n.map(v => v / len(n));
     if (dot(n, c) < 0) n = n.map(v => -v);
     const cn = dot(c, n), h = -cn + Math.sqrt(cn * cn - dot(c, c) + R * R), tip = c.map((v, i) => v + n[i] * h);
     return {base, c, n, tip, h, depth: cn, ...measure(base, c, tip)};
   });
-  const types = sortTypes(spikes), tube = p.hang === "tip";
-  const top = tube ? spikes.reduce((a, b) => b.tip[2] > a.tip[2] + 1e-6 ? b : a) : null;
+  const types = sortTypes(spikes);
   // Upper and lower core half, then one LED chain through both.
   const byZ = [...spikes].sort((a, b) => b.c[2] - a.c[2]);
   // Split at the widest gap between two rings of spikes near the middle.
@@ -362,17 +363,17 @@ function ballGeometry(p) {
   for (const i of [split - 1, split + 1]) if (gap(i) > gap(split) + 1e-3 * r) split = i;
   byZ.forEach((s, i) => s.half = i < split ? "upper" : "lower");
   const up = byZ.filter(s => s.half === "upper"), low = byZ.filter(s => s.half === "lower");
-  const chain = shortestPath(up, top);
+  const chain = shortestPath(up);
   chain.push(...shortestPath(low, low.reduce((a, b) => dist(b.c, chain.at(-1).c) < dist(a.c, chain.at(-1).c) - 1e-6 ? b : a)));
   let led = 0;
-  chain.forEach((s, i) => { s.no = i + 1; s.leds = s === top ? 2 : 1; s.first = led; led += s.leds; });
+  chain.forEach((s, i) => { s.no = i + 1; s.first = led++; });
   let hops = 0;
   chain.forEach((s, i) => { if (i) hops += dist(s.c, chain[i - 1].c) * 1.15 + 3; });
-  // Hanging between spikes: the highest corner of the core that belongs to the upper half alone.
-  const corner = [...spikes].flatMap(s => s.base).filter(v => spikes.every(s => s.half === "upper" || s.base.every(w => dist(v, w) > 1e-3))).reduce((a, b) => b[2] > a[2] + 1e-6 ? b : a);
-  const anchor = tube ? top.tip : corner, room = Math.min(...spikes.map(s => s.depth)), inradius = Math.min(...spikes.map(s => s.inradius));
-  return {R, r, spikes, types, chain, extra: [], top, tube, anchor, turn: uprightTurn(mul(anchor, 1 / len(anchor))), meet: spikes.filter(s => s.base.some(w => dist(w, corner) < 1e-3)).length, leds: led, hops: hops + 15,
-    room, inside: room >= 2.9, joints: jointsFit(spikes, top, false, p.ledType === "strip-30"), ledFits: seatsFit(spikes, top, false, p.ledType === "strip-30"), roundFits: seatsFit(spikes, top, false, false),
+  // The star hangs between spikes, from the highest corner of the core that belongs to the upper half alone.
+  const anchor = [...spikes].flatMap(s => s.base).filter(v => spikes.every(s => s.half === "upper" || s.base.every(w => dist(v, w) > 1e-3))).reduce((a, b) => b[2] > a[2] + 1e-6 ? b : a);
+  const room = Math.min(...spikes.map(s => s.depth)), inradius = Math.min(...spikes.map(s => s.inradius));
+  return {R, r, spikes, types, chain, extra: [], anchor, turn: uprightTurn(mul(anchor, 1 / len(anchor))), meet: spikes.filter(s => s.base.some(w => dist(w, anchor) < 1e-3)).length, leds: led, hops: hops + 15,
+    room, inside: room >= 2.9, joints: jointsFit(spikes, false, p.ledType === "strip-30"), ledFits: seatsFit(spikes, false, p.ledType === "strip-30"), roundFits: seatsFit(spikes, false, false),
     edge: Math.min(...spikes.flatMap(s => s.edges)), inradius,
     width: Math.max(...spikes.map(s => s.width)),
     longest: Math.max(...spikes.map(s => s.h)),
@@ -423,7 +424,6 @@ function fitsBed(points, x, y) {
 
 // Outline of a shell of the flat star on the bed. Socket plates need no more room than their spikes.
 const coreOutline = g => g.spikes.map(s => [s.base[0][0], s.base[0][2]]);
-const tubeLength = g => g.top.h + 1.8;
 
 // Names of the parts that do not fit; empty when everything does.
 function tooBig(p, g) {
@@ -433,7 +433,6 @@ function tooBig(p, g) {
     if (t.h > z || fitsBed(s.base.map(q => [dot(q, e1), dot(q, e2)]), x, y) < 0) out.push(`${g.flat ? "arm" : "spike"} ${t.letter} (${cm(t.h)} tall, ${cm(t.width)} wide)`);
   }
   if (g.flat && (g.T > z || fitsBed(coreOutline(g), x, y) < 0)) out.push(`core shell (${cm(g.coreWidth)} wide)`);
-  if (g.tube && tubeLength(g) > z) out.push(`hanger tube (${cm(tubeLength(g))} long)`);
   return out;
 }
 
@@ -578,17 +577,17 @@ function jointPlaces(sides, f) {
 
 // Sizes of the joint on spike s and the place of its LED seat.
 const jointCache = [];
-function joint(s, flat, strip, tube) {
+function joint(s, flat, strip) {
   const o = outline(s), n = s.sides, H = .5, f = flat ? Math.max(.5, Math.min(.6, s.inradius * .22)) : .6;
   // Equal bases share one result; tiny rounding differences in the corners do not count.
-  let known = jointCache.find(k => k.n === n && k.flat === flat && k.strip === !!strip && k.tube === !!tube && Math.abs(k.f - f) < .005 && k.pts.every((p, i) => dist2(p, o.pts[i]) < .01));
+  let known = jointCache.find(k => k.n === n && k.flat === flat && k.strip === !!strip && Math.abs(k.f - f) < .005 && k.pts.every((p, i) => dist2(p, o.pts[i]) < .01));
   if (!known) {
     if (jointCache.length > 300) jointCache.splice(0, 150);
     const screws = flat ? inset(o.sides, () => f + .1).map(q => Math.abs(q[0] * o.X[1] + q[1] * o.Y[1])) : null, forced = flat ? screws.flatMap((y, i) => y > .5 * Math.max(...screws) ? [i] : []) : null;
     const places = jointPlaces(o.sides, f).slice(0, 40);
     let found = null;
-    for (const x of places) { const seat = seatPlace(o, f, x, strip, tube, forced); if (seat) { found = {...x, seat}; if (seat.padsFree) break; const more = places.slice(places.indexOf(x) + 1, places.indexOf(x) + 12).find(y => seatPlace(o, f, y, strip, tube, forced)?.padsFree); if (more) found = {...more, seat: seatPlace(o, f, more, strip, tube, forced)}; break; } }
-    jointCache.push(known = {n, flat, strip: !!strip, tube: !!tube, f, pts: o.pts, place: found || {...(places[0] || {hook: null, clips: [], stop: null, arm: 1, corner: -1, shapes: [], moving: []}), seat: null, ...(!found && {crowded: places.length > 0})}});
+    for (const x of places) { const seat = seatPlace(o, f, x, strip, forced); if (seat) { found = {...x, seat}; if (seat.padsFree) break; const more = places.slice(places.indexOf(x) + 1, places.indexOf(x) + 12).find(y => seatPlace(o, f, y, strip, forced)?.padsFree); if (more) found = {...more, seat: seatPlace(o, f, more, strip, forced)}; break; } }
+    jointCache.push(known = {n, flat, strip: !!strip, f, pts: o.pts, place: found || {...(places[0] || {hook: null, clips: [], stop: null, arm: 1, corner: -1, shapes: [], moving: []}), seat: null, ...(!found && {crowded: places.length > 0})}});
   }
   const J = {...o, n, H, f, ...known.place}, sum = k => J.clips.reduce((t, c) => t + c[k], 0);
   return Object.assign(J, {ok: J.clips.length > 0, pull: sum("release"), hold: sum("hold"), free: J.clips.length ? Math.min(...J.clips.map(c => c.free)) : 0, strain: Math.max(0, ...J.clips.map(c => c.strain))});
@@ -596,22 +595,22 @@ function joint(s, flat, strip, tube) {
 
 // Finds a turn (and if needed a small shift) for the LED board so that board, solder pads and wire ends stay clear of the
 // hooks, the stop, the rim and the whole travel of the clip; then legs that carry the seat and leave the pads free.
-function seatPlace(o, f, J, strip, tube, forced) {
+function seatPlace(o, f, J, strip, forced) {
   const {sides} = o, n = sides.length, turn = (a, c) => { const x = Math.cos(a), y = Math.sin(a); return ([p, q]) => [c[0] + p * x - q * y, c[1] + p * y + q * x]; };
-  const box = (x, y, u, v) => [[x - u, y - v], [x + u, y - v], [x + u, y + v], [x - u, y + v]], rows = tube ? [-1.34, 1.34] : [0];
-  const boards = rows.flatMap(y => strip ? [box(0, y, 1.75, .56), box(0, y, 2, .4)] : [box(0, y, .6, .6)]), pads = strip ? rows.flatMap(y => [box(-1.6, y, .42, .5), box(1.6, y, .42, .5)]) : [], blocks = [...J.shapes, ...J.moving];
+  const box = (x, y, u, v) => [[x - u, y - v], [x + u, y - v], [x + u, y + v], [x - u, y + v]];
+  const boards = strip ? [box(0, 0, 1.75, .56), box(0, 0, 2, .4)] : [box(0, 0, .6, .6)], pads = strip ? [box(-1.6, 0, .42, .5), box(1.6, 0, .42, .5)] : [], blocks = [...J.shapes, ...J.moving];
   const inside = (pts, by) => pts.every(p => sides.every(q => p[0] * q.o[0] + p[1] * q.o[1] <= q.d - by));
   const ends = [...sides.map((_, i) => { const p = inset(sides, () => f - .02)[i], l = Math.hypot(...p), k = (l - INNER * .4) / l; return {i, p: [p[0] * k, p[1] * k]}; }), ...sides.flatMap(q => [.22, .78].flatMap(k => Math.abs(k - .5) * q.L > NOTCH + .5 ? [{p: sidePoint(q, false, k * q.L, f - .02)}] : []))];
   let best = null;
-  for (const shift of tube ? [0] : [0, .3, .6]) {
+  for (const shift of [0, .3, .6]) {
     for (let m = 0; m < (shift ? 8 : 1); m++) for (let k = 0; k < 36; k++) {
       const c = [shift * Math.cos(m * Math.PI / 4), shift * Math.sin(m * Math.PI / 4)], a = k * Math.PI / 36, T = turn(a, c), B = boards.map(b => b.map(T));
       if (!B.every(b => inside(b, f + .02) && !blocks.some(x => overlaps(x, b)))) continue;
       const P = pads.map(b => b.map(T)), legs = ends.map(e => {
-        const l = dist2(e.p, c), u = [(e.p[0] - c[0]) / l, (e.p[1] - c[1]) / l], leg = [[c[0], c[1]], e.p].flatMap((v, i) => [1, -1].map(z => [v[0] - u[1] * .32 * z * (i ? -1 : 1), v[1] + u[0] * .32 * z * (i ? -1 : 1)]));
+        const l = dist2(e.p, c), u = [(e.p[0] - c[0]) / l, (e.p[1] - c[1]) / l], leg = [[c[0], c[1]], [e.p[0] + u[0] * .2, e.p[1] + u[1] * .2]].flatMap((v, i) => [1, -1].map(z => [v[0] - u[1] * .32 * z * (i ? -1 : 1), v[1] + u[0] * .32 * z * (i ? -1 : 1)]));
         return {...e, l, u, dir: Math.atan2(u[1], u[0]), open: !J.moving.some(x => overlaps(x, leg)), pads: P.filter(x => overlaps(x, leg)).length};
       });
-      const set = legSet(legs, forced, tube ? 4 : 3);
+      const set = legSet(legs, forced, 3);
       if (!set) continue;
       const hits = set.reduce((t, l) => t + l.pads, 0), score = -hits * 5 - shift + set.spread * .3;
       if (!best || score > best.score + 1e-6) best = {score, angle: a, at: c, legs: set, padsFree: !hits};
@@ -620,10 +619,10 @@ function seatPlace(o, f, J, strip, tube, forced) {
   }
   return best;
 }
-const seatsFit = (spikes, top, flat, strip) => spikes.every(s => { const J = joint(s, flat, strip, s === top); return J.seat || !J.ok && seatPlace(J, J.f, J, strip, s === top, null); });
-const jointsFit = (spikes, top, flat, strip) => spikes.every(s => joint(s, flat, strip, s === top).ok);
+const seatsFit = (spikes, flat, strip) => spikes.every(s => { const J = joint(s, flat, strip); return J.seat || !J.ok && seatPlace(J, J.f, J, strip, null); });
+const jointsFit = (spikes, flat, strip) => spikes.every(s => joint(s, flat, strip).ok);
 const dist2 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
-// Three or four legs that reach the rim beside the clip and spread around the seat; on flat stars the two with the screws.
+// Three legs that reach the rim beside the clip and spread around the seat; on flat stars the two with the screws.
 function legSet(legs, forced, count) {
   if (forced) { const l = legs.filter(x => forced.includes(x.i)); return l.every(x => x.open) ? Object.assign(l, {spread: 1}) : null; }
   const open = legs.filter(l => l.open).sort((a, b) => a.dir - b.dir), spread = l => Math.PI * 2 - Math.max(...l.map((x, i) => (i + 1 < l.length ? l[i + 1].dir : l[0].dir + 2 * Math.PI) - x.dir));
@@ -633,23 +632,36 @@ function legSet(legs, forced, count) {
     for (let i = from; i < open.length; i++) add(i + 1, [...list, open[i]]);
   };
   add(0, []);
-  if (!best && count > 3) return legSet(legs, forced, 3);
   return best && Object.assign(best.list, {spread: best.s});
 }
 
-// Digits made of straight strokes, h tall, centred. For digits cut right through a plate, `stencil` leaves small
-// bridges at the corners, so nothing falls out, and draws a line below: 6 and 9 or 12 and 21 look alike upside down.
-function digits(number, h, stencil) {
-  const text = String(number), w = h * .62, t = h * .19, gap = h * .24, width = text.length * w + (text.length - 1) * gap, boxes = [], e = stencil ? t + .07 : 0;
-  const on = {0: "abcdef", 1: "bc", 2: "abged", 3: "abgcd", 4: "fgbc", 5: "afgcd", 6: "afgedc", 7: "abc", 8: "abcdefg", 9: "abcdfg"};
-  const box = (x0, x1, y0, y1) => boxes.push([[x0, y0], [x1, y0], [x1, y1], [x0, y1]]);
+// Places for the number tag around the seat, nearest first; straight above, below or beside it comes before a slanted place.
+const tagCache = new Map();
+const TAG_SPOTS = Array.from({length: 961}, (_, i) => [(i % 31 - 15) * .18, (Math.floor(i / 31) - 15) * .18]).map(p => [...p, Math.hypot(...p) + (Math.abs(p[0]) > .01 && Math.abs(p[1]) > .01 ? .3 : 0)]).sort((a, b) => a[2] - b[2]);
+
+// Digits made of straight strokes, h tall, centred. `floors` are the spots where a thin bridge at the bottom has to stay
+// when the digits are cut through a plate, so the middle of a closed loop keeps its place. Numbers that read as another
+// one upside down get a line below if `mark` is set.
+function digits(number, h, mark = false) {
+  const text = String(number), w = h * .62, t = h * .19, gap = h * .24, width = text.length * w + (text.length - 1) * gap, boxes = [], floors = [], e = .05;
+  const on = {0: "abcdef", 1: "bc", 2: "abged", 3: "abgcd", 4: "fgbc", 5: "afgcd", 6: "afgedc", 7: "abc", 8: "abcdefg", 9: "abcdfg"}, split = {0: "ad", 6: "gd", 8: "agd", 9: "ag"};
+  const box = (to, x0, x1, y0, y1) => to.push([[x0, y0], [x1, y0], [x1, y1], [x0, y1]]);
   [...text].forEach((c, i) => {
     const x = -width / 2 + i * (w + gap), m = h / 2, has = k => on[c].includes(k);
-    if (has("a")) box(x + e, x + w - e, m - t, m); if (has("g")) box(x + e, x + w - e, -t / 2, t / 2); if (has("d")) box(x + e, x + w - e, -m, -m + t);
-    if (has("f")) box(x, x + t, 0, m); if (has("b")) box(x + w - t, x + w, 0, m); if (has("e")) box(x, x + t, -m, 0); if (has("c")) box(x + w - t, x + w, -m, 0);
+    const bar = (k, y0, y1) => { if (!has(k)) return; if (split[c]?.includes(k)) { box(boxes, x, x + w / 2 - e, y0, y1); box(boxes, x + w / 2 + e, x + w, y0, y1); box(floors, x + w / 2 - e, x + w / 2 + e, y0, y1); } else box(boxes, x, x + w, y0, y1); };
+    bar("a", m - t, m); bar("g", -t / 2, t / 2); bar("d", -m, -m + t);
+    if (has("f")) box(boxes, x, x + t, -t / 2, m); if (has("b")) box(boxes, x + w - t, x + w, -t / 2, m); if (has("e")) box(boxes, x, x + t, -m, t / 2); if (has("c")) box(boxes, x + w - t, x + w, -m, t / 2);
   });
-  if (stencil) box(-width / 2, width / 2, -h * .5 - t * 1.9, -h * .5 - t);
-  return {boxes, width};
+  const over = {0: 0, 1: 1, 2: 2, 5: 5, 6: 9, 8: 8, 9: 6}, back = [...text].reverse().map(c => over[c] ?? "x").join(""), line = mark && !/x|^0/.test(back) && back !== text;
+  if (line) box(boxes, -width / 2, width / 2, -h * .5 - .24, -h * .5 - .12);
+  return {boxes, floors, width, low: h / 2 + (line ? .24 : 0), high: h / 2};
+}
+// The part of convex outline a inside the convex, counter-clockwise outline b.
+function cutTo(a, b) {
+  return b.reduce((p, c, i) => {
+    const d = b[(i + 1) % b.length], side = v => (d[0] - c[0]) * (v[1] - c[1]) - (d[1] - c[1]) * (v[0] - c[0]);
+    return p.flatMap((v, k) => { const w = p[(k + 1) % p.length], x = side(v), y = side(w), hit = x * y < -1e-12 ? [[v[0] + (w[0] - v[0]) * x / (x - y), v[1] + (w[1] - v[1]) * x / (x - y)]] : []; return x >= -1e-9 ? [v, ...hit] : hit; });
+  }, a);
 }
 
 // Solids of one socket plate in its own plane: prisms between polygon a and polygon b, points [x, y, w], w = 0 at the outer face.
@@ -659,7 +671,7 @@ function socketSolids(J, opt) {
   // Numbers are cut `depth` into the surface at height w; the drawing shows them as dark strokes on it.
   const engrave = (pts, w, depth) => out.push({a: at(pts, w + .001), b: at(pts, w + .008), mat: "mark", cut: {pts, w0: w - depth, w1: w}});
   const on = (q, s, d) => [q.e[0] * s + q.o[0] * d, q.e[1] * s + q.o[1] * d], along = (q, p) => p[0] * q.e[0] + p[1] * q.e[1];
-  const outer = i => opt.skin || .005, lean = i => opt.lean ? opt.lean[i] : 0, rim = f - .04, seatH = opt.tube ? .3 : SEAT;
+  const outer = i => opt.skin || .005, lean = i => opt.lean ? opt.lean[i] : 0, rim = f - .04, seatH = SEAT;
   const top0 = inset(sides, outer), low0 = inset(sides, i => outer(i) + H * lean(i)), inn = inset(sides, () => rim);
   // Where both sides lean in, the corner leans more than either; it is rounded further at the top to keep it below 40 degrees.
   const cut = i => trim(sides, i, .24 + Math.max(0, Math.hypot(top0[i][0] - low0[i][0], top0[i][1] - low0[i][1]) - .75 * H)), under = i => trim(sides, i), ci = i => innerCut(sides, i);
@@ -680,7 +692,7 @@ function socketSolids(J, opt) {
       const from = mid + ease + .05, to = Math.min(sb, ib) - .02;
       let h = f * .63;
       while (h > .25 && digits(opt.next[i], h).width > to - from) h -= .01;
-      if (h > .25) { const t = digits(opt.next[i], h), c = from + Math.min(t.width / 2 + .08, (to - from) / 2); for (const b of t.boxes) engrave(b.map(([x, y]) => on(q, c - x, q.d - f / 2 - .05 + y)), 0, .1); }
+      if (h > .25) { const t = digits(opt.next[i], h), c = from + Math.min(t.width / 2 + .08, (to - from) / 2); for (const b of [...t.boxes, ...t.floors]) engrave(b.map(([x, y]) => on(q, c - x, q.d - f / 2 - .05 + y)), 0, .1); }
     } else seg(0, 1);
     // Rounded corner between this side and the next.
     const T = corner(sides, top0, j, cut(j)), B = corner(sides, low0, j, under(j)), I = corner(sides, inn, j, ci(j));
@@ -689,15 +701,12 @@ function socketSolids(J, opt) {
   const onSide = (i, back, pts, a0, a1, mat) => { const at3 = a => pts.map(([x, w]) => [...sidePoint(sides[i], back, a, x), w]); out.push({a: at3(a0), b: at3(a1), mat}); };
   if (J.hook) {
     // Hooks: posts that stand on the bed and are joined to the rim; the underside of the lip rises at 45 degrees and
-    // touches the inner edge of the flange. The spike with the hanger tube cannot tilt, so its posts have no lip.
+    // touches the inner edge of the flange.
     const c = f + .06, foot = c + HOOK_FOOT, z = FLANGE - .06;
     for (const [a, b] of J.hook.hooks) {
       onSide(J.hook.i, false, [[rim - .06, -H], [foot, -H], [foot, -.03], [rim - .06, -.03]], a, b, "hook");
-      if (opt.tube) onSide(J.hook.i, false, [[f, -.05], [foot, -.05], [foot, FLANGE + .1], [f + (FLANGE + .1) * DRAFT, FLANGE + .1]], a, b, "hook");
-      else {
-        onSide(J.hook.i, false, [[c, -.05], [foot, -.05], [foot, .64], [c, .64]], a, b, "hook");
-        onSide(J.hook.i, false, [[c, z], [f - HOOKED, FLANGE + HOOKED], [f - HOOKED, .52], [f - .03, .64], [c, .64]], a, b, "hook");
-      }
+      onSide(J.hook.i, false, [[c, -.05], [foot, -.05], [foot, .64], [c, .64]], a, b, "hook");
+      onSide(J.hook.i, false, [[c, z], [f - HOOKED, FLANGE + HOOKED], [f - HOOKED, .52], [f - .03, .64], [c, .64]], a, b, "hook");
     }
     // Stop with a slightly leaning face, so it lets go as soon as the flange rises.
     onSide(J.stop.i, false, [[rim - .06, -H], [f + .3, -H], [f + .3, -.03], [rim - .06, -.03]], J.stop.x, J.stop.x + STOP, "hook");
@@ -712,42 +721,81 @@ function socketSolids(J, opt) {
     }
   }
   // Legs from the rim to the LED seat. They widen in a curve at the rim.
-  const c0 = opt.at || [0, 0];
-  for (const {i, l, u} of opt.legs) {
-    const v = [-u[1], u[0]], h0 = opt.tube ? .25 : .2, hole = opt.screws?.[i], P = (r, k) => [c0[0] + u[0] * r + v[0] * k, c0[1] + u[1] * r + v[1] * k];
+  const c0 = opt.at || [0, 0], deepRim = rounded(sides, inset(sides, i => outer(i) + H * lean(i) + .06), i => under(i) + .08), innerRim = rounded(sides, inn, ci);
+  const area = p => Math.abs(p.reduce((t, a, i) => { const b = p[(i + 1) % p.length]; return t + a[0] * b[1] - a[1] * b[0]; }, 0)) / 2;
+  const keepFree = [...J.moving, ...(opt.grip ? sides.map(q => sideBox(q, false, q.L / 2 - NOTCH - .03, q.L / 2 + NOTCH + .03, .1, .9)) : [])], legShapes = [], corners = [];
+  for (const {i, l: long, u: toward} of opt.legs) {
+    const h0 = .2, hole = opt.screws?.[i];
+    let from = c0, u = toward, l = long;
+    const P = (r, k) => [from[0] + u[0] * r - u[1] * k, from[1] + u[1] * r + u[0] * k], shape = (r0, r1) => legShapes.push([P(r0, h0), P(r0, -h0), P(r1, -h0), P(r1, h0)]);
     const leg = (r0, r1, a, b) => slab([P(r1, -b), P(r1, b), P(r0, a), P(r0, -a)], -H, -H + seatH);
-    const near = opt.tube ? .6 : 0, flare = [0, .06, .14, .24, .36, .5], wide = x => h0 + .12 * (1 - Math.sqrt(1 - (1 - x / .5) ** 2));
-    for (let k = 0; k < 5; k++) leg(l - flare[k + 1], l - flare[k], wide(flare[k + 1]), wide(flare[k]));
+    // The leg runs on into the rim and ends there along the rim's own outline.
     if (hole) {
-      const N = 20, [cx, cy] = [u[0] * hole, u[1] * hole];
-      leg(hole + .24, l - .5, h0, h0); leg(near, hole - .24, h0, h0);
-      for (let k = 0; k < N; k++) { const g = [k, k + 1].map(z => [Math.cos(z / N * 2 * Math.PI), Math.sin(z / N * 2 * Math.PI)]); slab([[cx + g[0][0] * .17, cy + g[0][1] * .17], [cx + g[0][0] * .42, cy + g[0][1] * .42], [cx + g[1][0] * .42, cy + g[1][1] * .42], [cx + g[1][0] * .17, cy + g[1][1] * .17]], -H, -H + .25); }
-    } else leg(near, l - .5, h0, h0);
-  }
-  // LED seat with round ends, shorter than the strip piece: the solder pads at both ends hang in the air.
-  const [u, v] = opt.strip ? [SEAT_HALF, .5] : [.33, .33], ca = Math.cos(opt.angle), sa = Math.sin(opt.angle), rot = (x, y) => [c0[0] + x * ca - y * sa, c0[1] + x * sa + y * ca], seats = opt.tube ? [-1.34, 1.34] : [0];
-  const round = (x, y, hx, hy, R) => [[1, 1, 0], [-1, 1, 1], [-1, -1, 2], [1, -1, 3]].flatMap(([a, b, q]) => Array.from({length: 7}, (_, k) => { const g = (q + k / 6) * Math.PI / 2; return rot(x + a * (hx - R) + R * Math.cos(g), y + b * (hy - R) + R * Math.sin(g)); }));
-  for (const y of seats) slab(round(0, y, u, v, .3), -H, -H + seatH, "seat");
-  // Beside the tube ring the seats need their own bridge to it.
-  if (opt.tube) for (const k of [-1, 1]) slab([[-.5, k * .7], [.5, k * .7], [.5, k * 1], [-.5, k * 1]].map(([x, y]) => rot(x, y)), -H, -H + seatH, "seat");
-  // Tag with the number of the plate, cut right through, so it reads in any colour.
-  for (const h of [.9, .7, .55]) {
-    if (out.tag) break;
-    const t = digits(opt.no, h, true), tw = t.width / 2 + .2, th = h * .74;
-    const spots = [[0, 1], [0, -1]].map(([a, b]) => [a * (u + tw - .05), b * (Math.max(...seats) + v + th - .05)]);
-    // The side with more room between the legs first.
-    const free = p => { const q = rot(...p), d = [q[0] - c0[0], q[1] - c0[1]]; return Math.min(9, ...opt.legs.map(({u}) => d[0] * u[0] + d[1] * u[1] < 0 ? 9 : Math.abs(d[0] * u[1] - d[1] * u[0]))); };
-    for (const [x, y] of spots.sort((a, b) => free(b) - free(a))) {
-      const box = round(x, y, tw, th, .25);
-      if (!box.every(p => sides.every(q => p[0] * q.o[0] + p[1] * q.o[1] < q.d - f + .04)) || J.moving.some(m => overlaps(m, box))) continue;
-      slab(box, -H, -H + seatH, "seat");
-      for (const b of t.boxes) engrave(b.map(p => rot(x + p[0], y + h * .08 + p[1])), -H + seatH, seatH);
-      out.tag = [...rot(x, y), -H + seatH + .1];
-      break;
+      // On flat stars the leg goes to the eye for the screw, and on from there to the rim.
+      const tip = P(l, 0), k = hole / Math.hypot(...tip), eye = [tip[0] * k, tip[1] * k], d = dist2(eye, c0), N = 20;
+      u = [(eye[0] - c0[0]) / d, (eye[1] - c0[1]) / d];
+      leg(0, d - .24, h0, h0); shape(0, d);
+      from = eye; u = [eye[0] / hole, eye[1] / hole]; l = Math.hypot(...tip) - hole;
+      for (let k = 0; k < N; k++) { const g = [k, k + 1].map(z => [Math.cos(z / N * 2 * Math.PI), Math.sin(z / N * 2 * Math.PI)]); slab([[eye[0] + g[0][0] * .17, eye[1] + g[0][1] * .17], [eye[0] + g[0][0] * .42, eye[1] + g[0][1] * .42], [eye[0] + g[1][0] * .42, eye[1] + g[1][1] * .42], [eye[0] + g[1][0] * .17, eye[1] + g[1][1] * .17]], -H, -H + .25); }
+      legShapes.push(Array.from({length: 8}, (_, k) => [eye[0] + .46 * Math.cos(k * Math.PI / 4), eye[1] + .46 * Math.sin(k * Math.PI / 4)]));
+    } else leg(0, l - .5, h0, h0);
+    shape(0, l);
+    const v = [-u[1], u[0]], start = hole ? .24 : l - .5, end = cutTo([P(start, -h0), P(l + 1.2, -h0), P(l + 1.2, h0), P(start, h0)], deepRim);
+    (out.fixed ??= []).push(end);
+    slab(end, -H, -H + seatH);
+    // Rounded transitions where its two flanks meet the inside of the rim.
+    for (const k of [-1, 1]) {
+      const A = P(0, k * h0), hit = innerRim.map((p, i) => { const q = innerRim[(i + 1) % innerRim.length], e = [q[0] - p[0], q[1] - p[1]], D = u[0] * e[1] - u[1] * e[0], d = [p[0] - A[0], p[1] - A[1]]; return {D, e, r: (d[0] * e[1] - d[1] * e[0]) / D, m: (d[0] * u[1] - d[1] * u[0]) / D}; }).find(x => Math.abs(x.D) > 1e-9 && x.r > 0 && x.m >= -1e-6 && x.m <= 1 + 1e-6);
+      if (!hit) continue;
+      const C = P(hit.r, k * h0), n1 = Math.hypot(...hit.e), sign = (hit.e[0] * v[0] + hit.e[1] * v[1]) * k > 0 ? 1 : -1, d1 = [hit.e[0] / n1 * sign, hit.e[1] / n1 * sign], d2 = [-u[0], -u[1]], half = Math.acos(Math.max(-1, Math.min(1, d1[0] * d2[0] + d1[1] * d2[1]))) / 2;
+      const reach = Math.min(.45, hole ? Math.max(.05, hit.r - .3) : .45, .3 / Math.tan(half)), R = reach * Math.tan(half), b = [d1[0] + d2[0], d1[1] + d2[1]], bl = Math.hypot(...b), O = [C[0] + b[0] / bl * R / Math.sin(half), C[1] + b[1] / bl * R / Math.sin(half)];
+      const p1 = [C[0] + d1[0] * reach, C[1] + d1[1] * reach], p2 = [C[0] + d2[0] * reach, C[1] + d2[1] * reach], a1 = Math.atan2(p1[1] - O[1], p1[0] - O[0]);
+      let turn = Math.atan2(p2[1] - O[1], p2[0] - O[0]) - a1;
+      if (turn > Math.PI) turn -= 2 * Math.PI; if (turn < -Math.PI) turn += 2 * Math.PI;
+      const arc = Array.from({length: 7}, (_, i) => [O[0] + R * Math.cos(a1 + turn * i / 6), O[1] + R * Math.sin(a1 + turn * i / 6)]), root = [C[0] + u[0] * .1 - v[0] * k * .02, C[1] + u[1] * .1 - v[1] * k * .02];
+      if (keepFree.some(x => overlaps(x, [C, p1, p2]))) continue;
+      for (let i = 0; i < 6; i++) { slab([root, arc[i], arc[i + 1]], -H, -H + seatH); corners.push([root, arc[i], arc[i + 1]]); }
     }
   }
+  // LED seat with round ends, shorter than the strip piece: the solder pads at both ends hang in the air.
+  const [u, v] = opt.strip ? [SEAT_HALF, .5] : [.33, .33], ca = Math.cos(opt.angle), sa = Math.sin(opt.angle), rot = (x, y) => [c0[0] + x * ca - y * sa, c0[1] + x * sa + y * ca];
+  const round = (x, y, hx, hy, R) => [[1, 1, 0], [-1, 1, 1], [-1, -1, 2], [1, -1, 3]].flatMap(([a, b, q]) => Array.from({length: 7}, (_, k) => { const g = (q + k / 6) * Math.PI / 2; return rot(x + a * (hx - R) + R * Math.cos(g), y + b * (hy - R) + R * Math.sin(g)); }));
+  const seatShape = round(0, 0, u, v, .3);
+  slab(seatShape, -H, -H + seatH, "seat");
+  // Tag with the number of the plate, cut through, so it reads in any colour. It grows out of the seat or a leg, wherever
+  // the number fits largest, and stays clear of the hooks, the clip and the strip's solder pads.
+  const base = [seatShape, ...legShapes];
+  const away = [...J.moving, ...J.shapes, ...(opt.strip ? [-1, 1].map(k => [[-.42, -.5], [.42, -.5], [.42, .5], [-.42, .5]].map(([a, b]) => rot(k * 1.6 + a, b))) : [])];
+  const ball = m => { const c = [0, 1].map(k => m.reduce((t, p) => t + p[k], 0) / m.length); return {m, c, r: Math.max(...m.map(p => dist2(p, c)))}; }, hot = {base: base.map(ball), away: away.map(ball), moving: J.moving.map(ball)};
+  // On very small plates it may fill the space between two legs.
+  for (const [h, tight] of [...[1.2, 1, .8, .65, .5].map(h => [h, false]), ...[.65, .5, .42].map(h => [h, true])]) {
+    if (out.tag) break;
+    const t = digits(opt.no, h, true), tw = t.width / 2 + .18, th = (t.low + t.high) / 2 + .18, lift = (t.low - t.high) / 2, put = (list, x, y) => list.map(b => b.map(p => rot(x + p[0], y + lift + p[1])));
+    const flatBox = (x, y, m) => [[tw + m, th + m], [-tw - m, th + m], [-tw - m, -th - m], [tw + m, -th - m]].map(([a, b]) => rot(x + a, y + b));
+    const reach = Math.hypot(tw + .25, th + .25), close = (list, c) => list.filter(b => dist2(b.c, c) < b.r + reach), find = () => TAG_SPOTS.find(([x, y]) => {
+      const c = rot(x, y);
+      if (sides.some(q => c[0] * q.o[0] + c[1] * q.o[1] > q.d - f - Math.min(tw, th))) return false;
+      const wide = flatBox(x, y, .12), body = tight ? flatBox(x, y, -.04) : wide;
+      if (!body.every(p => sides.every(q => p[0] * q.o[0] + p[1] * q.o[1] < q.d - f)) || close(tight ? hot.moving : hot.away, c).some(m => overlaps(m.m, wide))) return false;
+      const around = flatBox(x, y, tight ? 0 : .25), near = close(hot.base, c).map(b => b.m).filter(m => overlaps(m, around));
+      if (!near.length) return false;
+      const box = flatBox(x, y, 0), hold = near.map(m => area(cutTo(box, m)));
+      if (tight ? Math.max(...hold) < .05 : hold.some(a => a < .05) || hold.reduce((a, b) => a + b, 0) < .12) return false;
+      const cuts = [flatBox(x, y, -.18)];
+      return !near.some(m => cuts.some(b => overlaps(m, b))) && !(tight ? [...corners, ...J.shapes].some(m => cuts.some(b => overlaps(m, b))) : corners.some(m => overlaps(m, wide)));
+    });
+    const key = [h, tight, tw, th, lift, opt.angle, ...c0, ...legShapes.flat(2), ...sides.map(q => q.d)].map(v => typeof v === "number" ? v.toFixed(3) : v).join();
+    if (!tagCache.has(key)) { if (tagCache.size > 4000) tagCache.clear(); tagCache.set(key, find()); }
+    const best = tagCache.get(key);
+    if (!best) continue;
+    const [bx, by] = best, tagBox = round(bx, by, tw, th, .2);
+    slab(tagBox, -H, -H + seatH, "seat"); out.tagBox = tagBox; out.tagHeight = h;
+    for (const b of put(t.boxes, bx, by)) engrave(b, -H + seatH, seatH);
+    for (const b of put(t.floors, bx, by)) engrave(b, -H + seatH, seatH - .06);
+    out.tag = [...rot(bx, by), -H + seatH + .1];
+  }
   // Notch for a screwdriver under the corner of the flange next to the clip.
-  if (J.ok && !opt.skin && !opt.tube) {
+  if (J.ok && !opt.skin) {
     const i = J.corner, a = halfAngle(sides, i), p = sides[i].a, r = sides[(i + n - 1) % n], b = [-(sides[i].o[0] + r.o[0]), -(sides[i].o[1] + r.o[1])], l = Math.hypot(...b), u = [b[0] / l, b[1] / l], v = [-u[1], u[0]];
     const deep = rim / Math.sin(a) + ci(i) * Math.tan(a) * (1 / Math.sin(a) - 1) - .1, q = (x, y) => [p[0] + u[0] * x + v[0] * y, p[1] + u[1] * x + v[1] * y];
     const from = trim(sides, i) * Math.tan(a) * (1 / Math.sin(a) - 1) + .06;
@@ -755,9 +803,13 @@ function socketSolids(J, opt) {
     out.pry = q(from + .1, 0);
   }
   out.tag ||= [...rot(0, .9), -H + SEAT + .1];
-  if (opt.tube) for (let k = 0; k < 24; k++) {
-    const g = [k, k + 1].map(z => [Math.cos(z / 12 * Math.PI), Math.sin(z / 12 * Math.PI)]);
-    slab([[g[0][0] * .53, g[0][1] * .53], [g[0][0] * .82, g[0][1] * .82], [g[1][0] * .82, g[1][1] * .82], [g[1][0] * .53, g[1][1] * .53]], -H, 0);
+  // Holes for the screws of the service plate, square to the slanted edge.
+  for (const i of opt.bolts || []) {
+    const q = sides[i], t = lean(i), c = 1 / Math.hypot(1, t), mid = (along(q, q.a) + along(q, q.b)) / 2, N = 12;
+    // Drop-shaped, with a 45 degree roof, so they print without support.
+    const round = R => [...Array.from({length: N + 1}, (_, k) => { const g = Math.PI * (.75 + 1.5 * k / N); return [R * Math.cos(g), R * Math.sin(g)]; }), [0, R * Math.SQRT2]];
+    const ring = (x, R) => round(R).map(([h, y]) => [...on(q, mid + h, q.d - .27 * t + (x + y * t) * c), -.27 + (y - x * t) * c]);
+    for (const [x0, x1] of [[-opt.grip - .012, -opt.grip - .004], [.004, .012]]) out.push({a: ring(x0, .165), b: ring(x1, .165), mat: "mark", cut: x0 < 0 && {a: ring(-opt.grip - .1, .165), b: ring(.1, .165)} || {}});
   }
   return out;
 }
@@ -772,8 +824,8 @@ function flange(J) {
 
 const coreSpec = (p, g) => {
   const strip = p.ledType === "strip-30", n = g.spikes.length, plates = g.spikes.map(s => {
-    const top = s === g.top, J = joint(s, g.flat, strip, top);
-    const opt = {strip, tube: top, no: s.no};
+    const J = joint(s, g.flat, strip);
+    const opt = {strip, no: s.no};
     if (g.flat) { // screws near the front and the back corner, away from the seat
       const w = inset(J.sides, () => J.f + .1), y = w.map(q => q[0] * dot(J.X, [0, 1, 0]) + q[1] * dot(J.Y, [0, 1, 0]));
       Object.assign(opt, {skin: SKIN + .02, screws: w.map((q, i) => Math.abs(y[i]) > .5 * Math.max(...y) ? Math.hypot(...q) - .62 : 0)});
@@ -789,6 +841,7 @@ const coreSpec = (p, g) => {
   });
   // Rim thickness inside the notches, square to the glued face: what the steepest edge leaves at the bed.
   const grip = g.flat ? 0 : Math.min(...plates.flatMap(q => q.opt.lean.map(t => (q.J.f - .05 - q.J.H * t) / Math.hypot(1, t))));
+  const joined = !g.flat && plateEdges(g, plates);
   for (const q of plates) {
     const {s, J, opt} = q;
     if (grip) opt.grip = grip;
@@ -798,7 +851,7 @@ const coreSpec = (p, g) => {
   }
   const low = f => Math.min(...plates.map(f)), spec = {strip, plates, pull: Math.max(...plates.map(q => q.J.pull)), push: Math.max(...plates.map(q => q.J.pull * q.J.arm / (s => s.h / 2)(q.s))), margin: low(q => q.margin), free: low(q => q.J.free), strain: Math.max(...plates.map(q => q.J.strain)), ok: plates.every(q => q.J.ok),
     clips: plates.reduce((t, q) => t + q.J.clips.length, 0), overhang: g.flat ? 0 : Math.max(...plates.flatMap(q => q.opt.lean.map(Math.atan))) * 180 / Math.PI, grams: plates.reduce((t, q) => t + q.grams, 0)};
-  if (!g.flat) Object.assign(spec, plateEdges(g, plates), {grip});
+  if (!g.flat) Object.assign(spec, joined, {grip});
   if (g.flat) {
     spec.shell = shellSolids(p, g);
     const vol = q => { const c = mean([...q.a, ...q.b]), face = l => l.slice(2).reduce((t, v, i) => t + Math.abs(dot(sub(l[0], c), cross(sub(l[i + 1], c), sub(v, c)))) / 6, 0); return face(q.a) + face(q.b) + q.a.reduce((t, v, i) => { const j = (i + 1) % q.a.length; return t + face([v, q.a[j], q.b[j], q.b[i]]); }, 0); };
@@ -810,7 +863,7 @@ const coreSpec = (p, g) => {
 };
 // Shared edges of the ball core. The service plate carries the controller and is held by three screws.
 function plateEdges(g, plates) {
-  const free = s => s !== g.top && (g.tube || s.base.every(v => dist(v, g.anchor) > 1e-3));
+  const free = s => s.base.every(v => dist(v, g.anchor) > 1e-3);
   const service = plates.find(q => q.s === (g.chain.find(s => free(s) && s.half === "upper") || g.chain.find(free) || g.chain.at(-1))), edges = [];
   // Screws go in from the inside, so they stay away from the sides where a clip would be in the way.
   const sides = service.J.sides.map((_, i) => i).filter(i => !service.J.clips.some(c => c.i === i)), count = Math.min(3, sides.length), bolted = Array.from({length: count}, (_, k) => sides[Math.floor(k * sides.length / count)]);
@@ -821,6 +874,7 @@ function plateEdges(g, plates) {
     const own = a === service ? i : b === service ? b.J.sides.findIndex(r => dist(r.m, q.m) < 1e-3) : -1;
     edges.push({a, b, along: add(mul(a.J.X, q.e[0]), a.J.Y, q.e[1]), m: q.m, L: q.L, lean: a.opt.lean[i], bolt: bolted.includes(own), glued: own < 0, stage: own >= 0 ? "service" : a.s.half === b.s.half ? a.s.half : "seam"});
   });
+  for (const e of edges) if (e.bolt) for (const q of [e.a, e.b]) (q.opt.bolts ??= []).push(q.J.sides.findIndex(r => dist(r.m, e.m) < 1e-3));
   const of = k => edges.filter(e => e.stage === k).length;
   return {service, edges, bolts: count, glued: edges.filter(e => e.glued).length, clamps: Math.max(of("upper"), of("lower"), of("seam"))};
 }
@@ -829,26 +883,28 @@ function edgeFrame(e) {
   const Y = unit(add(e.a.s.n, e.b.s.n)), side = unit(cross(e.along, Y)), X = dot(side, sub(e.b.s.c, e.a.s.c)) < 0 ? mul(side, -1) : side, Z = cross(X, Y);
   return {X, Y, Z, at: (x, y, z) => add(add(add(e.m, X, x), Y, y), Z, z)};
 }
-// Clamp, seen along the edge: two legs in the notches, a bridge and a tab to pull it off. Prints lying on its side.
+// Clamp, seen along the edge: two springy legs in the notches, a bridge and a tab to pull it off. Prints lying on its side.
+// The gap opens towards the ends; at PINCH_AT below the outer face it is 0.15 mm narrower than the two rims, so it presses.
+const PINCH = .0075, PINCH_AT = -.36;
 function clampShapes(grip) {
-  const x = grip + .015, w = .25;
-  return [[[x, -.52], [x + w, -.52], [x + w, .3], [x, .3]], [[-x - w, -.52], [-x, -.52], [-x, .3], [-x - w, .3]], [[-x - w, .06], [x + w, .06], [x + w, .34], [-x - w, .34]], [[-.12, .34], [.12, .34], [.12, 1], [-.12, 1]]];
+  const top = grip + .02, tip = grip - PINCH, x = grip + .2, legs = k => [[[top, .3], [tip, PINCH_AT], [x, PINCH_AT], [x, .3]], [[tip, PINCH_AT], [grip + .03, -.52], [x, -.52], [x, PINCH_AT]]].map(l => l.map(([a, b]) => [a * k, b]));
+  return [...legs(1), ...legs(-1), [[-x, .06], [x, .06], [x, .34], [-x, .34]], [[-.12, .34], [.12, .34], [.12, 1], [-.12, 1]]];
 }
 const CLAMP = .56; // width along the edge
 
-// Arms that hold the centre plate; never the one with the tube.
+// Arms that hold the centre plate.
 const bridgeArms = n => [0, 1, 2].map(k => Math.round((k + .5) * n / 3) % n);
 
 // Front shell in star coordinates (its open side is the plane y = 0): roof, and a wall behind every socket plate
 // that is closed at the bottom, so the shell stands on the bed with its whole outline.
 function shellSolids(p, g) {
   const n = g.spikes.length, half = Math.PI / n, out = [], Y = [0, -1, 0], shrink = 1 - SKIN / Math.min(...g.spikes.map(s => g.T * Math.cos(s.lean * Math.PI / 180)));
-  const cord = i => !g.tube && (i === 0 || i === n - 1);
+  const cord = i => i === 0 || i === n - 1;
   const edgeCut = v => Math.hypot(v[0], v[2]) < 1e-6 ? .8 : .25; // pointed hole for the cord at the top valley
   for (const t of g.shell.filter(t => t.y < 0)) {
     let pts = t.pts;
     const k = pts.findIndex(v => Math.abs(v[1]) < 1e-6), V = pts[k];
-    if (!g.tube && V[2] > g.v * .999) pts = pts.flatMap((v, i) => i === k ? [add(V, unit(sub(pts[(i + 2) % 3], V)), edgeCut(pts[(i + 2) % 3])), add(V, unit(sub(pts[(i + 1) % 3], V)), edgeCut(pts[(i + 1) % 3]))] : [v]);
+    if (V[2] > g.v * .999) pts = pts.flatMap((v, i) => i === k ? [add(V, unit(sub(pts[(i + 2) % 3], V)), edgeCut(pts[(i + 2) % 3])), add(V, unit(sub(pts[(i + 1) % 3], V)), edgeCut(pts[(i + 1) % 3]))] : [v]);
     out.push({a: pts, b: pts.map(v => mul(v, shrink)), mat: "skin"});
   }
   const holds = bridgeArms(n);
@@ -865,8 +921,7 @@ function shellSolids(p, g) {
       if (lift) piece(x => [[k * w, 0], [k * (x * T - .35), 0], [k * x * T, .35], [k * x * T, Math.max(.36, eave(x))], [k * w, roof(x, w)]]);
       else piece(x => [[k * w, 0], [k * x * T, 0], [k * x * T, eave(x)], [k * w, roof(x, w)]]);
       piece(x => [[0, zs + w], [k * w, zs], [k * w, roof(x, w)], [0, ridge(x)]]);
-      if (s === g.top) { if (w > .95) piece(() => [[k * .9, 0], [k * w, 0], [k * w, SILL], [k * .9, SILL]]); }
-      else piece(() => [...(holds.includes(i) ? [[0, .35], [k * .35, 0]] : [[0, 0]]), [k * w, 0], [k * w, SILL], [0, SILL]]); // pointed notch for the centre plate
+      piece(() => [...(holds.includes(i) ? [[0, .35], [k * .35, 0]] : [[0, 0]]), [k * w, 0], [k * w, SILL], [0, SILL]]); // pointed notch for the centre plate
     }
     s.screwAt = hs;
   });
@@ -913,10 +968,10 @@ const baseSides = s => s.base.map((a, i) => {
 
 // One socket plate with its LEDs, and optionally the spike on it, through the mapping `at` of its own plane.
 function drawPlate(S, q, at, tag, mark) {
-  const {J, opt} = q, w = -J.H + (opt.tube ? .3 : SEAT), n = q.s.n, along = v => { const o = at(0, 0, 0); return unit(sub(at(...v), o)); };
+  const {J, opt} = q, w = -J.H + SEAT, n = q.s.n, along = v => { const o = at(0, 0, 0); return unit(sub(at(...v), o)); };
   for (const x of q.solids) S.prism(x.a.map(v => at(...v)), x.b.map(v => at(...v)), {...tag, mat: x.mat === "plate" ? tag.mat : x.mat});
   const c = Math.cos(opt.angle), s = Math.sin(opt.angle), o0 = opt.at, out = along([0, 0, 1]);
-  for (const y of opt.tube ? [-1.34, 1.34] : [0]) S.led((u, v, h) => at(o0[0] + u * c - (v + y) * s, o0[1] + u * s + (v + y) * c, h + w), {mat: "board", half: tag.half, move: add(tag.move, out, .6), layer: "leds"});
+  S.led((u, v, h) => at(o0[0] + u * c - v * s, o0[1] + u * s + v * c, h + w), {mat: "board", half: tag.half, move: add(tag.move, out, .6), layer: "leds"});
   if (mark) {
     mark("no", at(...q.tag), out, q.s.no);
     mark("seat", at(...o0, w + .1), out);
@@ -969,11 +1024,7 @@ function coreMesh(p, g, spec) {
   }
   // Where the star hangs.
   const half = flat ? "wheel" : "upper", hangTag = {half, layer: "cord"};
-  if (g.tube) {
-    const q = spec.plates.find(q => q.s === g.top), at = planeOf(q), H = q.J.H, up = g.r * .9, tag = {...hangTag, mat: "tube", move: mul(out(q.s), 1.7)};
-    disc(at, .5, -H, up, tag); disc(at, .8, -H - .3, -H, tag); disc(at, .1, up, up + g.r * .35, {...hangTag, mat: "cord", move: mul(out(q.s), 1.7)}, 10);
-    marks.push({type: "tube", at: at(0, 0, .6), n: q.s.n, half, move: tag.move});
-  } else {
+  {
     // Cord with a printed button that rests against the inside of the corner.
     const axis = unit(g.anchor), side = unit(cross(axis, Math.abs(axis[0]) < .9 ? [1, 0, 0] : [0, 1, 0])), at = frame(g.anchor, side, cross(axis, side), axis), low = -buttonDepth(g);
     disc(at, .1, low - .5, g.r * .9, {...hangTag, mat: "cord", move: [0, 0, 0]}, 10);
@@ -985,7 +1036,7 @@ function coreMesh(p, g, spec) {
   // One spike of each length, to show how it sits.
   const front = [.35, -1, .15];
   g.types.forEach(t => {
-    const s = g.spikes.filter(s => s.type === t && s !== g.top && (flat || s.half === "upper")).sort((a, b) => dot(b.n, front) - dot(a.n, front))[0];
+    const s = g.spikes.filter(s => s.type === t && (flat || s.half === "upper")).sort((a, b) => dot(b.n, front) - dot(a.n, front))[0];
     if (s) { const q = spec.plates.find(q => q.s === s); drawSpike(S, q, planeOf(q), {half, move: mul(out(s), 2), layer: "spikes"}); }
   });
   return {tris, marks};
@@ -1044,7 +1095,7 @@ function buttonDepth(g) {
 
 // The spike joint alone: one plate and the lower part of its spike, plate lying flat.
 function jointMesh(p, g, spec) {
-  const S = solids(spec.strip), marks = [], q = spec.plates.find(q => q.s !== g.top && q.s.type === g.types[0]) || spec.plates[0], at = (x, y, w) => [x, y, w];
+  const S = solids(spec.strip), marks = [], q = spec.plates.find(q => q.s.type === g.types[0]) || spec.plates[0], at = (x, y, w) => [x, y, w];
   drawPlate(S, q, at, {mat: "upper", half: "upper", move: [0, 0, 0]}, (type, a, n) => type !== "no" && marks.push({type, at: a, n, half: "upper", move: [0, 0, 0]}));
   const lift = [0, 0, 1.6 + q.s.width * .25];
   drawSpike(S, q, at, {half: "upper", move: lift, layer: "spikes", solid: "flange"}, Math.min(q.s.h, q.s.width * .45));
@@ -1082,20 +1133,27 @@ function quantities(p, g) {
   const L = LED_INFO[p.ledType], C = CONTROLLER_INFO[p.controller];
   const core = coreSpec(p, g), coreG = core.grams + (core.bridgeGrams || 0), shellG = core.shellGrams || 0;
   const spikeGrams = s => core.plates.find(q => q.s === s || q.s.type === s).spikeGrams;
-  const slowFlow = Math.min(p.flowMm3s, 6);
+  // Flat parts: a printed test plate of 7 cm3 took 28 minutes with 0.25 mm layers, whatever the hot end could do.
+  const slowFlow = Math.min(p.flowMm3s, 4.1);
   const time = (gr, flow) => gr / PETG_DENSITY * 1000 / flow / 3600;
-  const spikesG = g.spikes.reduce((s, x) => s + spikeGrams(x) * (x === g.top ? .87 : 1), 0);
-  const tubeLen = g.tube ? tubeLength(g) : 0, tubeG = tubeLen * Math.PI * (.25 - .0625) * PETG_DENSITY;
+  // Spikes: a solid flange, then single walls. Near the tip the slicer slows down to give every layer 5 seconds.
+  const spikeTime = s => {
+    const plate = core.plates.find(q => q.s === s || q.s.type === s), around = plate.s.edges.reduce((a, b) => a + b, 0) * 10, layer = .25, N = 60;
+    let t = plate.flange.volume * 1000 / slowFlow;
+    for (let k = 0; k < N; k++) { const l = around * (1 - (k + .5) / N); t += plate.s.h * 10 / layer / N * Math.max(l * p.wallMm * layer / p.flowMm3s, Math.min(5, l / 15)); }
+    return t / 3600;
+  };
+  const spikesG = g.spikes.reduce((t, s) => t + spikeGrams(s), 0), spikeHours = g.types.reduce((t, x) => t + x.count * spikeTime(x), 0);
   const ledA = g.leds * L.mA / 1000, totalA = ledA + C.mA / 1000;
   const supplyA = [1, 2, 3, 4, 5, 6, 8, 10].find(a => a >= totalA * 1.2);
   const wires = [[22, .053], [20, .0333], [18, .0210]].map(([awg, ohm]) => ({awg, drop: 2 * ohm * p.cableLengthCm / 100 * totalA}));
   const feed = wires.find(w => w.drop <= .3) || wires.at(-1);
   const inside = g.inside, positions = g.spikes.length + g.extra.length;
-  return {L, C, core, spikeGrams, time, slowFlow, spikesG, coreG, shellG, positions, tubeLen, tubeG, ledA, totalA, supplyA, feed, inside, big: tooBig(p, g),
+  return {L, C, core, spikeGrams, time, slowFlow, spikesG, coreG, shellG, positions, spikeTime, spikeHours, ledA, totalA, supplyA, feed, inside, big: tooBig(p, g),
     turn: g.flat ? fitsBed(coreOutline(g), p.printXmm / 10, p.printYmm / 10) : 0,
     ledFits: g.ledFits, roundFits: g.roundFits,
-    segments: positions <= C.segments, petgG: spikesG + coreG + shellG + tubeG, weight: spikesG + coreG + shellG + tubeG + 100,
-    printHours: time(spikesG, p.flowMm3s) + time(coreG + shellG + tubeG, slowFlow)};
+    segments: positions <= C.segments, petgG: spikesG + coreG + shellG, weight: spikesG + coreG + shellG + 100,
+    printHours: spikeHours + time(coreG + shellG, slowFlow)};
 }
 
 // Things that decide whether this star can be built as configured.
@@ -1144,31 +1202,28 @@ function checks(p, g, q) {
 function partsList(p, g) {
   const q = quantities(p, g), flat = g.flat, Word = flat ? "Arm" : "Spike", color = OPTIONS.petgColor[p.petgColor].toLowerCase(), printed = [], bought = [];
   let n = 0;
-  const print = (key, name, qty, note, gr, flow, mode) => printed.push({key, id: "P" + ++n, name, qty, note, grams: gr, hours: q.time(gr, flow), mode});
+  const print = (key, name, qty, note, gr, mode, time = q.time(gr, q.slowFlow)) => printed.push({key, id: "P" + ++n, name, qty, note, grams: gr, hours: time, mode});
   for (const t of g.types) {
-    const count = t.count - (g.top?.type === t ? 1 : 0);
-    if (count) print("spike-" + t.letter, `${Word} ${t.letter}, ${SIDES[t.sides]}`, count,
-      `${cm(t.h)} tall, ${flat ? "base " + cm(t.width) + " across" : t.sides === 3 ? "base edge " + cm(t.sig[0]) : "base " + cm(t.width) + " wide"}`, count * q.spikeGrams(t), p.flowMm3s, "Vase, 3 mm solid bottom, " + color);
+    const count = t.count;
+    print("spike-" + t.letter, `${Word} ${t.letter}, ${SIDES[t.sides]}`, count,
+      `${cm(t.h)} tall, ${flat ? "base " + cm(t.width) + " across" : t.sides === 3 ? "base edge " + cm(t.sig[0]) : "base " + cm(t.width) + " wide"}`, count * q.spikeGrams(t), "Vase, 3 mm solid bottom, " + color, count * q.spikeTime(t));
   }
-  if (g.tube) print("spike-top", `Top ${Word.toLowerCase()}, ${SIDES[g.top.sides]}, open tip`, 1, `cut at ${cm(g.top.h * .63)}, sits under the tube tip`, q.spikeGrams(g.top) * .87, p.flowMm3s, "Vase, 3 mm solid bottom, " + color);
   const numbers = list => { const n = list.map(x => x.s.no).sort((a, b) => a - b); return n.length === 1 ? "number " + n[0] : "numbers " + n.join(", "); };
   for (const t of g.types) {
-    const list = q.core.plates.filter(x => x.s.type === t && x.s !== g.top && x !== q.core.service);
-    if (list.length) print("plate-" + t.letter, `Socket plate ${t.letter}`, list.length, `flat, 5 mm thick, 2 hooks, ${list[0].J.clips.length === 1 ? "1 spring clip" : list[0].J.clips.length + " spring clips"} and a stop, holds ${Word.toLowerCase()} ${t.letter}; ${numbers(list)}`, list.reduce((x, y) => x + y.grams, 0), q.slowFlow, "Normal, flat, white");
+    const list = q.core.plates.filter(x => x.s.type === t && x !== q.core.service);
+    if (list.length) print("plate-" + t.letter, `Socket plate ${t.letter}`, list.length, `flat, 5 mm thick, 2 hooks, ${list[0].J.clips.length === 1 ? "1 spring clip" : list[0].J.clips.length + " spring clips"} and a stop, holds ${Word.toLowerCase()} ${t.letter}; ${numbers(list)}`, list.reduce((x, y) => x + y.grams, 0), "Normal, flat, white");
   }
   if (!flat) {
     const x = q.core.service;
-    print("plate-service", "Service plate", 1, `like plate ${x.s.type.letter}, but screwed in${q.inside ? ", carries the controller" : ""}; number ${x.s.no}`, x.grams, q.slowFlow, "Normal, flat, white");
+    print("plate-service", "Service plate", 1, `like plate ${x.s.type.letter}, but screwed in${q.inside ? ", carries the controller" : ""}; number ${x.s.no}`, x.grams, "Normal, flat, white");
   }
-  if (g.tube) print("plate-top", "Socket plate with tube ring", 1, `holds the tube and the top ${Word.toLowerCase()}; number 1`, q.core.plates.find(x => x.s === g.top).grams, q.slowFlow, "Normal, flat, white");
   if (flat) {
-    const N = g.spikes.length, even = p.shortArms.every(i => p.shortArms.includes(g.tube ? (N + 1 - i) % N + 1 : N + 1 - i));
-    print("shell", "Core shell, front and back", 2, `${cm(g.coreWidth)} wide, ${cm(g.T)} high, ${even ? "both alike" : "the back one mirrored"}`, q.shellG, q.slowFlow, "Normal, open side down, " + color);
-    print("bridge", "Centre plate", 1, g.inside ? "carries the controller and the two middle LEDs" : "carries the two middle LEDs", q.core.bridgeGrams, q.slowFlow, "Normal, flat, white");
+    const N = g.spikes.length, even = p.shortArms.every(i => p.shortArms.includes(N + 1 - i));
+    print("shell", "Core shell, front and back", 2, `${cm(g.coreWidth)} wide, ${cm(g.T)} high, ${even ? "both alike" : "the back one mirrored"}`, q.shellG, "Normal, open side down, " + color);
+    print("bridge", "Centre plate", 1, g.inside ? "carries the controller and the two middle LEDs" : "carries the two middle LEDs", q.core.bridgeGrams, "Normal, flat, white");
   }
-  if (g.tube) print("tube", "Hanger tube with collar", 1, `10 mm outside, 5 mm inside, ${cm(q.tubeLen)} long, collar 16 mm`, q.tubeG, q.slowFlow, "Normal, upright, " + color);
-  else print("button", "Cord button", 1, `${Math.round(25 * Math.max(.7, Math.min(1, g.inradius / 2)))} mm disc with two holes, rests inside the top corner`, 2, q.slowFlow, "Normal, flat, white");
-  if (!flat) print("clamp", "Glue clamp", q.core.clamps, "reused for every glued edge, comes off when the glue has set", q.core.clamps * 1.1, q.slowFlow, "Normal, lying on its side, any colour");
+  print("button", "Cord button", 1, `${Math.round(25 * Math.max(.7, Math.min(1, g.inradius / 2)))} mm disc with two holes, rests inside the top corner`, 2, "Normal, flat, white");
+  if (!flat) print("clamp", "Glue clamp", q.core.clamps, "reused for every glued edge, comes off when the glue has set", q.core.clamps * 1.1, "Normal, lying on its side, any colour");
   let b = 0;
   const buy = (key, name, qty, note) => bought.push({key, id: "B" + ++b, name, qty, note});
   const strip = p.ledType === "strip-30";
@@ -1181,16 +1236,16 @@ function partsList(p, g) {
   buy("data-wire", "Wire 26 AWG", metres(g.hops + (q.inside ? 10 : p.cableLengthCm + 20)), q.inside ? "data links" : "data links and data line down the cable");
   buy("resistor", "Resistor, 330 ohm", "1", "in series with data");
   buy("capacitor", "Capacitor, 1000 uF, 6.3 V or more", "1", "across 5 V and GND");
-  buy("plug", "USB plug, solderable", "1", "fitted after the cable is threaded");
+  buy("plug", "USB plug, solderable", "1", "soldered on before the table test");
   if (flat) buy("screws", "M3 x 8 screws", `${2 * g.spikes.length}`, "cut their own thread in the shells, no nuts");
-  else { buy("screws", "M3 x 10 screws and nuts", `${q.core.bolts} each`, "hold the service plate"); buy("ca", "Superglue, thin liquid (cyanoacrylate)", "1", "runs into the clamped seams of the core by itself"); buy("sandpaper", "Sandpaper, 120 to 180 grit", "1 sheet", "roughens the edges before gluing"); }
+  else { buy("screws", "M3 x 10 screws and nuts", `${q.core.bolts} each`, "hold the service plate"); buy("ca", "Superglue gel (cyanoacrylate)", "1", "fills the small gaps between the edges, which thin superglue cannot"); buy("sandpaper", "Sandpaper, 120 to 180 grit", "1 sheet", "roughens the edges before gluing"); }
   buy("cord", "Hanging cord", metres(p.cordLengthCm + 30), `rated for ${Math.max(5, Math.ceil(q.weight * 10 / 1000))} kg or more, with 30 cm for knots`);
   buy("hook", "Ceiling hook", "1", "same rating as the cord");
   buy("ties", "Small cable ties", "5", "hold cable and controller");
   if (!strip) buy("glue", "Hot glue or superglue", "1", "holds the modules on their plates");
   const spool = (key, col, gr) => buy(key, `PETG filament, ${col}`, grams(gr * 1.1), `10 % spare included, ${Math.ceil(gr * 1.1 / 1000)} spool${gr * 1.1 > 1000 ? "s" : ""} of 1 kg`);
   if (p.petgColor === "white") spool("petg-white", "white", q.petgG);
-  else { spool("petg-spikes", color, q.spikesG + q.shellG + q.tubeG); spool("petg-white", "white", q.coreG); }
+  else { spool("petg-spikes", color, q.spikesG + q.shellG); spool("petg-white", "white", q.coreG); }
   return {printed, bought, q, pieces: printed.reduce((s, x) => s + x.qty, 0)};
 }
 
@@ -1200,7 +1255,7 @@ function guide(p, g, parts) {
   const q = parts.q, id = {}, strip = p.ledType === "strip-30", outside = !q.inside;
   for (const x of [...parts.printed, ...parts.bought]) id[x.key] = x.id;
   const ups = g.chain.filter(s => s.half === "upper").length, n = g.spikes.length, flat = g.flat, w = flat ? "arm" : "spike", last = q.positions;
-  const typeRows = parts.printed.filter(x => x.key.startsWith("spike-") && x.key !== "spike-top");
+  const typeRows = parts.printed.filter(x => x.key.startsWith("spike-"));
   const typeText = typeRows.map(x => `${x.qty} x ${x.id} (${x.name.split(",")[0]})`).join(", ");
   const firstPlate = "plate-" + typeRows[0].key.slice(6), service = q.core.service?.s.no, plateKeys = parts.printed.filter(x => x.key.startsWith("plate-")).map(x => x.key), plateText = plateKeys.map(k => `${parts.printed.find(x => x.key === k).qty} x ${id[k]}`).join(", ");
   const phases = [], phase = title => phases.push({title, steps: []});
@@ -1215,24 +1270,24 @@ function guide(p, g, parts) {
   ], [typeRows[0].key, "leds"]);
   step("test-click", "Check the joint", [
     `Print one socket plate ${id[firstPlate]} flat on the bed, clip up, with the settings from the step "Print the core". Slide the flange of the test ${w} under the two hooks at a slight angle, then press the far side down until the clip snaps.`,
-    `Shake it and push it in every direction: nothing should move. Then tilt the ${w} towards the hooks to take it off.${flat ? "" : " If your fingers cannot do it, put a screwdriver up to 4 mm thick into the notch at the corner next to the clip and press the handle down."}`,
+    `Shake it and push it in every direction: nothing should move. Then tilt the ${w} towards the hooks to take it off.${flat ? "" : " If your fingers cannot do it, put a flat screwdriver, its tip at most 6 mm wide and 1.5 mm thick, into the notch at the corner next to the clip and press the handle down."}`,
     `Do this 20 times and look for white marks on the clip. Leave it closed for some days and check again. Print the rest only when this joint feels right.`
   ], [firstPlate, typeRows[0].key]);
 
   phase("Print the parts");
   step("print-spikes", `Print the ${w}s`, [
-    `Print ${typeText}${g.tube ? `, and 1 x ${id["spike-top"]}` : ""}. Vase mode prints one ${w} per job. Keep the slicer settings from the test.`,
+    `Print ${typeText}. Vase mode prints one ${w} per job. Keep the slicer settings from the test.`,
     g.types.length > 1 ? `Write the letter inside each ${w} as it comes off the printer.${flat ? "" : " The types look alike but have different sizes."}` : `All full ${w}s are identical, so any of them fits any place.`,
-    `Allow about ${hours(q.time(q.spikesG, p.flowMm3s))} of printing at ${p.flowMm3s} mm³/s.`
+    `Allow about ${hours(q.spikeHours)} for all of them with 0.25 mm layers.`
   ], parts.printed.filter(x => x.key.startsWith("spike-")).map(x => x.key));
   step("print-core", "Print the core", [
     `Print the socket plates ${plateText} flat in white, clip up, without supports. In PrusaSlicer use 0.2 or 0.25 mm layers, 3 perimeters and 15 % infill, with Spiral vase off.${flat ? ` Print the centre plate ${id.bridge} the same way.` : ""} Allow about ${hours(q.time(q.coreG, q.slowFlow))}.`,
     ...(flat ? [`Print the two shells in the same PETG as the arms, open side down, without supports and with a brim. Allow about ${hours(q.time(q.shellG, q.slowFlow))}.`] : []),
     ...(flat && q.turn > 0 ? [`Turn each shell about ${Math.round(q.turn)} degrees on the bed, otherwise it does not fit.`] : []),
-    g.tube ? "Print the tube upright on its collar with 4 walls and a brim." : `Print the cord button ${id.button} flat.`,
+    `Print the cord button ${id.button} flat.`,
     ...(flat ? [] : [`Print the ${q.core.clamps} glue clamps ${id.clamp} lying on their side.`]),
-    flat ? `Every plate carries its number, 1 to ${n}, cut through it, clockwise as seen from the front.${g.tube ? " The plate with the tube ring is number 1." : ""} Write the same numbers next to the openings of the shells.` : `Every plate carries its number, cut through it beside the LED seat, and at each edge an engraved number: the plate that belongs there. The numbers at the edges read with the edge at the top; the line under a plate number shows its lower side. If they are hard to read, go over the grooves with a pen. Numbers 1 to ${ups} form the upper half, ${ups + 1} to ${n} the lower half.`
-  ], [...plateKeys, "shell", "bridge", "tube", "button", "clamp"], "map");
+    flat ? `Every plate carries its number, 1 to ${n}, cut through it, clockwise as seen from the front. Write the same numbers next to the openings of the shells.` : `Every plate carries its number, cut through it beside the LED seat, and at each edge an engraved number: the plate that belongs there. The numbers at the edges read with the edge at the top; a line under a plate number shows its lower side where it could be misread. If they are hard to read, go over the grooves with a pen. Numbers 1 to ${ups} form the upper half, ${ups + 1} to ${n} the lower half.`
+  ], [...plateKeys, "shell", "bridge", "button", "clamp"], "map");
 
   phase("Fit and wire the LEDs");
   if (strip) step("prepare-leds", `Cut ${g.leds} strip pieces`, [
@@ -1244,20 +1299,27 @@ function guide(p, g, parts) {
     "Tin all pads before you glue anything."
   ], ["leds"]);
   step("place-leds", "Fix the LEDs on the plates", [
-    `Work flat on the table. Put one LED on the seat in the middle of every socket plate, light towards the side with the clip${g.tube ? "; the plate with the tube ring gets two, one on each side" : ""}.${flat ? " Put one on the front and one on the back of the centre plate." : ""}`,
+    `Work flat on the table. Put one LED on the seat in the middle of every socket plate, light towards the side with the clip.${flat ? " Put one on the front and one on the back of the centre plate." : ""}`,
     strip ? "Wipe the seat with isopropyl alcohol and use the strip's own adhesive. Line the piece up with the seat: the seat is shorter, so the solder pads at both ends hang in the air. Now tin the pads; the iron does not touch the plastic." : "Hold each module with a drop of glue on the back of the board.",
     "Point every data arrow towards the next number on the map."
   ], ["leds", ...plateKeys, "bridge", "glue"], "map");
   if (!flat) step("glue-plates", "Glue the plates into two halves", [
     `Leave the service plate ${service} (${id["plate-service"]}) out; it is never glued. Roughen the slanted edges of the other plates with sandpaper and wipe off the dust.`,
-    `Try it dry first. Put plates 1 to ${ups} together so that the numbers at the edges match: an edge marked 3 belongs to plate 3. Press one clamp ${id.clamp} into the notches of every shared edge.`,
-    "When everything sits right, leave the clamps on and let small drops of thin superglue run into the seams from the inside. Stop 5 mm before each clamp, so that it does not stick. Practise on two plates first, and air the room.",
+    `Try it dry first. Put plates 1 to ${ups} together so that the numbers at the edges match: an edge marked 3 belongs to plate 3. Press one clamp ${id.clamp} into the notches of every shared edge; it has to go in with a little force and hold the two rims together.`,
+    `When everything fits, glue one edge after the other: pull its clamp, put a thin line of superglue gel on one of the two edges, stop 5 mm before the notch so that the clamp does not stick, join the plates and push the clamp back in. Practise on two plates first.`,
+    "Air the room and keep a fan running: superglue vapour leaves a white haze on LEDs and plates.",
     `Wait until the glue is fully hard, about 24 hours, and pull the clamps off by their tabs. Do the same with plates ${ups + 1} to ${n}. Leave the seam between the halves open for now.`
   ], [...plateKeys.filter(k => k !== "plate-service"), "clamp", "ca", "sandpaper"], "join");
   step("solder-chain", `Solder the chain, 1 to ${last}`, [
     `Join 5 V to 5 V and GND to GND, and data out to data in of the next position. ${flat ? "Lay the plates in a ring and leave 5 cm of slack between them." : "Run the wires on the inside of the core."}`,
     flat ? `Go around from 1 to ${n}, then to ${n + 1} on the front and ${n + 2} on the back of the centre plate. The wires will run through the openings in the shell walls.` : `Between positions ${ups} and ${ups + 1} the chain passes from the upper to the lower half. Leave 15 cm of extra wire there, and 10 cm on both sides of position ${service}, so that the service plate can be lifted out later.`
   ], ["power-links", "data-wire"], "map");
+  const corner = flat ? `the valley between arm ${n} and arm 1` : `the corner where ${["", "", "", "three", "four", "five", "six"][g.meet]} plates of the upper half meet`;
+  step("hanger", "Fit the cord, the cable and the USB plug", [
+    `Pass the cord through both holes of the button ${id.button} and knot it. ${flat ? `Its place is ${corner}, where the two shells leave a gap; you lay it in when you close the core.` : `Lead it from the inside out at ${corner}, so that the button rests against the inside.`} This point is up when the star hangs.`,
+    `Lead the power cable out beside the cord and secure it inside with a cable tie. Leave about 5 cm of slack in it at the star, so the cord carries all the weight.`,
+    outside ? "The controller goes to the far end of the cable, next to the USB plug. Solder the plug now." : "Solder the USB plug to the far end now, red to 5 V and black to GND. You need it for the test on the table."
+  ], ["button", "cord", "feed-wire", "plug", "ties"], "hanger");
   step("wire-controller", "Connect the controller", [
     `Connect ${q.C.name} pin ${q.C.pin} through the 330 ohm resistor to the data input of position 1.`,
     "Take 5 V and GND from the cable to the LEDs and to the controller's 5V pin on separate wires, so the LED current does not pass through the board.",
@@ -1282,43 +1344,28 @@ function guide(p, g, parts) {
   ], ["supply"]);
 
   phase("Close and hang the core");
-  const fitTube = [
-    `Push the tube from the inside through the ring of plate 1 until its collar rests against the back of the plate. The collar carries the star, so the tube needs no other lock.`,
-    "Thread the power cable through the tube and secure it inside with a cable tie."
-  ], tubeEnd = [
-    `Slide the top ${w} ${id["spike-top"]} over the tube and press it straight down until the clip snaps. Solder the USB plug last, because it does not fit through the tube.`,
-    "Tie the cord to the tube tip. The cord carries the weight, never the cable or the " + w + "."
-  ];
-  const corner = flat ? `the valley between arm ${n} and arm 1` : `the corner where ${["", "", "", "three", "four", "five", "six"][g.meet]} plates of the upper half meet`;
-  const fitCord = [
-    `Pass the cord through both holes of the button ${id.button} and knot it. Lead it from the inside out at ${corner}, so that the button rests against the inside. This point is up when the star hangs.`,
-    "Lead the power cable out beside the cord and secure it inside with a cable tie. Leave about 5 cm of slack in it at the star, so the cord carries all the weight. Solder the USB plug at the far end."
-  ];
-  if (g.tube) step("hanger", "Fit the tube and the cable", fitTube, ["tube", "feed-wire", "ties"], "hanger");
-  else step("hanger", "Fit the cord and the cable", fitCord, ["button", "cord", "feed-wire", "plug", "ties"], "hanger");
   step("close-core", "Close the core", [
     ...(flat ? [
-      "Lay the back shell on its outside, open side up. Put the three legs of the centre plate into the small notches in its walls and set the front shell on top.",
+      "Lay the back shell on its outside, open side up. Put the three legs of the centre plate into the small notches in its walls lay the cord with its button and the cable into the gap at the top, and set the front shell on top.",
       `Bring every wire out through its opening. Set each socket plate into the end of its arm opening and fix it with two M3 screws, one into the front shell and one into the back shell. The ${n} plates now hold the shells together. Tighten by hand only.`
     ] : [
-      `Put the two halves together dry and check that the numbers match along the seam. Clamp the seam, glue it in the same way and wait another 24 hours. The hole for plate ${service} stays open, so you can reach inside.`,
+      `Put the two halves together dry and check that the numbers match along the seam. Glue the seam in the same way, with the clamps, and wait another 24 hours. The hole for plate ${service} stays open, so you can reach inside.`,
       `Glue one M3 nut into the notch of each of the ${q.core.bolts} neighbouring edges that have a hole. Fold the spare wire inside, away from the LEDs, set plate ${service} into its hole and fix it with ${q.core.bolts} M3 x 10 screws.`,
       `If something fails later, take spike ${service} off and undo these screws to reach the controller and the wires. Every LED sits on the outside of its plate, so taking off its spike is enough.`
     ]),
     "Switch on once more. All LEDs must still light."
   ], ["screws", "shell", "bridge", ...plateKeys, ...(flat ? [] : ["clamp", "ca"])], flat ? "" : "join-service");
-  if (g.tube) step("top-spike", `Fit the top ${w} and the cord`, tubeEnd, ["spike-top", "plug", "cord"]);
   step("hang-core", "Hang the bare core", [
     `Hang it from the hook at working height. The finished star will weigh about ${grams(q.weight)} and needs ${Math.ceil(g.R + 5)} cm of free space around its centre.`,
     `Fitting ${w}s on a hanging core is easier, and no ${w} has to carry the star on the table.`
   ], ["hook", "cord"]);
 
   phase(`Fit the ${w}s`);
-  const hookIn = `Slide the flange under the two hooks at a slight angle, then press near the base on the far side until the clip${q.core.clips > n ? "s snap" : " snaps"}. Never press on the tip.`;
+  const hookIn = `Slide the flange under the two hooks at a slight angle, then press near the base on the far side until the clip${q.core.clips > n ? "s snap" : " snaps"}. Hold the core on the opposite side while you press, and never press on the tip.`;
   g.types.forEach((t, i) => {
     const row = typeRows.find(x => x.key === "spike-" + t.letter);
     if (!row) return;
-    const at = g.chain.filter(s => s.type === t && s !== g.top).map(s => s.no);
+    const at = g.chain.filter(s => s.type === t).map(s => s.no);
     step("fit-" + t.letter, `Fit ${row.qty} x ${w} ${t.letter}`, [
       `Positions ${at.join(", ")}. Start at the top and work down, on opposite sides in turn.`,
       flat ? `The diamond base fits with its ridges to the front and the back. ${hookIn}` : t.sides === 3 || t.sig.at(-1) - t.sig[0] < .1 ? `It fits in any rotation. ${hookIn}` : `The base is not quite regular, so turn it until its outline matches the plate. ${hookIn}`
@@ -1327,9 +1374,8 @@ function guide(p, g, parts) {
 
   phase("Set the light");
   step("segments", q.segments ? `Give every ${w} its own segment` : `Group the ${w}s into segments`, q.segments ? [
-    `In WLED, add ${last} segments. Position ${g.tube ? "1 covers LED 0 to 2; every later position k runs from LED k to k + 1" : "k runs from LED k - 1 to LED k"}. The stop LED is not included.`,
-    `Each segment then takes its own colour and effect.${flat ? ` Segments ${n + 1} and ${n + 2} light the middle; match them to the arms or let them stand out.` : ""}`,
-    ...(g.tube ? [`Set segment 1 to half brightness, because the top ${w} has two LEDs.`] : [])
+    `In WLED, add ${last} segments. Position k runs from LED k - 1 to LED k. The stop LED is not included.`,
+    `Each segment then takes its own colour and effect.${flat ? ` Segments ${n + 1} and ${n + 2} light the middle; match them to the arms or let them stand out.` : ""}`
   ] : [
     `${q.C.name} has ${q.C.segments} segments for ${last} positions. Let neighbouring positions share a segment, or use an ESP32.`
   ]);
@@ -1338,7 +1384,7 @@ function guide(p, g, parts) {
     "Save the result as a preset and select it as the boot preset, so the star comes on this way after a power cut."
   ], [], "full");
   step("store", "Take it down after Christmas", [
-    `Tilt each ${w} towards its hooks to take it off, holding it in the lower half.${flat ? "" : " A screwdriver in the notch next to the clip helps."}${g.tube ? ` Pull the top ${w} straight off along the tube.` : ""}`,
+    `Tilt each ${w} towards its hooks to take it off, holding it in the lower half.${flat ? "" : " A screwdriver in the notch next to the clip helps."}`,
     `Stack ${w}s of the same type inside each other and keep the core with its cable in one piece.`
   ]);
   return phases;
@@ -1363,14 +1409,15 @@ let G, B, undo = [], lastKey = "", lastTime = 0;
 function restore() {
   const saved = store.get("star-config");
   if (saved) { try { S = fromFile(JSON.stringify(saved)); } catch (e) { return; }
-    if (S.notes.includes(NEW_16)) setTimeout(() => toast(`Please note: ${NEW_16}.`, 12000));
-    // The page used to open on 16 spikes. If nothing was ever changed there, open the current default instead.
-    const was = {...DEFAULTS, spikes: 16, hang: "valley"};
-    if (S.name === "My star" && !S.progress.parts.length && !S.progress.steps.length && Object.keys(was).every(k => String(S.params[k]) === String(was[k]))) S.params = {...DEFAULTS};
+        // The page used to open on 16 spikes. If nothing was ever changed there, open the current default instead.
+    const was = {...DEFAULTS, spikes: 16};
+    if (saved.version < 3 && S.name === "My star" && !S.progress.parts.length && !S.progress.steps.length && Object.keys(was).every(k => String(S.params[k]) === String(was[k]))) { S.params = {...DEFAULTS}; return; }
+    const news = S.notes.find(n => n === NEW_16 || n === NEW_HANG);
+    if (news) setTimeout(() => toast(`Please note: ${news}.`, 12000));
     return;
   }
   const old = store.get("star2"); // settings kept by the first version of this page
-  if (old) S.params = checkParams({...DEFAULTS, hang: undefined, spikes: +old.shape || 16, diameterCm: old.d, corePercent: old.k,
+  if (old) S.params = checkParams({...DEFAULTS, spikes: +old.shape || 16, diameterCm: old.d, corePercent: old.k,
     petgColor: String(old.mat).toLowerCase(), light: String(old.led).toLowerCase().replace(" ", "-")}).params;
 }
 const snapshot = () => JSON.stringify({name: S.name, params: S.params, progress: S.progress});
@@ -1384,15 +1431,13 @@ function change(key, fn) {
 const setParams = (set, key = Object.keys(set)[0]) => change(key, () => { S.params = checkParams({...S.params, ...set}).params; });
 
 // --- controls --------------------------------------------------------------
-const CHOICES = [["starType", "c-type"], ["arms", "c-arms"], ["hang", "c-hang"], ["spikes", "c-spikes"], ["petgColor", "c-color"], ["light", "c-light"], ["wallMm", "c-wall"], ["ledType", "c-led"], ["controller", "c-controller"]];
+const CHOICES = [["starType", "c-type"], ["arms", "c-arms"], ["spikes", "c-spikes"], ["petgColor", "c-color"], ["light", "c-light"], ["wallMm", "c-wall"], ["ledType", "c-led"], ["controller", "c-controller"]];
 for (const [key, id] of CHOICES) {
   const keys = Object.keys(OPTIONS[key]);
   if (typeof DEFAULTS[key] === "number") keys.sort((a, b) => a - b);
   $(id).innerHTML = keys.map(k => `<button type="button" data-v="${k}">${OPTIONS[key][k]}</button>`).join("");
   $(id).onclick = e => { const v = e.target.dataset?.v; if (!v) return;
-    const set = {[key]: typeof DEFAULTS[key] === "number" ? +v : v}, next = {...S.params, ...set};
-    // A new shape keeps the hanging point, unless it was simply the usual one for the old shape.
-    if ((key === "spikes" || key === "starType") && S.params.hang === usualHang(S.params)) set.hang = usualHang(next);
+    const set = {[key]: typeof DEFAULTS[key] === "number" ? +v : v};
     setParams(set);
   };
 }
@@ -1422,15 +1467,15 @@ $("f-printer").innerHTML = `<option value="custom">Other printer, enter its volu
   `<optgroup label="${brand}">` + Object.keys(m).map(k => `<option value="${brand}: ${k}">${brand} ${k}</option>`).join("") + "</optgroup>").join("");
 $("f-printer").onchange = e => setParams({printer: e.target.value});
 
-const BALL = {starType: "ball", spikes: 16, hang: "tip"}, BALL_14 = {starType: "ball", spikes: 14, hang: "tip"}, FLAT = {starType: "flat", shortArms: [], bodyPercent: 40, depthPercent: 30};
+const BALL = {starType: "ball", spikes: 16}, BALL_14 = {starType: "ball", spikes: 14}, FLAT = {starType: "flat", shortArms: [], bodyPercent: 40, depthPercent: 30};
 const PRESETS = [
   ["14 spikes, 56 cm", {...BALL_14, diameterCm: 56, corePercent: 27}],
   ["16 spikes, 56 cm", {...BALL, diameterCm: 56, corePercent: 27}],
   ["16 slim spikes, 56 cm", {...BALL, diameterCm: 56, corePercent: 22, ledType: "round-rgb"}],
   ["Window, 30 cm", {...BALL, spikes: 12, diameterCm: 30, corePercent: 34, ledType: "round-rgb"}],
-  ["Flat, 5 arms", {...FLAT, arms: 5, hang: "tip", diameterCm: 56}],
-  ["Flat, 7 arms", {...FLAT, arms: 7, hang: "valley", diameterCm: 56}],
-  ["Flat, 4 long and 4 short", {...FLAT, arms: 8, shortArms: [2, 4, 6, 8], shortPercent: 77, hang: "tip", diameterCm: 56, ledType: "round-rgb"}]
+  ["Flat, 5 arms", {...FLAT, arms: 5, diameterCm: 56}],
+  ["Flat, 7 arms", {...FLAT, arms: 7, diameterCm: 56}],
+  ["Flat, 4 long and 4 short", {...FLAT, arms: 8, shortArms: [2, 4, 6, 8], shortPercent: 77, diameterCm: 56, ledType: "round-rgb"}]
 ];
 $("presets").innerHTML = PRESETS.map((p, i) => `<button type="button" data-i="${i}">${p[0]}</button>`).join("");
 $("presets").onclick = e => { const i = e.target.dataset?.i; if (i) setParams(PRESETS[i][1], "preset" + i); };
@@ -1596,20 +1641,23 @@ function render(cv, opt = {}) {
   const sc = side ? Math.min((W - 24 * dpr) / (D + side), H / Math.max(size, BANANA.height * 1.35)) : Math.min(W, H) / (opt.core ? size : D * 1.2);
   const mid = W / 2 - side / 2 * sc;
   const P = p => [mid + p[0] * sc, H / 2 + H * .03 - p[1] * sc];
+  // Drawing order. Every spike stays inside the cone over its face of the core, so the depth of its face normal, divided by
+  // the distance of the face, puts all spikes in the right order from behind to the front, whichever way the star turns.
+  const order = s => see(s.n)[2] / s.depth;
   const sun = [-.45, .5, .74], clear = S.params.petgColor === "clear", m = PETG[S.params.petgColor], show = opt.spikes || (() => true), T = [];
   G.spikes.forEach((s, j) => {
     if (opt.half && s.half !== opt.half) return;
     const c = see(s.c), tip = see(s.tip), b = s.base.map(see), n = see(s.n);
     let glow = GLOW[S.params.light];
     if (glow === "r") glow = hue(j * 360 / G.spikes.length);
-    if (!show(s)) { T.push({core: s, pts: b, c, n, z: c[2] - .01, glow}); return; }
+    if (!show(s)) { T.push({core: s, pts: b, c, n, k: order(s), z: -1e9, glow}); return; }
     b.forEach((p, i) => {
       const t = [p, b[(i + 1) % b.length], tip];
       let nn = cross(sub(t[1], p), sub(tip, p));
       nn = nn.map(v => v / len(nn));
       if (dot(nn, sub(mean(t), c)) < 0) nn = nn.map(v => -v);
       if (nn[2] < 0 && !clear) return;
-      T.push({t, z: mean(t)[2], nn, glow, c, tip});
+      T.push({t, k: order(s), z: nn[2], nn, glow, c, tip});
     });
   });
   // Flat star: the body continues the surfaces of the arms.
@@ -1620,14 +1668,17 @@ function render(cv, opt = {}) {
     if (nn[2] < 0 && !clear) continue;
     let glow = GLOW[S.params.light];
     if (glow === "r") glow = hue(f.arm * 360 / G.spikes.length);
-    T.push({t: pts, z: mean(pts)[2], nn, glow, c: pts[2], tip: mul(add(pts[0], pts[2], -1), 40), body: true});
+    T.push({t: pts, k: order(G.spikes[f.arm]), z: -see(G.spikes[f.arm].n)[2] * 9, nn, glow, c: pts[2], tip: mul(add(pts[0], pts[2], -1), 40), body: true});
   }
-  T.sort((a, b) => a.z - b.z);
+  // The cord starts at a corner of the core, so its place in the order is the average of the faces that meet there.
+  const meet = G.spikes.filter(s => s.base.some(v => dist(v, G.anchor) < 1e-3));
+  if (!opt.half || opt.cord) T.push({cord: true, k: meet.reduce((t, s) => t + order(s), 0) / meet.length, z: 0});
+  T.sort((a, b) => Math.abs(a.k - b.k) > 1e-9 ? a.k - b.k : a.z - b.z);
   if (side) drawBanana(x, mid + (D / 2 + 3 + BANANA.reach) * sc, H / 2 + H * .03, sc, opt.bananaTurn, pitch, dpr);
   const line = (a, b, col, lw) => { x.strokeStyle = col; x.lineWidth = lw * dpr; x.beginPath(); x.moveTo(...a); x.lineTo(...b); x.stroke(); };
-  if (!opt.half || opt.cord) { const a = P(see(G.anchor)); line(a, [a[0], 0], "#cfc6b8", 1.6); }
   const poly = pts => { x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(...P(p)) : x.moveTo(...P(p))); x.closePath(); };
   for (const f of T) {
+    if (f.cord) { const a = P(see(G.anchor)); line(a, [a[0], 0], "#cfc6b8", 1.6); continue; }
     if (f.core) {
       const front = f.n[2] > 0 && !G.flat;
       poly(f.pts);
@@ -1707,8 +1758,8 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
 // --- 3D view of the core (WebGL) -------------------------------------------
 const MATERIAL = {upper: [.93, .9, .84], lower: [.74, .68, .6], seat: [.55, .75, .82], clip: [.97, .78, .27], hook: [.85, .36, .28], lug: [.85, .36, .28], board: [.1, .1, .11], led: [1, .93, .7],
-  copper: [.85, .55, .3], metal: [.62, .64, .67], dark: [.08, .06, .06], cord: [.8, .76, .7], tube: [.93, .9, .84], pcb: [.12, .3, .55], spike: [1, .8, .3], wheel: [.62, .74, .8], printed: [.93, .9, .84], service: [.93, .58, .36], glue: [.35, .85, .5], clamp: [.85, .36, .28], tag: [.93, .9, .84], mark: [.08, .06, .06], bed: [.24, .22, .21], line: [.42, .38, .36]};
-const MARK_TEXT = {clip: "Spring clip", hook: "Fixed hooks", stop: "Fixed stop", pry: "Notch for a screwdriver", seat: "LED seat", service: "Service plate, screwed", glue: "Glue", clamp: "Clamp, until the glue sets", cord: "Hanging cord", button: "Cord button", tube: "Hanger tube", screw: "M3 screw", bridge: "Centre plate", shell: "Shell", flange: "Solid flange"};
+  copper: [.85, .55, .3], metal: [.62, .64, .67], dark: [.08, .06, .06], cord: [.8, .76, .7], pcb: [.12, .3, .55], spike: [1, .8, .3], wheel: [.62, .74, .8], printed: [.93, .9, .84], service: [.93, .58, .36], glue: [.35, .85, .5], clamp: [.85, .36, .28], tag: [.93, .9, .84], mark: [.08, .06, .06], bed: [.24, .22, .21], line: [.42, .38, .36]};
+const MARK_TEXT = {clip: "Spring clip", hook: "Fixed hooks", stop: "Fixed stop", pry: "Notch for a screwdriver", seat: "LED seat", service: "Service plate, screwed", glue: "Glue", clamp: "Clamp, until the glue sets", cord: "Hanging cord", button: "Cord button", screw: "M3 screw", bridge: "Centre plate", shell: "Shell", flange: "Solid flange"};
 const CORE_VIEWS = { // the flat star has its own angles
   whole: {label: "Assembled", apart: 0, zoom: 1.2, yaw: .4, pitch: .3, show: {upper: 1, lower: 1, leds: 1, spikes: 0}},
   apart: {label: "Taken apart", apart: 1, zoom: .78, yaw: .4, pitch: .22, flat: {yaw: 1.05, zoom: .72}, show: {upper: 1, lower: 1, leds: 1, spikes: 0}},
@@ -1882,7 +1933,7 @@ function drawCoreFacts() {
     ...(G.flat ? [["Each shell", `${grams(q.shellGrams / 2)}, ${cm(G.T)} high, wall ${mm(SKIN)}`]] : []),
     ["Socket plates", `${plates}, about ${grams(each)} each, 5 mm thick`], ...(G.flat ? [] : [["On one print bed", `${coreData.job.count} of ${plates} plates`]]),
     ["Spring clips", `${q.clips}, bars ${mm(q.free)} or longer, bent ${mm(REST)} when closed`], ["Push to remove", `about ${Math.round(q.push)} N (${(q.push / 9.81).toFixed(1)} kg) halfway up, calculated`],
-    ["Joined with", G.flat ? `${2 * plates} x M3 x 8 screws` : `glue on ${q.glued} edges, ${q.bolts} screws on plate ${q.service.s.no}`], ["LED places", G.leds], ["Hangs from", G.tube ? "tube with a collar in plate 1" : "cord with a button inside"]]
+    ["Joined with", G.flat ? `${2 * plates} x M3 x 8 screws` : `glue on ${q.glued} edges, ${q.bolts} screws on plate ${q.service.s.no}`], ["LED places", G.leds], ["Hangs from", "cord with a button inside"]]
     .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
 }
 $("core-views").innerHTML = Object.entries(CORE_VIEWS).map(([k, v]) => `<button type="button" data-view="${k}">${v.label}</button>`).join("");
@@ -1994,14 +2045,14 @@ function drawStages() {
   for (const c of document.querySelectorAll("canvas.stage")) {
     const k = c.dataset.kind, o = {yaw: .4, pitch: .3};
     if (k === "core") render(c, {...o, core: true, spikes: () => false, half: "upper", numbers: true});
-    else if (k === "hanger") render(c, {...o, core: !G.tube && !G.flat, spikes: s => s === G.top});
-    else if (k.startsWith("types:")) render(c, {...o, spikes: s => s === G.top || k.slice(6).includes(s.type.letter)});
+    else if (k === "hanger") render(c, {...o, core: !G.flat, spikes: () => false});
+    else if (k.startsWith("types:")) render(c, {...o, spikes: s => k.slice(6).includes(s.type.letter)});
     else render(c, {...o, pitch: .15});
   }
 }
 
 // --- parts and guide -------------------------------------------------------
-const FILES_NOTE = "There are no print files to download here yet. Sample parts were checked in a slicer and need no supports, but nothing has been printed so far. Print the test parts first.";
+const FILES_NOTE = "There are no print files to download here yet. Sample parts were checked in a slicer and need no supports, but only one test plate has been printed so far. Print the test parts first.";
 function drawParts() {
   const q = B.q, done = new Set(S.progress.parts), key = x => x.key;
   $("totals").innerHTML = [[B.pieces, "printed parts"], [hours(q.printHours), "print time"], [grams(q.petgG * 1.1), "PETG"], [q.totalA.toFixed(1) + " A", "at full white"], [grams(q.weight), "finished weight"]]
@@ -2033,7 +2084,7 @@ $("csv").onclick = () => saveFile(slug() + "-parts.csv", [["ID", "Group", "Part"
   ...B.printed.map(x => [x.id, "Printed", x.name, x.qty, x.mode, x.grams.toFixed(0), x.hours.toFixed(1), x.note]),
   ...B.bought.map(x => [x.id, "Bought", x.name, x.qty, "", "", "", x.note])].map(r => r.map(csv).join(",")).join("\r\n"), "text/csv");
 function markdown() {
-  const p = S.params, q = B.q, out = [`# ${S.name}`, "", `${G.flat ? `Flat star, ${p.arms} arms${p.shortArms.length ? ` (arms ${p.shortArms.join(", ")} at ${p.shortPercent} %)` : ""}, ${p.diameterCm} cm, body ${p.bodyPercent} %, thickness ${p.depthPercent} %,` : `${p.spikes} spikes, ${p.diameterCm} cm, core ${p.corePercent} %,`} hung ${OPTIONS.hang[p.hang].toLowerCase()}, ${OPTIONS.petgColor[p.petgColor]} PETG, ${p.wallMm} mm wall.`, "", `> ${FILES_NOTE}`, "",
+  const p = S.params, q = B.q, out = [`# ${S.name}`, "", `${G.flat ? `Flat star, ${p.arms} arms${p.shortArms.length ? ` (arms ${p.shortArms.join(", ")} at ${p.shortPercent} %)` : ""}, ${p.diameterCm} cm, body ${p.bodyPercent} %, thickness ${p.depthPercent} %,` : `${p.spikes} spikes, ${p.diameterCm} cm, core ${p.corePercent} %,`} ${OPTIONS.petgColor[p.petgColor]} PETG, ${p.wallMm} mm wall.`, "", `> ${FILES_NOTE}`, "",
     "## Printed parts", "", "| ID | Part | Qty | Print mode | PETG | Time |", "|---|---|---|---|---|---|",
     ...B.printed.map(x => `| ${x.id} | ${x.name}: ${x.note} | ${x.qty} | ${x.mode} | ${grams(x.grams)} | ${hours(x.hours)} |`), "",
     "## Bought parts", "", "| ID | Part | Qty |", "|---|---|---|", ...B.bought.map(x => `| ${x.id} | ${x.name}: ${x.note} | ${x.qty} |`), "", "## Assembly", ""];
@@ -2043,7 +2094,7 @@ function markdown() {
     for (const s of ph.steps) { out.push(`${++i}. **${s.title}**${s.parts.length ? ` (${s.parts.join(", ")})` : ""}`, ...s.lines.map(l => `   - ${l}`), ""); }
   }
   out.push("## Positions", "", `| Position | ${G.flat ? "Arm" : "Spike"} | ${G.flat ? "Place" : "Core half"} | First LED | WLED stop |${G.flat ? "" : " Joins plates |"}`, "|---|---|---|---|---|" + (G.flat ? "" : "---|"),
-    ...G.chain.map(s => `| ${s.no} | ${s === G.top ? "Top" : s.type.letter} | ${G.flat ? "ring" : s.half} | ${s.first} | ${s.first + s.leds} |${G.flat ? "" : ` ${B.q.core.plates.find(q => q.s === s).opt.next.join(", ")} |`}`), ...G.extra.map(s => `| ${s.no} | - | ${s.name} | ${s.first} | ${s.first + s.leds} |`), "");
+    ...G.chain.map(s => `| ${s.no} | ${s.type.letter} | ${G.flat ? "ring" : s.half} | ${s.first} | ${s.first + 1} |${G.flat ? "" : ` ${B.q.core.plates.find(q => q.s === s).opt.next.join(", ")} |`}`), ...G.extra.map(s => `| ${s.no} | - | ${s.name} | ${s.first} | ${s.first + 1} |`), "");
   return out.join("\n");
 }
 $("md").onclick = () => saveFile(slug() + "-build-guide.md", markdown(), "text/markdown");

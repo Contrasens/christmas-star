@@ -11,24 +11,24 @@ A 3D-printed, LED-lit hanging Christmas star (Weihnachtsstern). Hollow PETG spik
 The [configurator](configurator/index.html) is the centre of this project: it is where you set the parameters of your own star. It runs in any browser. You can also download `configurator/index.html`; it is one file and works offline.
 
 - **Two star types:** a ball of 12 to 32 spikes, or a [flat faceted star](images/configurator-flat-star.png) with 4 to 12 arms, any of which can be shorter.
-- **Design:** rotating 3D preview with a 19 cm banana for scale. Set the size and proportions, hanging point (at a tip or between tips), PETG colour, light, spike wall, LED type, controller, cord and cable length.
+- **Design:** rotating 3D preview with a 19 cm banana for scale. Set the size and proportions, PETG colour, light, spike wall, LED type, controller, cord and cable length.
 - **Core:** 3D model of the printed core for the current settings, which you can rotate, take apart, view from inside, with spikes or on the print bed, plus close-ups of the spike and plate joints. It is a concept model, not a print file. [Screenshot](images/configurator-core.png)
 - **Checks:** choose your 3D printer from a list or enter its print volume. The configurator checks that every part fits, that the LEDs, their wires and the controller fit, and that WLED has enough segments.
 - **Parts list:** printed and bought parts for the chosen star, with estimated weight and print time. Exports as CSV.
 - **Assembly guide:** step-by-step instructions with steps you can tick off. Includes PrusaSlicer settings. Exports as Markdown.
-- **Save and load:** settings and progress are stored in a JSON file. Try [`example-star.json`](configurator/example-star.json), [`example-star-16.json`](configurator/example-star-16.json) or [`example-flat-star.json`](configurator/example-flat-star.json) with "Open file". Files are format version 3; older files still load. In older files with 16 spikes the shape changes to the current one, and the configurator says so.
+- **Save and load:** settings and progress are stored in a JSON file. Try [`example-star.json`](configurator/example-star.json), [`example-star-16.json`](configurator/example-star-16.json) or [`example-flat-star.json`](configurator/example-flat-star.json) with "Open file". Files are format version 4. Older files still load, and the configurator says what changed, such as the shape of the 16-spike star or how the star hangs.
 
-Weights and times are estimates from the geometry, not from a slicer.
+Weights are estimates from the geometry. Print times are estimates too, fitted to a real test plate.
 
 ## Status
 
 **Design phase. No print files are published yet.** The joint and the core are a concept. Sample parts were run through a slicer, and a first test print is under way. No joint has been proven in print yet, so the generated parts list and guide are a plan, not a tested build.
 
-The default is a **14-spike star hung at a tip**, built from flat, numbered socket plates that are glued together; see [`docs/design.md`](docs/design.md). A 16-spike version and a [flat faceted star](docs/flat-star.md) are also available. An earlier 14-spike construction with an LED ball and light funnels is outdated and kept only in [`docs/archive`](docs/archive/).
+The default is a **14-spike star**, built from flat, numbered socket plates that are glued together; see [`docs/design.md`](docs/design.md). A 16-spike version and a [flat faceted star](docs/flat-star.md) are also available. An earlier 14-spike construction with an LED ball and light funnels is outdated and kept only in [`docs/archive`](docs/archive/).
 
 | Item | Current direction | State |
 |---|---|---|
-| Shape | 14 spikes: 12 pentagonal, 2 hexagonal, one pointing straight up | Default |
+| Shape | 14 spikes: 12 pentagonal, 2 hexagonal, hung from the core between the spikes | Default |
 | Spikes | Vase mode with a solid flange, held by hooks and a spring clip, detachable | Required |
 | Supports | None | Required |
 | Size | 56 cm used so far (at least 50 cm wanted), scalable for smaller stars | Diameter to be confirmed |

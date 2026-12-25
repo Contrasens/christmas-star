@@ -30,3 +30,4 @@ All steps took place on 2026-12-25, in this order.
 17. **Glue instead of cable ties** on the ball star. Printed clamps hold the numbered plates while the glue sets, and one screwed service plate keeps the electronics reachable.
 18. **Round 16-spike star.** The 16 triangles gave a long core, so this version now uses 12 pentagonal and 4 hexagonal spikes on a round core. Plates got rounded corners, cut-through numbers and shorter LED seats.
 19. **Joint redesigned.** Spring clips on every side were replaced by two fixed hooks, a stop and a spring clip on the far side (two on flat-star arms) that stays slightly bent, so the spike has no play. A spike now comes off by tilting.
+20. **No hanger tube.** Every star now hangs by a cord from its core, between the spikes, and the choice of hanging point is gone. Superglue gel replaced thin superglue, because it fills the small gaps between the plates.

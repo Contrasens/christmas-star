@@ -20,7 +20,7 @@ The strip was preferred for the large star because it is already self-adhesive. 
 - **Data:** pin D4, with a 330 ohm resistor in series.
 - **Capacitor:** 1000 uF, 6.3 V or more, between 5 V and GND near the LEDs.
 - **Wire:** 22 AWG for 5 V and GND, 26 AWG for data.
-- **Current:** about 60 mA per RGB LED at full white, so roughly 0.9 A for the 15 LEDs of the default star, plus the controller.
+- **Current:** about 60 mA per RGB LED at full white, so roughly 0.8 A for the 14 LEDs of the default star, plus the controller.
 
 Cut the strip through the middle of the pads and follow the arrow for the data direction.
 
