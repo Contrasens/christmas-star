@@ -133,7 +133,8 @@ textarea{width:100%;height:min(52vh,420px);font:14px/1.45 ui-monospace,Menlo,Con
   <dl id="core-facts"></dl>
   <h3>How it works</h3>
   <ul class="how" id="how-ball"><li><b>Spikes</b> print in vase mode with 1 mm of solid layers at the bottom. These layers form a flange with a large opening for the light.</li>
-  <li><b>Hooks and clip</b>: two fixed hooks hold the flange on one side. One spring clip on the far side stays slightly bent when closed; its sloped tooth pushes the flange onto the plate, against the hooks and against a fixed stop. A thin lip runs around the other sides, 0.3 mm from the flange. Short ribs on it reach the flange and take up the play; on the sides where the clip does not press they keep 0.1 mm of air, so that a tight print still goes on.</li>
+  <li><b>Hooks and clip</b>: two fixed hooks hold the flange, on two neighbouring sides, or on one side where the LED strip needs the room. One spring clip across from them stays slightly bent when closed; its sloped tooth pushes the flange onto the plate, against the hooks and, where both are on one side, against a fixed stop. A thin lip runs around the other sides, 0.3 mm from the flange. Short ribs on it reach the flange and take up the play; on the sides where the clip does not press they keep 0.1 mm of air, so that a tight print still goes on.</li>
+  <li><b>Which spike goes where</b>: a star has at most two kinds of spikes. Where there are two, A and B, the letter is cut into the underside of each spike and into the rim of each plate it belongs on. Turn the spike until letter lies on letter.</li>
   <li><b>Taking a spike off</b>: tilt it towards the hooks. If it sits tight, a small flat screwdriver, pushed into the slot at the corner next to the clip, opens the clip.</li>
   <li><b>The core</b> is made of flat plates, one per spike. Their slanted edges set the angles. The edges are glued; a clamp sits in the notches of each edge until the glue is hard, then it comes off.</li>
   <li><b>Numbers</b>: each plate shows its own number and, at every edge, the number of its neighbour. The parts list and the guide use the same numbers.</li>
@@ -141,7 +142,7 @@ textarea{width:100%;height:min(52vh,420px);font:14px/1.45 ui-monospace,Menlo,Con
   <li><b>LEDs</b> go onto the plates while these still lie on the table, and shine straight into the spike.</li>
   <li><b>Printing</b>: every plate lies flat on the bed with the clip up. Nothing needs supports.</li></ul>
   <ul class="how" id="how-flat" hidden><li><b>Arms</b> print in vase mode with 1 mm of solid layers at the bottom. These layers form a flange with a large opening for the light.</li>
-  <li><b>Hooks and clip</b>: two fixed hooks hold the flange on one side. Two spring clips on the far side stay slightly bent when closed; their sloped teeth push the flange onto the plate, against the hooks and against a fixed stop. A thin lip runs around the other sides, 0.3 mm from the flange. Short ribs on it reach the flange and take up the play; on the sides where the clips do not press they keep 0.1 mm of air, so that a tight print still goes on.</li>
+  <li><b>Hooks and clip</b>: two fixed hooks hold the flange, on two neighbouring sides. Two spring clips across from them stay slightly bent when closed; their sloped teeth push the flange onto the plate, against the hooks and, where both are on one side, against a fixed stop. A thin lip runs around the other sides, 0.3 mm from the flange. Short ribs on it reach the flange and take up the play; on the sides where the clips do not press they keep 0.1 mm of air, so that a tight print still goes on.</li>
   <li><b>Taking an arm off</b>: tilt it towards the hooks.</li>
   <li><b>Two shells</b>, front and back, continue the surfaces of the arms, so the middle of the star glows too. Each socket plate is screwed to both shells and holds them together.</li>
   <li><b>The centre plate</b> sits in notches between the shells. It carries the two middle LEDs and, if there is room, the controller.</li>
@@ -488,15 +489,15 @@ function largestDiameter(p) {
 const add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k], mul = (a, k) => a.map(v => v * k), unit = a => mul(a, 1 / (len(a) || 1));
 
 // --- joint between spike and core (cm) -------------------------------------
-// The solid flange of a spike lies on the rim of its socket plate. Two fixed hooks hold it on one side. On the far side
-// one spring clip stays bent when it is closed: its sloped tooth pushes the flange down, against the hooks and against a
+// The solid flange of a spike lies on the rim of its socket plate. Two fixed hooks hold it, on two neighbouring sides if
+// the LED board leaves room, else on one side. On the far side one spring clip stays bent when it is closed: its sloped tooth pushes the flange down, against the hooks and against a
 // fixed stop, so nothing can rattle; more stops touch the flange on every other side. Tilting the spike towards the hooks
 // opens it, and so does a screwdriver that pushes the clip in.
 const FLANGE = .1, CLIP_TOP = FLANGE + .4, HOOK_TOP = FLANGE + .34, STOP_TOP = FLANGE + .14, FOOT = .03, SEAT = .2, SEAT_HALF = 1.05, SKIN = .12, WALL = .4, SILL = .6, NOTCH = .31; // half width of the notch for a clamp or a screw
 const GAP = .025; // between the flange and the edge of its plate
 const REST = .08, GRIP = .09, SPARE = .025; // bend of the closed clip, further bend until it lets go, reserve for tolerances
 const FIT = .01, LEAN = .12; // gap between the flange and every fixed face; how far those faces lean away per unit of height
-const HOOKED = .15, HOOK_FOOT = .32, BLOCK = .6, ROOT = .4, STOP = .7, LIP_AT = .03, LIP = .17, EASE = .12; // the lip: distance from the flange, and where it and the rim end; slope beside a clamp notch
+const HOOKED = .15, HOOK_FOOT = .32, BLOCK = .6, ROOT = .4, STOP = .7, HOOK = .9, REACH = .17, LIP_AT = .03, LIP = .17, EASE = .12; // the lip: distance from the flange, and where it and the rim end; slope beside a clamp notch
 const RIB = .35, RIB_FREE = .01; // width of the ribs on the lip; their distance from the flange where nothing pushes it against them
 const PETG_E = 1800, HOLD = 1.86; // N/mm2; pull on a 45 degree tooth for one unit of side force, friction 0.3
 
@@ -623,12 +624,50 @@ function jointPlaces(sides, f, flat) {
         }
         if (!best || Math.abs(best.off) > NOTCH + .14 + wide / 2 || moving.some(m => hookShapes.some(s => overlaps(s, m)))) return;
         const arm = Math.min(...g.map(c => far(c.at)));
-        out.push({hook: {i, wide, hooks}, clips: g, stop: best, arm, corner: end(g[0].i, g[0].back), shapes: [...hookShapes, best.shape], moving, way,
+        out.push({hook: {at: hooks.map(([a, b]) => ({i, a, b})), sides: [i]}, clips: g, stop: best, arm, corner: end(g[0].i, g[0].back), shapes: [...hookShapes, best.shape], moving, way,
           score: arm + .5 * Math.min(...g.map(c => c.free)) - Math.abs(best.off) - (g.length - 1) * 3});
       });
     }
   });
-  return out.sort((a, b) => b.score - a.score);
+  // Better than both hooks on one side: one on each of two neighbouring sides. The clip then presses the flange into both,
+  // so they are the stop as well, and hooks and clip hold it at three points far apart. On a ball two clips come last,
+  // because there is no slot for a screwdriver to open both. The spike swings about the corner
+  // between the hooks; the further they are from it, the more the flange has to shift to get under them (REACH).
+  const groups = [...clips.map(c => [c]), ...pairs.flatMap((c, k) => pairs.slice(k + 1).filter(d => d.i !== c.i && end(c.i, c.back) === end(d.i, d.back)).map(d => [c, d]))].filter(g => g.length < 2 || !overlaps(g[0].shape, g[1].shape));
+  const ease = NOTCH + EASE + .02, spots = (i, k) => {
+    const q = sides[i], box = (a, b) => ({i, a, b, u: k, mid: sidePoint(q, false, (a + b) / 2, f), shape: sideBox(q, false, a - .07, b + .07, .3, f + .06 + HOOK_FOOT + .08)});
+    return [[from(i, false), q.L / 2 - ease], [q.L / 2 + ease, q.L - from(i, true)]].flatMap(([lo, hi]) => {
+      const w = Math.min(HOOK, hi - lo), room = hi - lo - w, steps = room > .8 ? 2 : room > .15 ? 1 : 0;
+      return w < .5 ? [] : Array.from({length: steps + 1}, (_, t) => box(lo + (steps ? room * t / steps : 0), lo + (steps ? room * t / steps : 0) + w));
+    });
+  };
+  const places = sides.map((_, i) => spots(i));
+  sides.forEach((h, i) => {
+    const j = (i + 1) % n, g2 = sides[j], D = cross2(h.o, g2.o), P = g2.a;
+    if (D < .3) return;
+    for (const g of groups) {
+      if (g.some(c => c.i === i || c.i === j)) continue;
+      const F = g.reduce((t, c) => [t[0] + c.o[0], t[1] + c.o[1]], [0, 0]), a = -cross2(F, g2.o) / D, b = -cross2(h.o, F) / D; // pressure on both hooks
+      if (Math.min(a, b) < .35 * Math.max(a, b)) continue;
+      const way = flat || g.length > 1 ? null : g[0].way ||= releaseWay(sides, f, g[0]), moving = [...g.map(c => c.shape), ...(way ? [way.shape] : [])], free = t => !moving.some(m => overlaps(t.shape, m));
+      const A = places[i].filter(free), B = places[j].filter(free), away = Math.min(...g.map(c => dist2(c.at, P)));
+      for (const s of A) for (const t of B) {
+        const gap = dist2(s.mid, t.mid), reach = Math.abs(cross2([t.mid[0] - s.mid[0], t.mid[1] - s.mid[1]], [P[0] - s.mid[0], P[1] - s.mid[1]])) / gap / away;
+        if (reach > 2 * REACH || overlaps(s.shape, t.shape)) continue;
+        out.push({hook: {at: [s, t].map(({i, a, b}) => ({i, a, b})), sides: [i, j], gap, reach}, clips: g, stop: null, arm: Math.min(...g.map(c => Math.min(h.d - at2(c.at, h.o), g2.d - at2(c.at, g2.o)))), corner: end(g[0].i, g[0].back), shapes: [s.shape, t.shape], moving, way,
+          score: 100 + 3 * steady(sides, [s.mid, t.mid, ...g.map(c => c.at)]) + .5 * Math.min(...g.map(c => c.free)) - (g.length - 1) * (flat ? 3 : 150) - 100 * Math.max(0, reach - REACH)});
+      }
+    }
+  });
+  // For each pair of hook sides and each clip only the best place stays, and ten of these; the others hardly differ. Where
+  // the LED board has no room between hooks on two sides, a place with both on one side follows.
+  const seen = new Set();
+  return out.sort((a, b) => b.score - a.score).filter(x => { const key = [x.hook.sides, x.clips.map(c => [c.i, c.back])].join(); return x.stop || seen.size < 10 && !seen.has(key) && seen.add(key); });
+}
+// How well a few points hold the flange down: tilting it lifts them around the far edge of the rim. The weakest direction counts.
+function steady(sides, points) {
+  const pts = sides.map(q => q.a), dirs = Array.from({length: 24}, (_, k) => [Math.cos(k * Math.PI / 12), Math.sin(k * Math.PI / 12)]);
+  return Math.min(...dirs.map(([x, y]) => { const edge = Math.min(...pts.map(p => p[0] * x + p[1] * y)); return Math.sqrt(points.reduce((t, p, k) => t + (k < 2 ? 1 : .3) * (p[0] * x + p[1] * y - edge) ** 2, 0)); }));
 }
 
 // Sizes of the joint on spike s and the place of its LED seat.
@@ -705,9 +744,9 @@ const dist2 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 // The wide part of the rim with the lip on it: everywhere but at the clip, the screwdriver slot, the LED board and the
 // clamp notches. Each piece: side, start, end, does it reach the corner before it and after it.
 function lipPieces(J, seat, strip, flat) {
-  if (!J.stop) return [];
-  const {sides, n, f} = J, x = Math.cos(seat.angle), y = Math.sin(seat.angle), at = seat.at, out = [], STEP = .05, half = NOTCH + EASE;
-  const board = (u, v) => [[-u, -v], [u, -v], [u, v], [-u, v]].map(([a, b]) => [at[0] + a * x - b * y, at[1] + a * y + b * x]);
+  if (!J.hook) return [];
+  const {sides, n, f} = J, x = Math.cos(seat.angle), y = Math.sin(seat.angle), c0 = seat.at, out = [], STEP = .05, half = NOTCH + EASE;
+  const board = (u, v) => [[-u, -v], [u, -v], [u, v], [-u, v]].map(([a, b]) => [c0[0] + a * x - b * y, c0[1] + a * y + b * x]);
   // The bar of a clip moves only up to its root.
   const taken = [...J.clips.map(c => sideBox(sides[c.i], c.back, c.a0 - .03, c.a1 + c.free - .02, .3, f + .29 + REST + GRIP + SPARE + c.t)), ...(J.way ? [J.way.shape] : []), ...(strip ? [board(1.75, .56), board(2.05, .42)] : [board(.62, .62)])];
   sides.forEach((q, i) => {
@@ -730,11 +769,11 @@ function lipPieces(J, seat, strip, flat) {
   });
   // Ribs reach the flange: one on each half of a side, except next to the hooks and where the stop is. The clip presses the
   // flange against some sides; on the others a hair of air keeps a tight print from jamming.
-  const h = sides[J.hook.i].o, s = sides[J.stop.i].o, D = h[0] * s[1] - h[1] * s[0];
+  const at = J.hook.at, h = sides[at[0].i].o, s = sides[J.stop ? J.stop.i : at[1].i].o, D = h[0] * s[1] - h[1] * s[0];
   for (const l of out) {
-    if (l.i === J.hook.i || l.b - l.a < RIB + .1) continue;
+    if (J.stop && l.i === at[0].i || l.b - l.a < RIB + .1) continue;
     const o = sides[l.i].o, a = (o[0] * s[1] - o[1] * s[0]) / D, b = (h[0] * o[1] - h[1] * o[0]) / D, c = (l.a + l.b) / 2;
-    if (l.i === J.stop.i && l.a < J.stop.x + STOP && l.b > J.stop.x) continue;
+    if ([...at, ...(J.stop ? [{i: J.stop.i, a: J.stop.x, b: J.stop.x + STOP}] : [])].some(t => l.i === t.i && l.a < t.b && l.b > t.a)) continue;
     l.rib = {a: c - RIB / 2, b: c + RIB / 2, gap: a > -1e-6 && b > -1e-6 ? 0 : RIB_FREE};
   }
   return out;
@@ -772,6 +811,21 @@ function digits(number, h, mark = false) {
   const over = {0: 0, 1: 1, 2: 2, 5: 5, 6: 9, 8: 8, 9: 6}, back = [...text].reverse().map(c => over[c] ?? "x").join(""), line = mark && !/x|^0/.test(back) && back !== text;
   if (line) box(boxes, -width / 2, width / 2, -h * .5 - .24, -h * .5 - .12);
   return {boxes, floors, width, low: h / 2 + (line ? .24 : 0), high: h / 2};
+}
+// The letter of a spike type, cut into the rim of the plate and, at the same spot, into the underside of the flange. The
+// spike belongs where letter lies on letter. Seen from outside the star; the flange carries it mirrored, to be read from below.
+const LETTER = .39, LETTER_DEPTH = .05;
+function letterMark(J, letter, mirror) {
+  const strokes = {A: [[0, 0, .32, 1], [.68, 1, 1, 0], [.32, 1, .68, 1], [.13, .34, .87, .34]], B: [[0, 0, 0, 1], [0, 1, .68, 1], [.68, 1, 1, .76], [1, .76, .68, .5], [0, .5, .68, .5], [.68, .5, 1, .24], [1, .24, .68, 0], [.68, 0, 0, 0]]}[letter];
+  if (!strokes || !J.hook) return null;
+  // Beside a hook, on the half of the side that has no number, and not at the corner with the slot for the screwdriver.
+  const h = LETTER, t = .075, w = h * .72, spot = J.hook.at.map(({i}) => { const q = J.sides[i]; return {i, lo: trim(J.sides, i) + .1, hi: q.L / 2 - NOTCH - EASE - .06}; }).filter(x => x.i !== J.way?.i && x.hi - x.lo > w + .04)[0];
+  if (!spot) return null;
+  const q = J.sides[spot.i], c = (spot.lo + spot.hi) / 2, at = (x, y) => sidePoint(q, false, c + (mirror ? x : -x), .3 - y);
+  return strokes.map(([x0, y0, x1, y1]) => {
+    const a = [(x0 - .5) * (w - t), (y0 - .5) * (h - t)], b = [(x1 - .5) * (w - t), (y1 - .5) * (h - t)], l = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / l * t / 2, (b[1] - a[1]) / l * t / 2];
+    return [[a[0] - u[0] - u[1], a[1] - u[1] + u[0]], [a[0] - u[0] + u[1], a[1] - u[1] - u[0]], [b[0] + u[0] + u[1], b[1] + u[1] - u[0]], [b[0] + u[0] - u[1], b[1] + u[1] + u[0]]].map(([x, y]) => at(x, y));
+  });
 }
 // The part of convex outline a inside the convex, counter-clockwise outline b.
 function cutTo(a, b) {
@@ -830,6 +884,7 @@ function socketSolids(J, opt) {
     const T = corner(sides, top0, j, cut(j)), B = corner(sides, low0, j, under(j)), I = corner(sides, inn, j, ci(j));
     for (let k = 0; k < ARC; k++) slab([T[k], T[k + 1], I[k + 1], I[k]], -H, 0, "plate", [B[k], B[k + 1], I[k + 1], I[k]]);
   });
+  for (const b of opt.letter && letterMark(J, opt.letter, false) || []) engrave(b, 0, .1);
   const onSide = (i, back, pts, a0, a1, mat) => { const at3 = a => pts.map(([x, w]) => [...sidePoint(sides[i], back, a, x), w]); out.push({a: at3(a0), b: at3(a1), mat}); };
   if (J.hook) {
     // Hooks: posts that stand on the bed and are joined to the rim; the underside of the lip rises at 45 degrees and
@@ -837,17 +892,17 @@ function socketSolids(J, opt) {
     // Below the lip the post stands right behind the inner wall of the flange. It leans back a little, because the lower
     // edge of the flange swings towards it when the spike tilts, and its foot is set back for a wide first layer.
     const c = f + FIT, foot = f + .06 + HOOK_FOOT, z = FLANGE - FIT, back = c + (z - FOOT) * .08;
-    for (const [a, b] of J.hook.hooks) {
-      onSide(J.hook.i, false, [[rim - .06, -H], [foot, -H], [foot, 0], [rim - .06, 0]], a, b, "hook");
-      onSide(J.hook.i, false, [[back, -.01], [foot, -.01], [foot, HOOK_TOP], [c, HOOK_TOP], [c, z]], a, b, "hook");
-      onSide(J.hook.i, false, [[c, z], [f - HOOKED, FLANGE + HOOKED], [f - HOOKED, HOOK_TOP - .12], [f - .03, HOOK_TOP], [c, HOOK_TOP]], a, b, "hook");
+    for (const {i, a, b} of J.hook.at) {
+      onSide(i, false, [[rim - .06, -H], [foot, -H], [foot, 0], [rim - .06, 0]], a, b, "hook");
+      onSide(i, false, [[back, -.01], [foot, -.01], [foot, HOOK_TOP], [c, HOOK_TOP], [c, z]], a, b, "hook");
+      onSide(i, false, [[c, z], [f - HOOKED, FLANGE + HOOKED], [f - HOOKED, HOOK_TOP - .12], [f - .03, HOOK_TOP], [c, HOOK_TOP]], a, b, "hook");
     }
     // The clip pushes the flange against one solid stop. Around it runs a thin lip close to the flange, on the wide part of
     // the rim. It does not touch: a print is never exact, and a lip that touches all around would jam. Short ribs on it do.
     const post = (i, c, a, b) => onSide(i, false, [[c, -.01], [wide, -.01], [wide, STOP_TOP], [c + LEAN * FLANGE + .07, STOP_TOP], [c + LEAN * FLANGE, FLANGE]], a, b, "hook");
     const face = f + LIP_AT;
-    post(J.stop.i, f, J.stop.x, J.stop.x + STOP);
-    onSide(J.stop.i, false, [[rim - .06, -H], [wide, -H], [wide, 0], [rim - .06, 0]], J.stop.x, J.stop.x + STOP, "hook");
+    if (J.stop) post(J.stop.i, f, J.stop.x, J.stop.x + STOP);
+    if (J.stop) onSide(J.stop.i, false, [[rim - .06, -H], [wide, -H], [wide, 0], [rim - .06, 0]], J.stop.x, J.stop.x + STOP, "hook");
     for (const {i, a, b, rib} of lips) {
       if (b > a) post(i, face, a, b);
       if (rib) post(i, f + rib.gap, rib.a, rib.b);
@@ -1068,7 +1123,8 @@ function* specSteps(p, g) {
   const strip = p.ledType === "strip-30", n = g.spikes.length, plates = [];
   for (const s of g.spikes) {
     const J = yield* jointSteps(s, g.flat, strip);
-    const opt = {strip, no: s.no};
+    // Where one kind of spike fits in any rotation there is nothing to tell apart. Arms of a flat star differ in length.
+    const opt = {strip, no: s.no, letter: g.flat || g.types.length < 2 ? null : s.type.letter};
     if (g.flat) { // screws near the front and the back corner, away from the seat
       const w = inset(J.sides, () => J.f + .1), y = w.map(q => q[0] * dot(J.X, [0, 1, 0]) + q[1] * dot(J.Y, [0, 1, 0]));
       Object.assign(opt, {skin: SKIN + .02, screws: w.map((q, i) => Math.abs(y[i]) > .5 * Math.max(...y) ? Math.hypot(...q) - .62 : 0)});
@@ -1089,7 +1145,7 @@ function* specSteps(p, g) {
   for (const q of plates) {
     const {s, J, opt} = q;
     if (grip) opt.grip = grip;
-    const solids = socketSolids(J, opt), fl = flange(J), grams = (spikeShape(s, p).area * p.wallMm / 10 + fl.volume) * PETG_DENSITY;
+    const solids = socketSolids(J, opt), fl = Object.assign(flange(J), {letter: opt.letter && letterMark(J, opt.letter, true)}), grams = (spikeShape(s, p).area * p.wallMm / 10 + fl.volume) * PETG_DENSITY;
     // Worst case for the joint: the spike points sideways and its weight levers it off the clip.
     Object.assign(q, {solids, tag: solids.tag, grams: volumeOf(solids) * PETG_DENSITY, flange: fl, spikeGrams: grams, margin: J.hold * J.arm / (grams * .00981 * s.h / 3)});
     yield;
@@ -1249,13 +1305,20 @@ function drawPlate(S, q, at, tag, mark) {
     mark("no", at(...q.tag), out, q.s.no);
     mark("seat", at(...o0, w + .1), out);
     for (const c of J.clips) mark("clip", at(...sidePoint(J.sides[c.i], c.back, c.a0 + BLOCK / 2, J.f + .15), CLIP_TOP), out);
-    if (J.hook) { const h = J.sides[J.hook.i]; mark("hook", at(...sidePoint(h, false, J.hook.hooks[0][0] + .2, J.f + .1), HOOK_TOP), out); mark("stop", at(...sidePoint(J.sides[J.stop.i], false, J.stop.x + STOP / 2, J.f + .15), STOP_TOP), out); }
+    if (J.hook) {
+      const [t] = J.hook.at, rib = q.opt.lips.find(l => l.rib), spot = J.stop ? [J.stop.i, J.stop.x + STOP / 2] : rib && [rib.i, (rib.rib.a + rib.rib.b) / 2];
+      mark("hook", at(...sidePoint(J.sides[t.i], false, t.a + .2, J.f + .1), HOOK_TOP), out);
+      if (spot) mark("stop", at(...sidePoint(J.sides[spot[0]], false, spot[1], J.f + .15), STOP_TOP), out);
+    }
+    const letter = q.opt.letter && letterMark(J, q.opt.letter, false);
+    if (letter) mark("letter", at(...[0, 1].map(k => letter.flat().reduce((t, v) => t + v[k], 0) / letter.flat().length), 0), out);
     if (q.solids.pry) mark("pry", at(...q.solids.pry, 0), out);
   }
 }
 function drawSpike(S, q, at, tag, height, p) {
   const {J, flange: f, s} = q, solid = {...tag, layer: tag.solid || tag.layer, mat: "spike"}, top = height || s.h;
   const levels = spikeShape(s, p).levels, ring = l => l.pts.map(v => at(v[0], v[1], l.z)), hole = (w, line = f.hole) => line.map(v => at(v[0], v[1], w));
+  for (const b of f.letter || []) S.prism(b.map(v => at(...v, -.004)), b.map(v => at(...v, -.001)), {...solid, mat: "mark"});
   const o0 = ring(levels[0]), o1 = ring(levels[1]), h0 = hole(0, f.foot), hb = hole(BEVEL), h1 = hole(FLANGE);
   o0.forEach((v, i) => { const j = (i + 1) % o0.length; S.poly([v, o0[j], h0[j], h0[i]], solid); S.poly([o1[i], o1[j], h1[j], h1[i]], solid); S.poly([v, o0[j], o1[j], o1[i]], solid); S.poly([h0[i], h0[j], hb[j], hb[i]], solid); S.poly([hb[i], hb[j], h1[j], h1[i]], solid); });
   for (let l = 1; l + 1 < levels.length && levels[l].z < top; l++) {
@@ -1585,7 +1648,7 @@ function guide(p, g, parts) {
     `Hold it over one lit LED. The tip should still glow. If the base is far brighter, try a different wall or a lower brightness before you print the rest.`
   ], [typeRows[0].key, "leds"]);
   step("test-click", "Check the joint", [
-    `Print one socket plate ${id[firstPlate]} flat on the bed, clip up, with the settings from the step "Print the core". Slide the flange of the test ${w} under the two hooks at a slight angle, then press the far side down until the clip snaps.`,
+    `Print one socket plate ${id[firstPlate]} flat on the bed, clip up, with the settings from the step "Print the core". Slide the flange of the test ${w} under the two hooks at a slight angle, the corner between them first, then press down at the clip until it snaps.`,
     `Shake it and push it in every direction: nothing should move. Then tilt the ${w} towards the hooks to take it off.${flat ? "" : " If your fingers cannot do it, use a small flat screwdriver, at most 3.5 mm wide and 1 mm thick with a 4 mm shaft. Push it into the slot at the corner next to the clip, inwards and slightly down: it pushes the clip open, and the spike comes free."}`,
     `Do this 20 times and look for white marks on the clip. Leave it closed for some days and check again. Print the rest only when this joint feels right.`
   ], [firstPlate, typeRows[0].key]);
@@ -1593,7 +1656,7 @@ function guide(p, g, parts) {
   phase("Print the parts");
   step("print-spikes", `Print the ${w}s`, [
     `Print ${typeText}. Vase mode prints one ${w} per job. Keep the slicer settings from the test.`,
-    g.types.length > 1 ? `Write the letter inside each ${w} as it comes off the printer.${flat ? "" : " The types look alike but have different sizes."}` : `All full ${w}s are identical, so any of them fits any place.`,
+    g.types.length > 1 ? g.types.every(t => q.core.plates.find(x => x.s.type === t).flange.letter) ? `The letter on the underside of each ${w} says which kind it is. Sort them into piles as they come off the printer.` : `Write the letter inside each ${w} as it comes off the printer.${flat ? "" : " The types look alike but have different sizes."}` : `All full ${w}s are identical, so any of them fits any place.`,
     `Allow about ${hours(q.spikeHours)} for all of them with 0.25 mm layers.`
   ], parts.printed.filter(x => x.key.startsWith("spike-")).map(x => x.key));
   step("print-core", "Print the core", [
@@ -1678,14 +1741,15 @@ function guide(p, g, parts) {
   ], ["hook", "cord"]);
 
   phase(`Fit the ${w}s`);
-  const hookIn = `Slide the flange under the two hooks at a slight angle, then press near the base on the far side until the clip${q.core.clips > n ? "s snap" : " snaps"}. Hold the core on the opposite side while you press, and never press on the tip.`;
+  const marked = t => q.core.plates.find(x => x.s.type === t).flange.letter;
+  const hookIn = `Slide the flange under the two hooks at a slight angle, then press near the base at the clip, on the far side, until the clip${q.core.clips > n ? "s snap" : " snaps"}. Hold the core on the opposite side while you press, and never press on the tip.`;
   g.types.forEach((t, i) => {
     const row = typeRows.find(x => x.key === "spike-" + t.letter);
     if (!row) return;
     const at = g.chain.filter(s => s.type === t).map(s => s.no);
     step("fit-" + t.letter, `Fit ${row.qty} x ${w} ${t.letter}`, [
       `Positions ${at.join(", ")}. Start at the top and work down, on opposite sides in turn.`,
-      flat ? `The diamond base fits with its ridges to the front and the back. ${hookIn}` : t.sides === 3 || t.sig.at(-1) - t.sig[0] < .1 ? `It fits in any rotation. ${hookIn}` : `The base is not quite regular and fits in one rotation only, so turn it until its outline matches the plate. ${hookIn}`
+      (flat ? `The diamond base fits with its ridges to the front and the back.${g.types.length > 1 ? ` These are the ${t.h > g.types.find(x => x !== t).h ? "longer" : "shorter"} arms; do not mix them up, the bases differ by a few millimetres only.` : ""}` : (marked(t) ? `The letter ${t.letter} is cut into the underside of the spike and into the rim of every plate it belongs on. ` : "") + (t.sides === 3 || t.sig.at(-1) - t.sig[0] < .1 ? "It fits in any rotation." : marked(t) ? `The base is not quite regular and fits in one rotation only: turn the spike until letter lies on letter.` : "The base is not quite regular and fits in one rotation only, so turn it until its outline matches the plate.")) + " " + hookIn
     ], [row.key], "types:" + g.types.slice(0, i + 1).map(x => x.letter).join(""));
   });
 
@@ -2116,7 +2180,7 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)");
 // --- 3D view of the core (WebGL) -------------------------------------------
 const MATERIAL = {upper: [.93, .9, .84], lower: [.74, .68, .6], seat: [.55, .75, .82], clip: [.97, .78, .27], hook: [.85, .36, .28], lug: [.85, .36, .28], board: [.1, .1, .11], led: [1, .93, .7],
   copper: [.85, .55, .3], metal: [.62, .64, .67], dark: [.08, .06, .06], cord: [.8, .76, .7], pcb: [.12, .3, .55], spike: [1, .8, .3], wheel: [.62, .74, .8], printed: [.93, .9, .84], service: [.93, .58, .36], glue: [.35, .85, .5], clamp: [.85, .36, .28], tag: [.93, .9, .84], mark: [.08, .06, .06], bed: [.24, .22, .21], line: [.42, .38, .36]};
-const MARK_TEXT = {clip: "Spring clip", hook: "Fixed hooks", stop: "Stop, lip and ribs", pry: "Slot for a screwdriver", seat: "LED seat", service: "Service plate, screwed", glue: "Glue", clamp: "Clamp, until the glue sets", cord: "Hanging cord", button: "Cord button", screw: "M3 screw", bridge: "Centre plate", shell: "Shell", flange: "Solid flange"};
+const MARK_TEXT = {clip: "Spring clip", hook: "Fixed hooks", stop: "Lip with ribs", letter: "Letter of the spike type", pry: "Slot for a screwdriver", seat: "LED seat", service: "Service plate, screwed", glue: "Glue", clamp: "Clamp, until the glue sets", cord: "Hanging cord", button: "Cord button", screw: "M3 screw", bridge: "Centre plate", shell: "Shell", flange: "Solid flange"};
 const CORE_VIEWS = { // the flat star has its own angles
   whole: {label: "Assembled", apart: 0, zoom: 1.2, yaw: .4, pitch: .3, show: {upper: 1, lower: 1, leds: 1, spikes: 0}},
   apart: {label: "Taken apart", apart: 1, zoom: .78, yaw: .4, pitch: .22, flat: {yaw: 1.05, zoom: .72}, show: {upper: 1, lower: 1, leds: 1, spikes: 0}},

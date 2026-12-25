@@ -24,7 +24,7 @@ The second star type in the [configurator](../configurator/index.html): a facete
 ## Core concept
 
 - **Arms:** vase mode with a diamond base and 1 mm of solid bottom layers that form a stiff flange.
-- **Socket plates:** one flat plate per arm, 5 mm thick, with two fixed hooks, two spring clips on the far side one fixed stop, and a lip with ribs that take up the play. It works like the joint on the [ball of spikes](design.md#construction): tilt an arm towards the hooks to take it off. The plates are numbered.
+- **Socket plates:** one flat plate per arm, 5 mm thick, with two fixed hooks on neighbouring sides, two spring clips across from them, and a lip with ribs that take up the play. It works like the joint on the [ball of spikes](design.md#construction): tilt an arm towards the hooks to take it off. The plates are numbered.
 - **Shells:** a front and a mirrored back shell, printed in the same PETG as the arms so the middle glows too. Each socket plate is screwed to both shells with two M3 x 8 screws, which cut their own thread.
 - **Centre plate:** sits in notches between the shells. It carries the two middle LEDs and, if there is room, the controller.
 - **Hanging:** a cord with a printed button inside, led out between two arms.

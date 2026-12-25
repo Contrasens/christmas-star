@@ -23,7 +23,7 @@ Weights are estimates from the geometry. Print times are estimates too, fitted t
 
 ## Status
 
-**Design phase. No print files are published yet.** A first socket plate, with a simpler version of the joint, was printed in PETG and clicked together with a spike that has the 1 mm flange, with a little play. The current joint with lip and ribs, the service plate brackets and the spiral spikes have been checked in a slicer and by calculation only, not printed yet. No complete star has been built, so the generated parts list and guide are a plan, not a tested build.
+**Design phase. No print files are published yet.** A socket plate with both hooks on one side was printed in PETG; a spike with the 1 mm flange clicked into it and sat almost perfectly. The current hook positions on two sides, the letters that tell the spike types apart, the service plate brackets and the spiral spikes have been checked in a slicer and by calculation only, not printed yet. No complete star has been built, so the generated parts list and guide are a plan, not a tested build.
 
 The default is a **14-spike star**, built from flat, numbered socket plates that are glued together; see [`docs/design.md`](docs/design.md). A 16-spike version and a [flat faceted star](docs/flat-star.md) are also available. An earlier 14-spike construction with an LED ball and light funnels is outdated and kept only in [`docs/archive`](docs/archive/).
 
