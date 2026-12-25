@@ -2474,7 +2474,7 @@ function drawStages() {
 }
 
 // --- parts and guide -------------------------------------------------------
-const FILES_NOTE = "There are no print files to download here yet. Sample parts were checked in a slicer and need no supports, but only one test plate and one short spike have been printed so far. Print the test parts first.";
+const FILES_NOTE = "There are no print files to download here yet. Sample parts were checked in a slicer and need no supports, but only a few test plates and one short spike have been printed so far, not a whole star. Print the test parts first.";
 function drawParts() {
   const q = B.q, done = new Set(S.progress.parts), key = x => x.key;
   $("totals").innerHTML = [[B.pieces, "printed parts"], [hours(q.printHours), "print time"], [grams(q.petgG * 1.1), "PETG"], [q.totalA.toFixed(1) + " A", "at full white"], [grams(q.weight), "finished weight"]]
