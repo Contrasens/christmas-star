@@ -196,7 +196,7 @@ const OPTIONS = {
   starType: {ball: "Ball of spikes", flat: "Flat star"},
   spikes: {16: "16", 12: "12", 14: "14", 20: "20", 32: "32"},
   arms: Object.fromEntries([4, 5, 6, 7, 8, 9, 10, 12].map(n => [n, String(n)])),
-  spikeEdges: {rounded: "Rounded", sharp: "Sharp"},
+  spikeEdges: {sharp: "Sharp", rounded: "Rounded"},
   petgColor: {white: "White", red: "Red", clear: "Clear"},
   light: {off: "Off", "warm-white": "Warm white", yellow: "Yellow", red: "Red", rainbow: "Rainbow"},
   wallMm: {0.4: "0.4 mm", 0.6: "0.6 mm", 0.8: "0.8 mm"},
@@ -214,7 +214,7 @@ const NAMES = {
   printer: "Printer", printXmm: "Print width", printYmm: "Print depth", printZmm: "Print height", flowMm3s: "Print flow"
 };
 const DEFAULTS = {
-  starType: "ball", spikes: 14, diameterCm: 56, corePercent: 27, arms: 5, shortArms: [], shortPercent: 77, bodyPercent: 40, depthPercent: 30, twistDeg: 0, spikeEdges: "rounded", petgColor: "white", light: "warm-white", wallMm: 0.6, ledType: "strip-30",
+  starType: "ball", spikes: 14, diameterCm: 56, corePercent: 27, arms: 5, shortArms: [], shortPercent: 77, bodyPercent: 40, depthPercent: 30, twistDeg: 0, spikeEdges: "sharp", petgColor: "white", light: "warm-white", wallMm: 0.6, ledType: "strip-30",
   controller: "d1-mini-esp8266", cordLengthCm: 100, cableLengthCm: 200, printer: "custom", printXmm: 400, printYmm: 400, printZmm: 400, flowMm3s: 10
 };
 // Keys added in version 2.
@@ -263,7 +263,7 @@ function checkParams(input, version = VERSION) {
   const params = {...DEFAULTS}, notes = [];
   for (const key of Object.keys(DEFAULTS)) {
     const v = input[key];
-    if (v === undefined && (version < 2 && SINCE_2.includes(key) || version < 5 && SINCE_5.includes(key))) continue;
+    if (v === undefined && (version < 2 && SINCE_2.includes(key) || version < 5 && SINCE_5.includes(key))) { if (key === "spikeEdges") params[key] = "rounded"; continue; }
     if (v === undefined) { notes.push(NAMES[key] + " was missing, default used"); continue; }
     if (key === "shortArms") {
       if (Array.isArray(v) && v.every(i => Number.isInteger(i) && i >= 1 && i <= 12)) params[key] = [...new Set(v)].sort((a, b) => a - b);
@@ -1727,14 +1727,15 @@ function restore() {
   const saved = store.get("star-config");
   if (saved) { try { S = fromFile(JSON.stringify(saved)); } catch (e) { return; }
         // The page used to open on 16 spikes. If nothing was ever changed there, open the current default instead.
-    const was = {...DEFAULTS, spikes: 16};
-    if (saved.version < 3 && S.name === "My star" && !S.progress.parts.length && !S.progress.steps.length && Object.keys(was).every(k => String(S.params[k]) === String(was[k]))) { S.params = {...DEFAULTS}; return; }
+    // The same once for the change from rounded to sharp edges.
+    const was = spikes => Object.entries({...DEFAULTS, spikes, spikeEdges: "rounded"}).every(([k, v]) => String(S.params[k]) === String(v)), unused = S.name === "My star" && !S.progress.parts.length && !S.progress.steps.length;
+    if (unused && (saved.version < 3 && was(16) || !store.get("star-sharp") && was(14))) { S.params = {...DEFAULTS}; return; }
     const news = S.notes.find(n => n === NEW_16 || n === NEW_HANG);
     if (news) setTimeout(() => toast(`Please note: ${news}.`, 12000));
     return;
   }
   const old = store.get("star2"); // settings kept by the first version of this page
-  if (old) S.params = checkParams({...DEFAULTS, spikes: +old.shape || 16, diameterCm: old.d, corePercent: old.k,
+  if (old) S.params = checkParams({...DEFAULTS, spikeEdges: "rounded", spikes: +old.shape || 16, diameterCm: old.d, corePercent: old.k,
     petgColor: String(old.mat).toLowerCase(), light: String(old.led).toLowerCase().replace(" ", "-")}).params;
 }
 const snapshot = () => JSON.stringify({name: S.name, params: S.params, progress: S.progress});
@@ -2547,6 +2548,7 @@ let resizeTimer;
 addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { drawStar(); drawStages(); drawCore(); }, 80); });
 
 restore();
+store.set("star-sharp", 1);
 refresh();
 route();
 drawLibrary();

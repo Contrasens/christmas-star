@@ -11,7 +11,7 @@ A 3D-printed, LED-lit hanging Christmas star (Weihnachtsstern). Hollow PETG spik
 The [configurator](configurator/index.html) is the centre of this project: it is where you set the parameters of your own star. It runs in any browser. You can also download `configurator/index.html`; it is one file and works offline.
 
 - **Two star types:** a ball of 12 to 32 spikes, or a [flat faceted star](images/configurator-flat-star.png) with 4 to 12 arms, any of which can be shorter.
-- **Design:** rotating 3D preview with a 19 cm banana for scale. Set the size and proportions, straight or spiral spikes (turned left or right by 10 to 360 degrees), rounded or sharp edges, PETG colour and light.
+- **Design:** rotating 3D preview with a 19 cm banana for scale. Set the size and proportions, straight or spiral spikes (turned left or right by 10 to 360 degrees), sharp or rounded edges, PETG colour and light.
 - **Settings:** your 3D printer, spike wall, LED type, controller, cord and cable length.
 - **Core:** 3D model of the printed core for the current settings, which you can rotate, take apart, view from inside, with spikes or on the print bed, plus close-ups of the spike and plate joints. It is a concept model, not a print file. [Screenshot](images/configurator-core.png)
 - **Checks:** choose your 3D printer from a list or enter its print volume. The configurator checks that every part fits, that the LEDs, their wires and the controller fit, and that WLED has enough segments. It warns when spiral spikes lean too far to print or come too close to each other.

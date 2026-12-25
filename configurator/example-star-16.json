@@ -14,7 +14,7 @@
     "bodyPercent": 40,
     "depthPercent": 30,
     "twistDeg": 0,
-    "spikeEdges": "rounded",
+    "spikeEdges": "sharp",
     "petgColor": "white",
     "light": "warm-white",
     "wallMm": 0.6,

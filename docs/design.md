@@ -28,14 +28,14 @@ The default is the **14-spike star**. The 16-spike star stays available. Both ex
 | Glued edges in the core | 31 | 36 |
 | Glue clamps, reused | 12 | 14 |
 | Service plate, screwed | number 2 | number 1 |
-| PETG, with 10 % spare | about 580 g | about 610 g |
+| PETG, with 10 % spare | about 590 g | about 620 g |
 | Print time | about 22 h | about 24 h |
 
 Every star hangs from its core, between the spikes, so no spike points straight up. This replaced a printed hanger tube through the top spike.
 
 The configurator also offers 12, 20 and 32 spikes.
 
-Spikes can be straight or spiral, turned left or right by 10 to 360 degrees from base to tip, with rounded or sharp edges. The twist starts above the joint, so the joint stays the same. The configurator warns when twisted spikes lean too far for vase mode or come too close to each other.
+Spikes can be straight or spiral, turned left or right by 10 to 360 degrees from base to tip, with sharp (default) or rounded edges. The twist starts above the joint, so the joint stays the same. The configurator warns when twisted spikes lean too far for vase mode or come too close to each other.
 
 ## Construction
 

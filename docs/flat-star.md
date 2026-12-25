@@ -6,7 +6,7 @@ The second star type in the [configurator](../configurator/index.html): a facete
 
 - 4 to 12 arms, any of which can be shorter, with an adjustable length for the short arms
 - Diameter, body size and thickness
-- Straight or spiral arms, with rounded or sharp edges. Twisted arms can come too close to each other; the configurator warns when that happens.
+- Straight or spiral arms, with sharp or rounded edges. Twisted arms can come too close to each other; the configurator warns when that happens.
 
 ## Example
 
