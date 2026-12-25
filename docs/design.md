@@ -33,8 +33,8 @@ At 56 cm the default core gives rather wide spikes. A core of 20-22 % makes them
 
 Proposed, not yet drawn in CAD or tested. The [configurator](../configurator/index.html) generates the parts list and assembly guide for it:
 
-- **Core:** two identical halves, printed flat.
-- **Spikes:** hollow vase-mode shells that click onto the core.
+- **Core:** two halves that meet in a zigzag line, joined from inside with 4 M3 screws. At the default 56 cm it is about 17.3 cm wide and 27.6 cm tall, and both halves weigh about 160 g. Printing is planned open side down, without supports, with a brim. This core is a concept shown in the configurator and is not confirmed yet.
+- **Spikes:** hollow vase-mode shells that slide over one clip per side on the core and snap into place.
 - **Hanging:** cord tied directly to the core, passing between the 4 top spikes. No tube or special top spike is needed.
 - **LEDs:** one per spike, 16 in total.
 

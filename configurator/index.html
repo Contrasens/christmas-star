@@ -39,6 +39,9 @@ dt{font-size:14px;color:var(--dim)}dd{margin:0;font-weight:600}
 #checks li::before{position:absolute;left:0;top:0;font-weight:700}#checks li span{flex:1 1 220px}
 .ok::before{content:"✓";color:var(--ok)}.bad::before{content:"!";color:var(--red);font-size:20px;line-height:1.2}.info::before{content:"i";color:var(--star)}.bad span{color:var(--red)}
 #library{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}#library li:not(.dim){display:flex;flex-wrap:wrap;gap:10px;align-items:center}#library span{flex:1;color:var(--dim);font-size:15px}
+.corebox{position:relative;margin:12px 0}#core3d{width:100%;height:clamp(360px,62vh,640px);display:block;touch-action:none;cursor:grab;border-radius:10px;background:radial-gradient(circle at 50% 50%,#4b3f38,#241d1b 75%)}#core-labels{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#core-nogl{position:absolute;inset:40% 0 auto;text-align:center}
+.coreset{display:grid;grid-template-columns:1fr 1fr;gap:8px 30px;margin-bottom:10px;color:var(--dim);font-size:15px}.key.left{justify-content:flex-start;text-align:left;margin:14px 0 18px}
+#core-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 24px;margin:0}.how{padding-left:20px;max-width:75ch}.how li{margin:7px 0}
 .files-note{border-left:0;background:#46291f;padding:12px 16px;border-radius:7px;margin:0 0 22px;max-width:80ch}
 .head{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:start;margin-bottom:12px}.head h2{margin:6px 0}
 #totals{display:flex;flex-wrap:wrap;gap:14px 40px;margin-bottom:8px}#totals b{display:block;font-size:30px;line-height:1.1;color:var(--star);font-weight:650}#totals span{color:var(--dim);font-size:15px}
@@ -63,7 +66,7 @@ circle{fill:var(--bg);stroke:#fff;stroke-width:1.5}figure text{fill:#fff;text-an
 dialog{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;width:min(680px,94vw);padding:20px}dialog::backdrop{background:#000a}
 textarea{width:100%;height:min(52vh,420px);font:14px/1.45 ui-monospace,Menlo,Consolas,monospace;margin-bottom:10px}#dlg-msg{color:var(--red);min-height:1.5em}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#241c17;border-radius:8px;padding:11px 18px;width:max-content;max-width:min(92vw,620px);z-index:20}#toast button{margin-left:12px;color:#241c17;background:none;border-color:#241c17;min-height:32px;padding:2px 10px}
-@media(max-width:800px){#tab-design{grid-template-columns:minmax(0,1fr)}.stagebox{position:static}#star{height:min(92vw,440px)}.body,.body:has(.maps),.body:has(.wiring){grid-template-columns:minmax(0,1fr);padding-left:0}h1{flex:1 0 100%}
+@media(max-width:800px){#core-facts{grid-template-columns:repeat(2,minmax(0,1fr))}nav div{gap:18px}nav a{font-size:15px;white-space:nowrap}#tab-design{grid-template-columns:minmax(0,1fr)}.stagebox{position:static}#star{height:min(92vw,440px)}.body,.body:has(.maps),.body:has(.wiring){grid-template-columns:minmax(0,1fr);padding-left:0}h1{flex:1 0 100%}
 #printed-table thead{display:none}#printed-table tr{display:grid;grid-template-columns:76px 1fr auto;border-bottom:1px solid var(--line);padding-block:8px}#printed-table td{border:0;padding:2px 10px 2px 0}#printed-table td:nth-child(3){font-weight:650}#printed-table td:nth-child(3)::before{content:"x "}#printed-table td:nth-child(4){grid-column:2;color:var(--dim);font-size:14px}#printed-table td:nth-child(5),#printed-table td:nth-child(6){grid-column:2;font-size:14px;color:var(--dim)}td:last-child{padding-right:0}#bought-table td:nth-child(3){white-space:normal;text-align:right}}
 @media print{:root{color-scheme:light;--bg:#fff;--panel:#fff;--line:#bbb;--ink:#000;--dim:#444;--star:#000;--red:#900}header button,header input,nav,#toast,.head .row{display:none!important}article{break-inside:avoid}.files-note{background:none;border:1px solid #900}article.done .body{display:grid}.wire,circle{stroke:#000}figure text{fill:#000}}
 </style></head><body>
@@ -71,7 +74,7 @@ textarea{width:100%;height:min(52vh,420px);font:14px/1.45 ui-monospace,Menlo,Con
 <input type="text" id="name" maxlength="60" aria-label="Name of this star">
 <button type="button" id="undo">Undo</button><button type="button" id="open">Open file</button><button type="button" id="show-json">Show JSON</button><button type="button" id="save" class="main">Save as JSON</button>
 <input type="file" id="file" accept=".json,application/json" hidden></header>
-<nav aria-label="Sections"><div><a href="#design" id="nav-design">Design</a><a href="#parts" id="nav-parts">Parts list</a><a href="#assembly" id="nav-assembly">Assembly guide</a></div></nav>
+<nav aria-label="Sections"><div><a href="#design" id="nav-design">Design</a><a href="#core" id="nav-core">Core</a><a href="#parts" id="nav-parts">Parts list</a><a href="#assembly" id="nav-assembly">Assembly guide</a></div></nav>
 <main>
 <div id="tab-design">
   <div class="stagebox"><canvas id="star" tabindex="0" role="img" aria-label="3D star. Drag or use the arrow keys to rotate. A real-size banana hangs to the right for scale."></canvas>
@@ -94,6 +97,21 @@ textarea{width:100%;height:min(52vh,420px);font:14px/1.45 ui-monospace,Menlo,Con
     <div><div class="lab">Stars kept in this browser</div><button type="button" id="keep">Keep this star</button><ul id="library"></ul></div>
     <p class="dim" style="margin:0;font-size:14px">Weights and times are estimates from the geometry, not from a slicer. Print volumes leave 4 mm free around each part for a brim.</p>
   </div>
+</div>
+<div id="tab-core" hidden>
+  <div class="head"><h2>The core in 3D</h2></div>
+  <div class="row" id="core-views"></div>
+  <div class="corebox"><canvas id="core3d" tabindex="0" role="img" aria-label="3D model of the printed core. Drag or use the arrow keys to rotate."></canvas><canvas id="core-labels" aria-hidden="true"></canvas><p id="core-nogl" hidden>This browser cannot show 3D graphics (WebGL is off).</p></div>
+  <div class="coreset"><label>Take apart<input type="range" id="core-apart" min="0" max="100"></label><label>Zoom<input type="range" id="core-zoom" min="-100" max="150"></label></div>
+  <div class="row" id="core-show"><button type="button" data-show="upper">Upper half</button><button type="button" data-show="lower">Lower half</button><button type="button" data-show="leds">LEDs and controller</button><button type="button" data-show="spikes">Spikes</button><button type="button" data-show="labels">Labels</button></div>
+  <p class="key left"><span><i style="background:#ede6d6"></i>Upper half</span><span><i style="background:#bdad99"></i>Lower half</span><span><i style="background:#f7c745"></i>Spike clips</span><span><i style="background:#8cbfd1"></i>LED seats</span><span><i style="background:#d95c47"></i>Screw lugs</span><span>Colours are only for explanation; both halves print in white.</span></p>
+  <dl id="core-facts"></dl>
+  <h3>How it works</h3>
+  <ul class="how"><li><b>Two halves</b> meet in a zigzag line, so they cannot twist against each other. Four M3 screws go through lugs on the inside.</li>
+  <li><b>LEDs</b> sit on a bar in the middle of each open face and shine straight into the spike. The wires run behind the bars.</li>
+  <li><b>Spikes</b> slide over one clip per side. A small bump on each clip snaps into a dent near the spike's base.</li>
+  <li><b>Printing</b> is planned with the open side down on the bed, as shown, without supports. It stands on the tips of the zigzag, so it needs a brim.</li></ul>
+  <p class="files-note" id="core-note">This is a concept model, not a print file. The clip fit, the lugs and printing without supports still have to be proven in a slicer and with a test print. <span id="core-shape-note">This shape has a flat top face, so its way of printing without supports is less certain than for 16 spikes.</span></p>
 </div>
 <div id="tab-parts" hidden>
   <div class="head"><h2>Parts list</h2><div class="row"><button type="button" id="csv">Save as CSV</button></div></div>
@@ -271,7 +289,8 @@ function geometry(p) {
     edge: Math.min(...spikes.flatMap(s => s.edges)), inradius: Math.min(...spikes.map(s => s.inradius)),
     room: Math.min(...spikes.map(s => s.depth)), width: Math.max(...spikes.map(s => s.width)),
     longest: Math.max(...spikes.map(s => s.h)), coreEdges: [...edgeSet.values()].reduce((a, b) => a + b, 0),
-    coreWidth: 2 * Math.max(...spikes.flatMap(s => s.base.map(len)))};
+    coreWidth: 2 * Math.max(...spikes.flatMap(s => s.base.map(v => Math.hypot(v[0], v[1])))),
+    coreHeight: 2 * Math.max(...spikes.flatMap(s => s.base.map(v => Math.abs(v[2])))), coreSpan: 2 * Math.max(...spikes.flatMap(s => s.base.map(len)))};
 }
 
 // Nearest-neighbour tour improved by reversing sections; `start` stays first.
@@ -336,6 +355,149 @@ function largestDiameter(p) {
   return null;
 }
 
+// --- core model (cm) -------------------------------------------------------
+// Concept geometry of the printed core. Each face is a flat frame with an LED bar across it
+// and one spike clip per side; screw lugs sit inside the joint between the halves.
+
+const add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k], mul = (a, k) => a.map(v => v * k), unit = a => mul(a, 1 / (len(a) || 1));
+
+function coreSpec(p, g) {
+  const strip = p.ledType === "strip-30", rib = Math.min(.6, g.inradius * .26), plate = .24, wall = p.wallMm / 10;
+  const barWidth = strip ? 1.4 : 1, small = Math.min(1, g.inradius / 2);
+  const faces = g.spikes.map(s => {
+    const sides = s.base.map((a, i) => {
+      const b = s.base[(i + 1) % s.sides], e = unit(sub(b, a)), m = mean([a, b]);
+      let o = cross(e, s.n);
+      if (dot(o, sub(m, s.c)) < 0) o = mul(o, -1);
+      return {a, b, e, m, o, d: dot(sub(m, s.c), o)};
+    });
+    // Corners of the opening: both neighbouring sides moved in by the rib width.
+    const inner = sides.map((q, i) => {
+      const r = sides[(i + s.sides - 1) % s.sides], c = dot(q.o, r.o), x = q.d - rib, y = r.d - rib, k = 1 - c * c;
+      return add(add(s.c, q.o, (x - c * y) / k), r.o, (y - c * x) / k);
+    });
+    // The bar runs up the slope, so it also carries the upper rib while printing.
+    let up = sub([0, 0, 1], mul(s.n, s.n[2]));
+    up = len(up) > .05 ? unit(up) : unit(sub(s.base[0], s.c));
+    const reach = d => Math.min(...sides.map(q => dot(d, q.o) > 1e-6 ? (q.d - rib * .3 - Math.abs(dot(cross(s.n, d), q.o)) * barWidth / 2) / dot(d, q.o) : 1e9));
+    return {s, sides, inner, up, across: cross(s.n, up), from: -reach(mul(up, -1)), to: reach(up)};
+  });
+  // Joint edges, and four of them spread evenly around the core for the screws.
+  const joint = [];
+  for (const f of faces) if (f.s.half === "upper") for (const q of f.sides) for (const f2 of faces) if (f2.s.half === "lower")
+    for (const q2 of f2.sides) if (dist(q.m, q2.m) < 1e-3) joint.push({q, f, f2});
+  joint.sort((a, b) => Math.atan2(a.q.m[1], a.q.m[0]) - Math.atan2(b.q.m[1], b.q.m[0]));
+  const screws = [0, 1, 2, 3].map(i => joint[Math.floor(i * joint.length / 4)]);
+  const polyArea = pts => { const c = mean(pts); return pts.reduce((s, a, i) => s + len(cross(sub(a, c), sub(pts[(i + 1) % pts.length], c))) / 2, 0); };
+  const clips = faces.reduce((s, f) => s + f.sides.length, 0), clipLength = 1.2 * small;
+  const volume = faces.reduce((s, f) => s + (polyArea(f.s.base) - polyArea(f.inner)) * plate + (f.to - f.from) * barWidth * .2, 0)
+    + clips * clipLength * .12 + 8 * .4 + 1;
+  const z = half => faces.filter(f => f.s.half === half).flatMap(f => f.s.base.map(v => v[2])), zu = z("upper");
+  return {strip, rib, plate, wall, barWidth, small, faces, joint, screws, clips, clipLength, grams: volume * PETG_DENSITY, halfHeight: Math.max(...zu) - Math.min(...zu), floor: Math.min(...zu)};
+}
+
+// Triangles grouped by material. `move` is where a piece goes in the exploded view.
+function coreMesh(p, g, spec) {
+  const {rib, plate, wall, barWidth, small, strip} = spec, tris = [], marks = [];
+  const poly = (pts, tag) => { for (let i = 1; i < pts.length - 1; i++) tris.push({p: [pts[0], pts[i], pts[i + 1]], ...tag}); };
+  const prism = (a, b, tag) => { poly(a, tag); poly(b, tag); a.forEach((v, i) => { const j = (i + 1) % a.length; poly([v, a[j], b[j], b[i]], tag); }); };
+  const frame = (o, x, y, n) => (u, v, w) => add(add(add(o, x, u), y, v), n, w);
+  const box = (at, u0, u1, v0, v1, w0, w1, tag) => prism([at(u0, v0, w0), at(u1, v0, w0), at(u1, v1, w0), at(u0, v1, w0)], [at(u0, v0, w1), at(u1, v0, w1), at(u1, v1, w1), at(u0, v1, w1)], tag);
+  const ring = (r, k = 24) => Array.from({length: k}, (_, i) => [r * Math.cos(i / k * 2 * Math.PI), r * Math.sin(i / k * 2 * Math.PI)]);
+  const disc = (at, r, w0, w1, tag, k) => prism(ring(r, k).map(c => at(c[0], c[1], w0)), ring(r, k).map(c => at(c[0], c[1], w1)), tag);
+  const pipe = (at, r0, r1, w0, w1, tag) => {
+    const a = ring(r0), b = ring(r1);
+    a.forEach((c, i) => {
+      const d = a[(i + 1) % 24], e = b[i], f = b[(i + 1) % 24], P = (q, w) => at(q[0], q[1], w);
+      for (const w of [w0, w1]) poly([P(c, w), P(d, w), P(f, w), P(e, w)], tag);
+      poly([P(c, w0), P(d, w0), P(d, w1), P(c, w1)], tag); poly([P(e, w0), P(f, w0), P(f, w1), P(e, w1)], tag);
+    });
+  };
+  const away = Math.max(0, -spec.floor) + g.r * .25, lift = {upper: [0, 0, away], lower: [0, 0, -away]}, shrink = 1 - plate / g.room;
+  const apex = g.tube ? null : [0, 0, g.anchor[2]], cut = .5 * small;
+
+  for (const f of spec.faces) {
+    const {s, sides, inner, up, across} = f, n = s.n, move = lift[s.half], body = {mat: s.half, half: s.half, move};
+    // Frame plate, mitred against its neighbours; the corner at the cord hole is cut off.
+    const start = sides.map(q => apex && dist(q.a, apex) < 1e-3 ? add(q.a, q.e, cut) : q.a), end = sides.map(q => apex && dist(q.b, apex) < 1e-3 ? add(q.b, q.e, -cut) : q.b);
+    const low = v => mul(v, shrink);
+    sides.forEach((q, i) => {
+      const j = (i + 1) % s.sides, top = [start[i], end[i], inner[j], inner[i]];
+      prism(top, top.map(low), body);
+      if (dist(end[i], start[j]) > 1e-3) { const t = [end[i], start[j], inner[j]]; prism(t, t.map(low), body); }
+    });
+    // LED bar and seat.
+    const at = frame(s.c, up, across, n);
+    box(at, f.from, f.to, -barWidth / 2, barWidth / 2, -.22, -.02, body);
+    const led = {mat: "board", half: s.half, move: add(move, n, g.r * .3), layer: "leds"}, chip = {...led, mat: "led"}, copper = {...led, mat: "copper"};
+    const seats = s === g.top ? [[0, -1.25], [0, 1.25]] : [[0, 0]];
+    for (const [u, v] of seats) {
+      const q = (a, b, c) => at(a + u, b + v, c);
+      if (s === g.top) box(q, -.7, .7, -.62, .62, -.22, -.02, body);
+      if (strip) {
+        const L = Math.min(1.67, f.to, -f.from);
+        for (const k of [-1, 1]) box(q, -L * .8, L * .8, k * .53, k * .68, -.03, .09, {...body, mat: "seat"});
+        box(q, -L, L, -.5, .5, -.02, .01, led);
+        for (const k of [-1, 1]) for (const y of [-.32, 0, .32]) box(q, k * L - k * .3, k * L - k * .03, y - .1, y + .1, .01, .02, copper);
+        box(q, -.25, .25, -.25, .25, .01, .17, chip);
+      } else {
+        disc(q, .66, -.22, -.02, body); pipe(q, .515, .66, -.03, .1, {...body, mat: "seat"});
+        disc(q, .5, -.02, .08, led); box(q, -.25, .25, -.25, .25, .08, .24, chip);
+      }
+    }
+    marks.push({type: "seat", at: add(s.c, n, .1), n, half: s.half, move});
+    // Spike clips: a tongue behind each side of the spike, with a bump that snaps into a dent in its wall.
+    for (const q of sides) {
+      const lean = q.d / s.h, x = v => -(wall + .03) - v * lean, half = spec.clipLength / 2;
+      const profile = [[x(0), -.05], [x(.2), .2], [x(.3) + .06, .3], [x(.4), .4], [x(.5) - .04, .5], [x(.5) - .15, .5], [-rib + .02, -.05]];
+      const P = k => profile.map(([u, v]) => add(add(add(q.m, q.e, k), q.o, u), n, v));
+      prism(P(-half), P(half), {...body, mat: "clip"});
+      marks.push({type: "clip", at: add(add(q.m, q.o, -.15), n, .4), n, half: s.half, move});
+    }
+  }
+  // Screw lugs inside the joint.
+  for (const {q, f} of spec.screws) {
+    const inward = unit(mul(sub(q.m, mul(q.e, dot(q.m, q.e))), -1));
+    let m = cross(q.e, inward);
+    if (dot(m, sub(f.s.c, q.m)) < 0) m = mul(m, -1);
+    const at = frame(add(q.m, inward, .15), q.e, inward, m), k = Math.max(.7, small), size = [-.5 * k, .5 * k, 0, 1 * k];
+    box(at, ...size, 0, .4, {mat: "lug", half: "upper", move: lift.upper});
+    box(at, ...size, -.4, 0, {mat: "lug", half: "lower", move: lift.lower});
+    const hole = frame(at(0, .5 * k, 0), q.e, inward, m);
+    for (const [w, half] of [[.405, "upper"], [-.005, "upper"], [.005, "lower"], [-.405, "lower"]]) disc(hole, .17, w - .002, w + .002, {mat: "dark", half, move: lift[half], layer: "holes"});
+    const metal = {mat: "metal", half: "both", move: mul(m, g.r * .35), layer: "screws"};
+    disc(hole, .15, -.62, .45, metal); disc(hole, .28, .41, .62, metal); disc(hole, .32, -.62, -.41, {...metal, move: mul(m, -g.r * .2)}, 6);
+    marks.push({type: "lug", at: hole(0, 0, .2), n: unit(q.m), half: "upper", move: lift.upper, inside: true});
+  }
+  // Where the star hangs.
+  const cordTag = {mat: "cord", half: "upper", move: lift.upper, layer: "cord"}, white = {mat: "upper", half: "upper", move: lift.upper};
+  if (apex) {
+    const at = frame(apex, [1, 0, 0], [0, 1, 0], [0, 0, 1]), r = .7 * small;
+    pipe(at, .26 * small, r, -1.65 * small, -.92 * small, white);
+    disc(at, .1, -2.1 * small, g.r * .9, cordTag, 10); disc(at, .4 * small, -2 * small, -1.67 * small, cordTag);
+    marks.push({type: "cord", at: add(apex, [0, 0, .1]), n: [0, 0, 1], half: "upper", move: lift.upper});
+  } else {
+    const at = frame(g.top.c, [1, 0, 0], [0, 1, 0], [0, 0, 1]);
+    pipe(at, .52, .8, -2, 0, white);
+    pipe(at, .25, .5, -1.9, g.r * .9, {mat: "tube", half: "upper", move: add(lift.upper, [0, 0, g.r * .5]), layer: "cord"});
+    marks.push({type: "tube", at: at(0, 0, .3), n: [0, 0, 1], half: "upper", move: lift.upper});
+  }
+  // Controller, tied behind the bar of position 1.
+  if (g.room >= 2.9) {
+    const f = spec.faces.find(f => f.s === g.chain[g.tube ? 1 : 0]), at = frame(f.s.c, f.up, f.across, f.s.n), tag = {half: "upper", move: add(lift.upper, f.s.n, -g.r * .25), layer: "leds"};
+    box(at, -1.71, 1.71, -1.28, 1.28, -.62, -.46, {...tag, mat: "pcb"}); box(at, -.3, 1.3, -.6, .6, -.78, -.62, {...tag, mat: "metal"}); box(at, -1.75, -1.2, -.4, .4, -.9, -.62, {...tag, mat: "metal"});
+  }
+  // One spike of each length, to show how it sits.
+  const front = [.35, -1, .15];
+  g.types.forEach(t => {
+    const s = g.spikes.filter(s => s.type === t && s !== g.top && s.half === "upper").sort((a, b) => dot(b.n, front) - dot(a.n, front))[0];
+    if (!s) return;
+    const tag = {mat: "spike", half: s.half, move: add(lift.upper, s.n, g.r * .7), layer: "spikes"};
+    s.base.forEach((a, i) => poly([a, s.base[(i + 1) % s.sides], s.tip], tag));
+  });
+  return {tris, marks};
+}
+
 // --- quantities ------------------------------------------------------------
 
 const SIDES = {3: "triangular", 5: "pentagonal", 6: "hexagonal"};
@@ -350,8 +512,7 @@ function quantities(p, g) {
   const slowFlow = Math.min(p.flowMm3s, 6);
   const time = (gr, flow) => gr / PETG_DENSITY * 1000 / flow / 3600;
   const spikesG = g.spikes.reduce((s, x) => s + spikeGrams(x) * (x === g.top ? .87 : 1), 0);
-  // Core: ribs of 8 x 3 mm on every edge, one 14 x 2 mm LED bar per face.
-  const coreG = (g.coreEdges * .8 * .3 + g.spikes.reduce((s, x) => s + 2 * x.inradius * 1.4 * .2, 0)) * PETG_DENSITY;
+  const coreG = coreSpec(p, g).grams;
   const tubeLen = g.tube ? g.top.h + 3 : 0, tubeG = tubeLen * Math.PI * (.25 - .0625) * PETG_DENSITY;
   const ledA = g.leds * L.mA / 1000, totalA = ledA + C.mA / 1000;
   const supplyA = [1, 2, 3, 4, 5, 6, 8, 10].find(a => a >= totalA * 1.2);
@@ -398,7 +559,7 @@ function partsList(p, g) {
   }
   if (g.tube) print("spike-top", `Top spike, ${SIDES[g.top.sides]}, open tip`, 1, `cut at ${cm(g.top.h * .63)}, sits under the tube tip`, q.spikeGrams(g.top) * .87, p.flowMm3s, "Vase, " + color);
   print("core-upper", "Core half, upper", 1, g.tube ? "with tube socket" : "with cord eye at the top corner", q.coreG / 2, q.slowFlow, "Normal, white");
-  print("core-lower", "Core half, lower", 1, `core is ${cm(g.coreWidth)} across`, q.coreG / 2, q.slowFlow, "Normal, white");
+  print("core-lower", "Core half, lower", 1, `core is ${cm(g.coreWidth)} wide, ${cm(g.coreHeight)} tall`, q.coreG / 2, q.slowFlow, "Normal, white");
   if (g.tube) {
     print("tube", "Hanger tube with tip", 1, `10 mm outside, 5 mm inside, ${cm(q.tubeLen)} long`, q.tubeG, q.slowFlow, "Normal, upright, " + color);
     print("clip", "U-clip", 1, "locks the tube in the core", 2, q.slowFlow, "Normal, flat, white");
@@ -444,7 +605,7 @@ function guide(p, g, parts) {
     `Hold it over one lit LED. The tip should still glow. If the base is far brighter, try a different wall or a lower brightness before you print the rest.`
   ], [typeRows[0].key, "leds"]);
   step("test-click", "Check the click fit", [
-    "Print one core half and press the test spike onto a face.",
+    "Print one core half and press the test spike onto a face. The clips must snap into the dents near its base.",
     "It must hold when you shake it upside down and still come off by hand. Correct the fit now, because every other spike copies it."
   ], ["core-upper"]);
 
@@ -514,7 +675,7 @@ function guide(p, g, parts) {
     "Solder the USB plug at the far end."
   ], ["cord", "feed-wire", "plug", "ties"], "hanger");
   step("close-core", "Close the core", [
-    "Fold the spare wire inside, away from the LEDs, and join the halves with the four M3 screws. Tighten by hand only.",
+    "Fold the spare wire inside, away from the LEDs, and join the halves with the four M3 screws through the lugs inside. Reach them through the open faces. Tighten by hand only.",
     "Switch on once more. All LEDs must still light."
   ], ["screws", "core-upper", "core-lower"]);
   step("hang-core", "Hang the bare core", [
@@ -775,7 +936,7 @@ function render(cv, opt = {}) {
   const x = cv.getContext("2d"), W = cv.width, H = cv.height, yaw = opt.yaw ?? .4, pitch = opt.pitch ?? .15;
   const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
   const see = p => { const a = p[0] * cy - p[1] * sy, b = p[0] * sy + p[1] * cy; return [a, p[2] * cp + b * sp, p[2] * sp - b * cp]; };
-  const D = S.params.diameterCm, size = opt.core ? G.coreWidth * 1.25 : D * 1.2;
+  const D = S.params.diameterCm, size = opt.core ? G.coreSpan * 1.25 : D * 1.2;
   const side = opt.banana ? 2 * BANANA.reach + 3 : 0; // room for the banana, same scale as the star
   const sc = side ? Math.min((W - 24 * dpr) / (D + side), H / Math.max(size, BANANA.height * 1.35)) : Math.min(W, H) / size;
   const mid = W / 2 - side / 2 * sc;
@@ -872,6 +1033,187 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)");
   }
   requestAnimationFrame(tick);
 })();
+
+
+// --- 3D view of the core (WebGL) -------------------------------------------
+const MATERIAL = {upper: [.93, .9, .84], lower: [.74, .68, .6], seat: [.55, .75, .82], clip: [.97, .78, .27], lug: [.85, .36, .28], board: [.1, .1, .11], led: [1, .93, .7],
+  copper: [.85, .55, .3], metal: [.62, .64, .67], dark: [.08, .06, .06], cord: [.8, .76, .7], tube: [.93, .9, .84], pcb: [.12, .3, .55], spike: [1, .8, .3], bed: [.24, .22, .21], line: [.42, .38, .36]};
+const MARK_TEXT = {clip: "Spike clip", seat: "LED seat", lug: "Screw lug", cord: "Cord hole", tube: "Tube socket"};
+const CORE_VIEWS = {
+  whole: {label: "Assembled", apart: 0, zoom: 1.2, yaw: .4, pitch: .3, show: {upper: 1, lower: 1, leds: 1, spikes: 0}},
+  apart: {label: "Taken apart", apart: 1, zoom: .78, yaw: .4, pitch: .22, show: {upper: 1, lower: 1, leds: 1, spikes: 0}},
+  spike: {label: "With spikes", apart: .35, zoom: .95, yaw: .4, pitch: .3, show: {upper: 1, lower: 1, leds: 1, spikes: 1}},
+  inside: {label: "Inside one half", apart: 0, zoom: 1.3, yaw: .5, pitch: -.75, show: {upper: 1, lower: 0, leds: 1, spikes: 0}},
+  print: {label: "On the print bed", apart: 0, zoom: 1.25, yaw: .5, pitch: .5, bed: true, show: {upper: 1, lower: 0, leds: 0, spikes: 0}}
+};
+const core = {...CORE_VIEWS.whole, show: {...CORE_VIEWS.whole.show}, id: "whole", bed: false};
+const ccv = $("core3d"), lab = $("core-labels");
+let gl, prog, buffers = {}, coreData = null, coreKey = "", loc = {};
+
+function startGl() {
+  gl = ccv.getContext("webgl", {antialias: true, alpha: true, preserveDrawingBuffer: true});
+  if (!gl) { $("core-nogl").hidden = false; return false; }
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+  prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, `attribute vec3 p, n, m, c; uniform vec4 r; uniform vec4 s; uniform float a; uniform float lift; varying vec3 vn, vc;
+    vec3 see(vec3 v){float x=v.x*r.x-v.y*r.y, y=v.x*r.y+v.y*r.x; return vec3(x, v.z*r.z+y*r.w, v.z*r.w-y*r.z);}
+    void main(){vec3 q=see(p+m*a+vec3(0.,0.,lift)); vn=see(n); vc=c; gl_Position=vec4(q.x*s.x, q.y*s.y, -q.z*s.z, 1.);}`));
+  gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, `precision mediump float; varying vec3 vn, vc; uniform float alpha;
+    void main(){vec3 n=normalize(vn); if(n.z<0.) n=-n; float l=.34+.6*max(0.,dot(n,normalize(vec3(-.5,.62,.6))))+.16*max(0.,dot(n,normalize(vec3(.8,-.2,.5)))); gl_FragColor=vec4(min(vc*l*1.1,1.)*alpha, alpha);}`));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  for (const k of ["p", "n", "m", "c"]) { loc[k] = gl.getAttribLocation(prog, k); gl.enableVertexAttribArray(loc[k]); }
+  for (const k of ["r", "s", "a", "alpha", "lift"]) loc["u" + k] = gl.getUniformLocation(prog, k);
+  gl.enable(gl.DEPTH_TEST);
+  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  return true;
+}
+ccv.addEventListener("webglcontextlost", e => { e.preventDefault(); gl = null; });
+ccv.addEventListener("webglcontextrestored", () => { buffers = {}; coreKey = ""; drawCore(); });
+
+function upload(name, tris) {
+  const data = new Float32Array(tris.length * 36);
+  let o = 0;
+  for (const t of tris) {
+    const n = unit(cross(sub(t.p[1], t.p[0]), sub(t.p[2], t.p[0]))), col = MATERIAL[t.mat];
+    for (const v of t.p) { data.set(v, o); data.set(n, o + 3); data.set(t.move || [0, 0, 0], o + 6); data.set(col, o + 9); o += 12; }
+  }
+  if (buffers[name]) gl.deleteBuffer(buffers[name].b);
+  const b = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, b);
+  gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+  buffers[name] = {b, count: tris.length * 3};
+}
+const LAYERS = {upper: t => t.half === "upper" && (!t.layer || t.layer === "holes"), lower: t => t.half === "lower" && (!t.layer || t.layer === "holes"), ledsUpper: t => t.layer === "leds" && t.half === "upper",
+  ledsLower: t => t.layer === "leds" && t.half === "lower", screws: t => t.layer === "screws", cord: t => t.layer === "cord", spikes: t => t.layer === "spikes"};
+
+function buildCore() {
+  const key = JSON.stringify(S.params);
+  if (key === coreKey) return;
+  coreKey = key;
+  const spec = coreSpec(S.params, G), mesh = coreMesh(S.params, G, spec), p = S.params;
+  coreData = {spec, marks: mesh.marks};
+  for (const [name, test] of Object.entries(LAYERS)) upload(name, mesh.tris.filter(test));
+  // Print bed with a 5 cm grid, turned the way the part has to lie.
+  const turn = Math.max(0, B.q.turn) * Math.PI / 180, z = spec.floor, X = p.printXmm / 20, Y = p.printYmm / 20, tris = [];
+  const swap = () => { // the fit test may use the bed's long side for either direction
+    const pts = G.spikes.filter(s => s.half === "upper").flatMap(s => s.base), c = Math.cos(turn), s = Math.sin(turn), w = pts.map(q => Math.abs(q[0] * c - q[1] * s));
+    return Math.max(...w) > X && Math.max(...w) <= Y;
+  };
+  const extra = swap() ? Math.PI / 2 : 0, c = Math.cos(-turn + extra), s = Math.sin(-turn + extra);
+  const quad = (x0, x1, y0, y1, h, mat) => { const q = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(([x, y]) => [x * c - y * s, x * s + y * c, h]); tris.push({p: [q[0], q[1], q[2]], mat}, {p: [q[0], q[2], q[3]], mat}); };
+  quad(-X, X, -Y, Y, z - .05, "bed");
+  for (let x = 0; x <= X; x += 5) for (const k of [-1, 1]) quad(k * x - .04, k * x + .04, -Y, Y, z - .02, "line");
+  for (let y = 0; y <= Y; y += 5) for (const k of [-1, 1]) quad(-X, X, k * y - .04, k * y + .04, z - .02, "line");
+  upload("bed", tris);
+  coreData.bedSize = Math.hypot(X, Y) * 2;
+  drawCoreFacts();
+}
+
+function drawCore() {
+  if (!ccv.clientWidth || (!gl && !startGl())) return;
+  buildCore();
+  const dpr = Math.min(devicePixelRatio || 1, 2), w = ccv.clientWidth, h = ccv.clientHeight, {spec} = coreData;
+  for (const c of [ccv, lab]) if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+  gl.viewport(0, 0, ccv.width, ccv.height);
+  gl.clearColor(0, 0, 0, 0);
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  // One scale for both axes; labels need free space left and right.
+  const size = core.bed ? Math.max(coreData.bedSize * .8, G.coreSpan) : G.coreSpan * 1.3, sc = Math.min(w * .95 / Math.max(size, core.show.spikes ? S.params.diameterCm * 1.25 : 0), h / size) * core.zoom, cp = Math.cos(core.pitch), sp = Math.sin(core.pitch), cy = Math.cos(core.yaw), sy = Math.sin(core.yaw);
+  const single = core.show.upper !== core.show.lower, lift = single ? (core.show.upper ? -1 : 1) * (G.anchor && spec.halfHeight / 2 + (core.show.upper ? spec.floor : spec.floor)) : 0;
+  gl.uniform4f(loc.ur, cy, sy, cp, sp);
+  gl.uniform4f(loc.us, 2 * sc / w, 2 * sc / h, 1 / 200, 1);
+  gl.uniform1f(loc.ua, core.apart);
+  gl.uniform1f(loc.ulift, lift);
+  const draw = (name, alpha = 1) => {
+    const b = buffers[name];
+    if (!b?.count) return;
+    gl.bindBuffer(gl.ARRAY_BUFFER, b.b);
+    ["p", "n", "m", "c"].forEach((k, i) => gl.vertexAttribPointer(loc[k], 3, gl.FLOAT, false, 48, i * 12));
+    gl.uniform1f(loc.ualpha, alpha);
+    gl.drawArrays(gl.TRIANGLES, 0, b.count);
+  };
+  const on = core.show;
+  if (core.bed) draw("bed");
+  if (on.upper) draw("upper");
+  if (on.lower) draw("lower");
+  if (on.leds && on.upper) draw("ledsUpper");
+  if (on.leds && on.lower) draw("ledsLower");
+  if (on.upper && on.lower) draw("screws");
+  if (on.upper && !core.bed) draw("cord");
+  if (on.spikes && on.upper) { gl.enable(gl.BLEND); gl.depthMask(false); draw("spikes", .5); gl.depthMask(true); gl.disable(gl.BLEND); }
+  // Labels: for each kind of feature, the copy that faces the viewer best.
+  const x = lab.getContext("2d");
+  x.setTransform(dpr, 0, 0, dpr, 0, 0);
+  x.clearRect(0, 0, w, h);
+  if (!core.labels) return;
+  const see = p => { const a = p[0] * cy - p[1] * sy, b = p[0] * sy + p[1] * cy; return [a, p[2] * cp + b * sp, p[2] * sp - b * cp]; };
+  const best = {};
+  for (const m of coreData.marks) {
+    if (!on[m.half] || (core.bed && m.type === "cord")) continue;
+    const q = see(add(add(m.at, m.move, core.apart), [0, 0, lift])), n = see(m.n), score = m.inside ? -n[2] : n[2] - (m.type === "clip" ? Math.abs(n[2] - .75) : 0);
+    if (m.inside && !(single || core.apart > .5)) continue;
+    if (m.inside ? score < .1 : n[2] < .05) continue;
+    if (!best[m.type] || score > best[m.type].score) best[m.type] = {type: m.type, score, u: w / 2 + q[0] * sc, v: h / 2 - q[1] * sc};
+  }
+  const list = Object.values(best).sort((a, b) => a.u - b.u), leftN = Math.floor(list.length / 2), cols = [list.slice(0, leftN), list.slice(leftN)];
+  x.font = "600 14px system-ui, sans-serif"; x.textBaseline = "middle";
+  cols.forEach((col, k) => {
+    let prev = -99;
+    col.sort((a, b) => a.v - b.v).forEach(m => {
+      const text = MARK_TEXT[m.type], y = Math.min(h - 18, Math.max(m.v, prev + 28, 18)), tw = x.measureText(text).width, reach = Math.min(w / 2 - 14, size * sc * .42 + 110), tx = k ? w / 2 + reach - tw : w / 2 - reach, edge = k ? tx - 8 : tx + tw + 8;
+      prev = y;
+      x.strokeStyle = "#fff"; x.lineWidth = 1.3; x.beginPath(); x.moveTo(m.u, m.v); x.lineTo(edge, y); x.stroke();
+      x.fillStyle = "#fff"; x.beginPath(); x.arc(m.u, m.v, 3.5, 0, 7); x.fill();
+      x.fillStyle = "#1c1817d9"; x.fillRect(tx - 6, y - 12, tw + 12, 24); x.fillStyle = "#fff"; x.fillText(text, tx, y);
+    });
+  });
+}
+core.labels = true;
+
+function drawCoreFacts() {
+  const q = coreData.spec, mm = v => (v * 10).toFixed(v < 1 ? 1 : 0).replace(/\.0$/, "") + " mm";
+  $("core-facts").innerHTML = [["Assembled", `${cm(G.coreWidth)} wide, ${cm(G.coreHeight)} tall`], ["Height of one half", cm(q.halfHeight)], ["Both halves", grams(q.grams)], ["Ribs", `${mm(q.rib)} wide, ${mm(q.plate)} thick`],
+    ["LED seats", `${G.leds}, for ${q.strip ? "33 x 10 mm strip pieces" : "10 mm modules"}`], ["Spike clips", `${q.clips}, ${mm(q.clipLength)} long, 5 mm high`], ["Screws", "4 x M3, from inside"], [G.tube ? "Hangs from" : "Cord hole", G.tube ? "printed tube in the top face" : mm(.52 * q.small) + " at the top corner"]]
+    .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+  $("core-shape-note").hidden = !G.tube;
+}
+$("core-views").innerHTML = Object.entries(CORE_VIEWS).map(([k, v]) => `<button type="button" data-view="${k}">${v.label}</button>`).join("");
+function coreToggles() {
+  for (const b of $("core-views").children) b.setAttribute("aria-pressed", b.dataset.view === core.id);
+  for (const b of $("core-show").children) b.setAttribute("aria-pressed", !!(b.dataset.show === "labels" ? core.labels : core.show[b.dataset.show]));
+  $("core-apart").value = core.apart * 100;
+  $("core-zoom").value = Math.log2(core.zoom) * 50;
+  drawCore();
+}
+$("core-views").onclick = e => { const k = e.target.dataset?.view; if (!k) return; const v = CORE_VIEWS[k]; Object.assign(core, v, {id: k, bed: !!v.bed, show: {...v.show}}); coreToggles(); };
+$("core-show").onclick = e => {
+  const k = e.target.dataset?.show;
+  if (!k) return;
+  if (k === "labels") core.labels = !core.labels;
+  else { core.show[k] = !core.show[k]; core.id = ""; if (!core.show.upper && !core.show.lower) core.show[k === "upper" ? "lower" : "upper"] = true; if (core.show.lower) core.bed = false; }
+  coreToggles();
+};
+$("core-apart").oninput = e => { core.apart = e.target.value / 100; core.id = ""; if (core.apart) core.bed = false; coreToggles(); };
+$("core-zoom").oninput = e => { core.zoom = 2 ** (e.target.value / 50); coreToggles(); };
+const touches = new Map();
+ccv.onpointerdown = e => { touches.set(e.pointerId, [e.clientX, e.clientY]); ccv.setPointerCapture(e.pointerId); };
+ccv.onpointermove = e => {
+  const was = touches.get(e.pointerId);
+  if (!was) return;
+  const now = [e.clientX, e.clientY];
+  if (touches.size === 2) {
+    const other = [...touches].find(([id]) => id !== e.pointerId)[1], d = p => Math.hypot(p[0] - other[0], p[1] - other[1]) || 1;
+    core.zoom = Math.max(.25, Math.min(8, core.zoom * d(now) / d(was)));
+  } else { core.yaw += (now[0] - was[0]) * .01; core.pitch = Math.max(-1.55, Math.min(1.55, core.pitch + (now[1] - was[1]) * .01)); }
+  touches.set(e.pointerId, now);
+  coreToggles();
+};
+ccv.onpointerup = ccv.onpointercancel = e => touches.delete(e.pointerId);
+ccv.onkeydown = e => {
+  const d = {ArrowLeft: [-.1, 0], ArrowRight: [.1, 0], ArrowUp: [0, -.1], ArrowDown: [0, .1]}[e.key];
+  if (d) { e.preventDefault(); core.yaw += d[0]; core.pitch = Math.max(-1.55, Math.min(1.55, core.pitch + d[1])); drawCore(); }
+};
 
 // --- figures for the guide -------------------------------------------------
 // Flat map of one core half, seen from outside along the axis.
@@ -972,7 +1314,7 @@ function markdown() {
 $("md").onclick = () => saveFile(slug() + "-build-guide.md", markdown(), "text/markdown");
 $("print").hidden = !!window.starHost;
 $("print").onclick = () => window.print();
-document.querySelectorAll(".files-note").forEach(n => { n.textContent = FILES_NOTE; });
+document.querySelectorAll(".files-note:not(#core-note)").forEach(n => { n.textContent = FILES_NOTE; });
 
 // --- refresh ---------------------------------------------------------------
 function refresh() {
@@ -986,7 +1328,7 @@ function refresh() {
   $("undo").disabled = !undo.length;
   PRESETS.forEach((x, i) => $("presets").children[i].setAttribute("aria-pressed", Object.entries(x[1]).every(([k, v]) => p[k] === v)));
   const lengths = G.types.map(t => `${t.count} x ${cm(t.h)}`).join(", ");
-  $("facts").innerHTML = [["Spikes", lengths], ["Base edge", cm(G.edge)], ["LEDs", G.leds], ["Core", cm(G.coreWidth) + " wide"], ["PETG", grams((B.q.spikesG + B.q.coreG + B.q.tubeG) * 1.1)], ["Print time", hours(B.q.printHours)]]
+  $("facts").innerHTML = [["Spikes", lengths], ["Base edge", cm(G.edge)], ["LEDs", G.leds], ["Core", `${cm(G.coreWidth)} wide, ${cm(G.coreHeight)} tall`], ["PETG", grams((B.q.spikesG + B.q.coreG + B.q.tubeG) * 1.1)], ["Print time", hours(B.q.printHours)]]
     .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
   const list = checks(p, G, B.q);
   $("checks").innerHTML = list.map((c, i) => `<li class="${c.ok ? "ok" : c.info ? "info" : "bad"}"><span>${c.text}</span>${c.fix ? `<button type="button" data-fix="${i}">${c.fix.label}</button>` : ""}</li>`).join("");
@@ -994,9 +1336,9 @@ function refresh() {
   toggles(); drawStar(); drawTab();
   store.set("star-config", toFile(S.name, S.params, S.progress));
 }
-const TABS = ["design", "parts", "assembly"];
+const TABS = ["design", "core", "parts", "assembly"];
 let tab = "design";
-function drawTab() { if (tab === "parts") drawParts(); if (tab === "assembly") drawGuide(); }
+function drawTab() { if (tab === "core") coreToggles(); if (tab === "parts") drawParts(); if (tab === "assembly") drawGuide(); }
 function route() {
   tab = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "design";
   for (const t of TABS) { $("tab-" + t).hidden = t !== tab; $("nav-" + t).toggleAttribute("aria-current", t === tab); }
@@ -1004,7 +1346,7 @@ function route() {
 }
 addEventListener("hashchange", () => { route(); scrollTo(0, 0); });
 let resizeTimer;
-addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { drawStar(); drawStages(); }, 80); });
+addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { drawStar(); drawStages(); drawCore(); }, 80); });
 
 restore();
 refresh();
