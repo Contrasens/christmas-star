@@ -1,0 +1,39 @@
+{
+  "format": "christmas-star-configuration",
+  "version": 2,
+  "name": "Flat, 4 long and 4 short",
+  "savedAt": "2026-12-25T12:00:00.000Z",
+  "parameters": {
+    "starType": "flat",
+    "spikes": 16,
+    "diameterCm": 56,
+    "corePercent": 27,
+    "arms": 8,
+    "shortArms": [
+      2,
+      4,
+      6,
+      8
+    ],
+    "shortPercent": 77,
+    "bodyPercent": 40,
+    "depthPercent": 30,
+    "hang": "tip",
+    "petgColor": "white",
+    "light": "warm-white",
+    "wallMm": 0.6,
+    "ledType": "strip-30",
+    "controller": "d1-mini-esp8266",
+    "cordLengthCm": 100,
+    "cableLengthCm": 200,
+    "printer": "custom",
+    "printXmm": 400,
+    "printYmm": 400,
+    "printZmm": 400,
+    "flowMm3s": 10
+  },
+  "progress": {
+    "parts": [],
+    "steps": []
+  }
+}
