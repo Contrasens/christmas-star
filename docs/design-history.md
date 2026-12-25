@@ -22,7 +22,8 @@ All steps took place on 2026-12-25, in this order.
 
     \* Figure from the review. The quantities in the archived parts list add up to 47.
 
-12. **16 triangular spikes** chosen as the new direction: vase mode kept, all bases identical, no tube needed, and scalable to smaller stars. See the [current design](design.md).
+12. **16 triangular spikes** chosen as the new direction at that point: vase mode kept, all bases identical, no tube needed, and scalable to smaller stars.
 13. **Configurator extended** with JSON save and load, printer and fit checks, a generated parts list and a step-by-step assembly guide.
 14. **3D core model** added to the configurator, still as a concept.
 15. **Flat faceted star** added as a second star type, together with a choice of hanging point. See [flat star](flat-star.md).
+16. **Core rebuilt.** Clips on the thin spike wall and core halves printed as one part were rejected, as were magnets. The new concept uses spikes with a solid flange, flat socket plates with spring clips, and cable ties (ball) or shells with screws (flat star). The default went back to **14 spikes hung at a tip**; 16 spikes stay available. See the [current design](design.md).

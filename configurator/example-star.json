@@ -1,11 +1,11 @@
 {
   "format": "christmas-star-configuration",
   "version": 2,
-  "name": "Classic 56 cm",
+  "name": "14 spikes, 56 cm",
   "savedAt": "2026-12-25T12:00:00.000Z",
   "parameters": {
     "starType": "ball",
-    "spikes": 16,
+    "spikes": 14,
     "diameterCm": 56,
     "corePercent": 27,
     "arms": 5,
@@ -13,7 +13,7 @@
     "shortPercent": 77,
     "bodyPercent": 40,
     "depthPercent": 30,
-    "hang": "valley",
+    "hang": "tip",
     "petgColor": "white",
     "light": "warm-white",
     "wallMm": 0.6,

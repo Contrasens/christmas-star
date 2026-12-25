@@ -1,6 +1,6 @@
-# Current design: 16 spikes
+# Current design: ball of spikes
 
-All dimensions are estimates from the [configurator](../configurator/index.html). Nothing has been printed or tested yet.
+All dimensions are estimates from the [configurator](../configurator/index.html). This is a concept: sample parts were run through a slicer, but nothing has been printed and no STL files exist. The second star type is described in [flat star](flat-star.md).
 
 ## Requirements
 
@@ -14,35 +14,38 @@ All dimensions are estimates from the [configurator](../configurator/index.html)
 - Easy assembly and short print time.
 - The [configurator](../configurator/index.html) is the central tool: it sets the parameters, saves and loads them as JSON, and generates the BOM and a step-by-step assembly guide.
 
-## Geometry
+## Shape
 
-The core has 16 equal equilateral triangular faces, with one spike on each face. All bases are identical, so any spike fits any position, but there are two spike lengths, 8 of each.
+The default is the **14-spike star hung at a tip**. The 16-spike star stays available. Both examples below are 56 cm with a core of 27 % and a 0.6 mm wall:
 
-| Diameter | Core setting | Base edge | Spike lengths | Spike filament (0.6 mm wall) |
-|---|---|---|---|---|
-| 56 cm | 27 % (default) | 12.2 cm | 19.7 and 20.8 cm | about 460 g |
-| 56 cm | 22 % | 10.0 cm | 21.3 and 22.2 cm | about 400 g |
-| 56 cm | 20 % | 9.1 cm | 21.9 and 22.7 cm | about 370 g |
-| 20 cm | 27 % | 4.4 cm | 7.0 and 7.4 cm | about 60 g |
+| | 14 spikes (default) | 16 spikes |
+|---|---|---|
+| Example file | [`example-star.json`](../configurator/example-star.json) | [`example-star-16.json`](../configurator/example-star-16.json) |
+| Spikes | 12 pentagonal, 2 hexagonal | 16 triangular, two lengths (8 of each) |
+| Spike length | 20.4 cm | 19.7 and 20.8 cm |
+| Points straight up | one spike | none |
+| Core | 18.3 cm wide, 15.1 cm tall | 17.3 cm wide, 27.6 cm tall |
+| Hangs from | printed tube through the top spike | cord between the spikes |
+| LEDs | 15 (two at the top) | 16 |
+| Cable ties in the core | 36 | 24 |
+| PETG, with 10 % spare | about 680 g | about 880 g |
+| Print time | about 16 h | about 21 h |
 
-At 56 cm the default core gives rather wide spikes. A core of 20-22 % makes them slimmer.
-
-**Trade-off:** no spike points straight up, unlike in the original inspiration.
+The configurator also offers 12, 20 and 32 spikes.
 
 ## Construction
 
-Proposed, not yet drawn in CAD or tested. The [configurator](../configurator/index.html) generates the parts list and assembly guide for it:
+The configurator's Core section shows all of this in 3D, and it generates the matching parts list and assembly guide.
 
-- **Core:** two halves that meet in a zigzag line, joined from inside with 4 M3 screws. At the default 56 cm it is about 17.3 cm wide and 27.6 cm tall, and both halves weigh about 160 g. Printing is planned open side down, without supports, with a brim. This core is a concept shown in the configurator and is not confirmed yet.
-- **Spikes:** hollow vase-mode shells that slide over one clip per side on the core and snap into place.
-- **Hanging:** cord tied directly to the core, passing between the 4 top spikes. No tube or special top spike is needed.
-- **LEDs:** one per spike, 16 in total.
+- **Spikes:** vase mode with 3 mm of solid bottom layers. These layers form a stiff flange with a large opening for the light, and a single wall rises above it.
+- **Socket plates:** one flat plate per spike, 5 mm thick, printed in white with the clips up.
+- **Click joint:** one spring clip per side of the plate hooks 0.8 mm over the flange, not over the thin wall. The calculated pull-off force is about 20 N; it has not been tested. A straight pull at the base takes the spike off.
+- **Core:** the plates have bevelled edges that set the angles. One cable tie holds each shared edge. There are no screws and no large core halves to print.
+- **LEDs:** fixed on the plates while they lie flat on the table, shining straight into the spikes.
+- **Hanging at a tip:** a printed tube with a collar that rests behind plate 1. The cord ties to the tube tip, and the power cable runs inside the tube.
+- **Hanging between tips:** a cord with a printed button inside the core.
 
-An earlier design review also proposed the following for the 14-spike star. They have not been accepted or adapted to 16 spikes:
-
-- LEDs directly on the core faces, without an LED ball or light funnels, because the spikes themselves separate the colours.
-- Small bumps on the spikes for the click fit, instead of glued-in rings.
-- A core that prints flat, folds up and is tied with thin wire.
+In PrusaSlicer, sample spikes came out with a single wall above the flange, and sample plates and spikes needed no supports.
 
 ## Small stars
 
@@ -51,17 +54,15 @@ An earlier design review also proposed the following for the 14-spike star. They
 
 ## Risks to test
 
+- Grip and feel of the click joint, and whether the clips survive repeated use.
 - Light may be much brighter at the base of a spike than at the tip.
-- The click fit and any folding hinge are untested.
-- The thin spike tip in vase mode is untested.
+- The thin spike tip in vase mode.
+- Stiffness of the core held by cable ties.
 
 ## Open points
 
-- [ ] Confirm shape, PETG colour and diameter
-- [ ] Accept or reject the simplified core
-- [ ] Choose strip pieces or round modules
+- [ ] Confirm PETG colour and diameter
 - [ ] Confirm nozzle size (0.6 mm assumed)
-- [x] Add JSON save/load, BOM and assembly guide to the configurator
-- [ ] Print test pieces: one spike and one core face with its click fit
-- [ ] Test light evenness with one spike
-- [ ] Generate the full STL set
+- [ ] Create STL files, starting with one spike and one socket plate
+- [ ] Print those two parts; test the click joint and the light
+- [ ] Create the full STL set

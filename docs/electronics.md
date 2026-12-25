@@ -20,12 +20,12 @@ The strip was preferred for the large star because it is already self-adhesive. 
 - **Data:** pin D4, with a 330 ohm resistor in series.
 - **Capacitor:** 1000 uF, 6.3 V or more, between 5 V and GND near the LEDs.
 - **Wire:** 22 AWG for 5 V and GND, 26 AWG for data.
-- **Current:** about 60 mA per RGB LED at full white, so roughly 1 A for 16 LEDs, plus the controller.
+- **Current:** about 60 mA per RGB LED at full white, so roughly 0.9 A for the 15 LEDs of the default star, plus the controller.
 
 Cut the strip through the middle of the pads and follow the arrow for the data direction.
 
 ## WLED
 
 - One segment per spike allows independent colours and effects.
-- WLED documents a limit of [16 segments on ESP8266](https://kno.wled.ge/features/segments/), exactly enough for 16 spikes.
+- WLED documents a limit of [16 segments on ESP8266](https://kno.wled.ge/features/segments/), enough for the default 14 spikes and just enough for 16.
 - The "Breathe" effect gives the pulsing light.

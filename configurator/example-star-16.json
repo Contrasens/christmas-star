@@ -1,0 +1,34 @@
+{
+  "format": "christmas-star-configuration",
+  "version": 2,
+  "name": "16 spikes, 56 cm",
+  "savedAt": "2026-12-25T12:00:00.000Z",
+  "parameters": {
+    "starType": "ball",
+    "spikes": 16,
+    "diameterCm": 56,
+    "corePercent": 27,
+    "arms": 5,
+    "shortArms": [],
+    "shortPercent": 77,
+    "bodyPercent": 40,
+    "depthPercent": 30,
+    "hang": "valley",
+    "petgColor": "white",
+    "light": "warm-white",
+    "wallMm": 0.6,
+    "ledType": "strip-30",
+    "controller": "d1-mini-esp8266",
+    "cordLengthCm": 100,
+    "cableLengthCm": 200,
+    "printer": "custom",
+    "printXmm": 400,
+    "printYmm": 400,
+    "printZmm": 400,
+    "flowMm3s": 10
+  },
+  "progress": {
+    "parts": [],
+    "steps": []
+  }
+}
