@@ -1,6 +1,6 @@
 # Current design: ball of spikes
 
-All dimensions are estimates from the [configurator](../configurator/index.html). This is a concept: sample parts were run through a slicer, and a first test print is under way. Nothing is proven in print yet, and no print files are published. The second star type is described in [flat star](flat-star.md).
+All dimensions are estimates from the [configurator](../configurator/index.html). This is a concept, and no print files are published. A first socket plate, with a simpler version of the joint, was printed in PETG and clicked together with a spike that has the 1 mm flange, with a little play. The current joint with lip and ribs, the service plate brackets and the spiral spikes have been checked in a slicer and by calculation only, not printed yet. The second star type is described in [flat star](flat-star.md).
 
 ## Requirements
 
@@ -28,23 +28,25 @@ The default is the **14-spike star**. The 16-spike star stays available. Both ex
 | Glued edges in the core | 31 | 36 |
 | Glue clamps, reused | 12 | 14 |
 | Service plate, screwed | number 2 | number 1 |
-| PETG, with 10 % spare | about 610 g | about 650 g |
-| Print time | about 25 h | about 28 h |
+| PETG, with 10 % spare | about 580 g | about 610 g |
+| Print time | about 22 h | about 24 h |
 
 Every star hangs from its core, between the spikes, so no spike points straight up. This replaced a printed hanger tube through the top spike.
 
 The configurator also offers 12, 20 and 32 spikes.
 
+Spikes can be straight or spiral, turned left or right by 10 to 360 degrees from base to tip, with rounded or sharp edges. The twist starts above the joint, so the joint stays the same. The configurator warns when twisted spikes lean too far for vase mode or come too close to each other.
+
 ## Construction
 
 The configurator's Core section shows all of this in 3D, and it generates the matching parts list and assembly guide.
 
-- **Spikes:** vase mode with 3 mm of solid bottom layers. These layers form a stiff flange with a large opening for the light, and a single wall rises above it. The flange must be 3 mm thick to fit under the hooks: 15 layers at 0.2 mm, 12 at 0.25 mm or 10 at 0.3 mm.
+- **Spikes:** vase mode with 1 mm of solid bottom layers. These layers form a stiff flange with a large opening for the light, and a single wall rises above it. The hooks and the clip are made for this height: 5 layers at 0.2 mm, 4 at 0.25 mm or 3 at 0.3 mm. The printed flange should measure 0.9 to 1.05 mm; a thinner one rattles, a thicker one does not fit.
 - **Socket plates:** one flat plate per spike, 5 mm thick with rounded corners and legs that join the frame fully, printed in white with the clip up.
-- **Joint:** each plate has two fixed hooks on one side, one spring clip on the far side and one fixed stop. The clip stays bent about 0.5 mm when closed, and its 45 degree tooth pushes the flange onto the plate, against the hooks and the stop, so there is no play by design.
-- **Taking a spike off:** tilt it towards the hooks. A notch at the corner next to the clip takes a screwdriver.
+- **Joint:** each plate has two fixed hooks on one side, one spring clip on the far side and one fixed stop. The clip stays bent about 0.8 mm when closed, and its sloped tooth pushes the flange onto the plate, against the hooks and the stop. A thin lip runs around the other sides, 0.3 mm from the flange. Ribs on it, 3.5 mm long, take up the play; on the sides where the clip does not press they keep 0.1 mm of air, so that a tight print still goes on.
+- **Taking a spike off:** tilt it towards the hooks. If it sits tight, a small flat screwdriver pushed into the slot at the corner next to the clip opens the clip.
 - **Core:** the plates have bevelled edges that set the angles. The edges are glued with superglue gel, which fills the small gaps between them. While the glue sets, small printed clamps in notches in the middle of each edge press the plates together; they come off afterwards and are reused.
-- **Service plate:** one plate is never glued. M3 x 10 screws with nuts, only on sides without a clip, hold it, so the controller and the wiring stay reachable.
+- **Service plate:** one plate is never glued. Three M3 x 10 screws hold it, so the controller and the wiring stay reachable. The nuts sit in small printed brackets glued under the neighbouring plates, so no screw hole weakens the thin frame.
 - **Numbers:** every plate has its own number cut through it and, at each edge, the engraved number of its neighbour, so they read in one colour. The 3D view, parts list, position maps and assembly guide use the same numbers.
 - **LEDs:** on the outside of the plates, under the spikes, shining straight into them. The seat is shorter than a strip piece, so the solder pads hang in the air: the strip is stuck down first and soldered afterwards. The configurator checks that the LED board, its pads and the wire ends stay clear of the hooks, the stop and the moving clip, and names the smallest size that works.
 - **Hanging:** a cord with a printed button inside the core, led out at a corner where three plates meet. The power cable leaves beside it with some slack, so the cord carries all the weight.
@@ -57,16 +59,18 @@ On small stars the LED strip pieces may no longer fit, so use the 10 mm round mo
 
 ## Risks to test
 
-- Grip and feel of the joint, and whether the clip keeps its tension over days and after repeated use.
+- Grip, play and feel of the current joint, and whether the clip keeps its tension over days and after repeated use.
 - Light may be much brighter at the base of a spike than at the tip.
 - The thin spike tip in vase mode.
-- Strength of the glued edges, and whether the clamps hold well and come off cleanly.
+- Spiral spikes: how they print and how evenly they glow.
+- Strength of the glued edges and of the glued brackets, and whether the clamps hold well and come off cleanly.
 
 ## Open points
 
 - [ ] Confirm PETG colour and diameter
 - [ ] Confirm nozzle size (0.6 mm assumed)
 - [ ] Publish print files, starting with one spike and one socket plate
-- [ ] Print those two parts; test the joint and the light
+- [ ] Print the current socket plate; test the joint and the light
+- [ ] Print a spiral spike
 - [ ] Glue two sample plates with a clamp; test the joint
 - [ ] Create the full STL set

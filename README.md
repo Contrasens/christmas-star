@@ -11,18 +11,19 @@ A 3D-printed, LED-lit hanging Christmas star (Weihnachtsstern). Hollow PETG spik
 The [configurator](configurator/index.html) is the centre of this project: it is where you set the parameters of your own star. It runs in any browser. You can also download `configurator/index.html`; it is one file and works offline.
 
 - **Two star types:** a ball of 12 to 32 spikes, or a [flat faceted star](images/configurator-flat-star.png) with 4 to 12 arms, any of which can be shorter.
-- **Design:** rotating 3D preview with a 19 cm banana for scale. Set the size and proportions, PETG colour, light, spike wall, LED type, controller, cord and cable length.
+- **Design:** rotating 3D preview with a 19 cm banana for scale. Set the size and proportions, straight or spiral spikes (turned left or right by 10 to 360 degrees), rounded or sharp edges, PETG colour and light.
+- **Settings:** your 3D printer, spike wall, LED type, controller, cord and cable length.
 - **Core:** 3D model of the printed core for the current settings, which you can rotate, take apart, view from inside, with spikes or on the print bed, plus close-ups of the spike and plate joints. It is a concept model, not a print file. [Screenshot](images/configurator-core.png)
-- **Checks:** choose your 3D printer from a list or enter its print volume. The configurator checks that every part fits, that the LEDs, their wires and the controller fit, and that WLED has enough segments.
+- **Checks:** choose your 3D printer from a list or enter its print volume. The configurator checks that every part fits, that the LEDs, their wires and the controller fit, and that WLED has enough segments. It warns when spiral spikes lean too far to print or come too close to each other.
 - **Parts list:** printed and bought parts for the chosen star, with estimated weight and print time. Exports as CSV.
 - **Assembly guide:** step-by-step instructions with steps you can tick off. Includes PrusaSlicer settings. Exports as Markdown.
-- **Save and load:** settings and progress are stored in a JSON file. Try [`example-star.json`](configurator/example-star.json), [`example-star-16.json`](configurator/example-star-16.json) or [`example-flat-star.json`](configurator/example-flat-star.json) with "Open file". Files are format version 4. Older files still load, and the configurator says what changed, such as the shape of the 16-spike star or how the star hangs.
+- **Save and load:** settings and progress are stored in a JSON file. Try [`example-star.json`](configurator/example-star.json), [`example-star-16.json`](configurator/example-star-16.json) or [`example-flat-star.json`](configurator/example-flat-star.json) with "Open file". Files are format version 5. Older files still load, and the configurator says what changed, such as the shape of the 16-spike star or how the star hangs.
 
-Weights are estimates from the geometry. Print times are estimates too, fitted to a real test plate.
+Weights are estimates from the geometry. Print times are estimates too, fitted to two test prints.
 
 ## Status
 
-**Design phase. No print files are published yet.** The joint and the core are a concept. Sample parts were run through a slicer, and a first test print is under way. No joint has been proven in print yet, so the generated parts list and guide are a plan, not a tested build.
+**Design phase. No print files are published yet.** A first socket plate, with a simpler version of the joint, was printed in PETG and clicked together with a spike that has the 1 mm flange, with a little play. The current joint with lip and ribs, the service plate brackets and the spiral spikes have been checked in a slicer and by calculation only, not printed yet. No complete star has been built, so the generated parts list and guide are a plan, not a tested build.
 
 The default is a **14-spike star**, built from flat, numbered socket plates that are glued together; see [`docs/design.md`](docs/design.md). A 16-spike version and a [flat faceted star](docs/flat-star.md) are also available. An earlier 14-spike construction with an LED ball and light funnels is outdated and kept only in [`docs/archive`](docs/archive/).
 
