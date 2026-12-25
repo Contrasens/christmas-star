@@ -4,9 +4,11 @@ A 3D-printed, LED-lit hanging Christmas star (Weihnachtsstern). Hollow PETG spik
 
 ## Configurator
 
-![Star configurator](images/configurator.png)
+**[Open the configurator](https://contrasens.github.io/christmas-star/configurator/)**
 
-The [configurator](configurator/index.html) is the centre of this project: it is where you set the parameters of your own star. Download `configurator/index.html` and open it in a browser; it is one file and works offline.
+[![Star configurator](images/configurator.png)](https://contrasens.github.io/christmas-star/configurator/)
+
+The [configurator](configurator/index.html) is the centre of this project: it is where you set the parameters of your own star. It runs in any browser. You can also download `configurator/index.html`; it is one file and works offline.
 
 - **Two star types:** a ball of 12 to 32 spikes, or a [flat faceted star](images/configurator-flat-star.png) with 4 to 12 arms, any of which can be shorter.
 - **Design:** rotating 3D preview with a 19 cm banana for scale. Set the size and proportions, hanging point (at a tip or between tips), PETG colour, light, spike wall, LED type, controller, cord and cable length.
