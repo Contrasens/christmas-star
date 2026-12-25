@@ -1,6 +1,6 @@
 # Flat star
 
-The second star type in the [configurator](../configurator/index.html): a faceted star with its arms in one plane, thicker in the middle. This is a concept. Sample parts were run through a slicer, but nothing has been printed and no STL files exist.
+The second star type in the [configurator](../configurator/index.html): a faceted star with its arms in one plane, thicker in the middle. This is a concept. Sample parts were run through a slicer, and a first test print is under way. Nothing is proven in print yet, and no print files are published.
 
 ## Parameters
 
@@ -17,14 +17,14 @@ The second star type in the [configurator](../configurator/index.html): a facete
 | Arms | 8: 4 long (17.7 cm) and 4 short (11.2 cm) |
 | Diameter | 56 cm |
 | Body | 22.4 cm wide, 16.8 cm thick |
-| LEDs | 11 |
-| PETG | about 650 g, including 10 % spare |
-| Print time | about 19 h |
+| LEDs | 11 round modules; strip pieces need at least 58 cm |
+| PETG | about 620 g, including 10 % spare |
+| Print time | about 18 h |
 
 ## Core concept
 
 - **Arms:** vase mode with a diamond base and 3 mm of solid bottom layers that form a stiff flange.
-- **Socket plates:** one flat plate per arm, 5 mm thick, with one spring clip per side. This is the same click joint as on the [ball of spikes](design.md#construction). The plates are numbered.
+- **Socket plates:** one flat plate per arm, 5 mm thick, with two fixed hooks, two spring clips on the far side and one fixed stop. It works like the joint on the [ball of spikes](design.md#construction): tilt an arm towards the hooks to take it off. The arm on the hanger tube has no hooks and pulls off straight. The plates are numbered.
 - **Shells:** a front and a back shell, printed in the same PETG as the arms so the middle glows too. Each socket plate is screwed to both shells with two M3 x 8 screws, which cut their own thread.
 - **Centre plate:** sits in notches between the shells. It carries the two middle LEDs and, if there is room, the controller.
 - **Hanging:** a tube with a collar behind plate 1, or a cord with a printed button inside.
@@ -34,6 +34,6 @@ In PrusaSlicer, sample arms, plates and the centre plate needed no supports. On 
 
 ## To test
 
-- Grip and feel of the click joint
+- Grip and feel of the joint
 - Screws cutting their thread in the shells
 - Light through the shell walls and evenness along the arms

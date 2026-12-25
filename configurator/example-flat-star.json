@@ -22,7 +22,7 @@
     "petgColor": "white",
     "light": "warm-white",
     "wallMm": 0.6,
-    "ledType": "strip-30",
+    "ledType": "round-rgb",
     "controller": "d1-mini-esp8266",
     "cordLengthCm": 100,
     "cableLengthCm": 200,
