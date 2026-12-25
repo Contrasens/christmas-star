@@ -15,8 +15,8 @@ The [configurator](configurator/index.html) is the centre of this project: it is
 - **Core:** 3D model of the printed core for the current settings, which you can rotate, take apart, view from inside, with spikes or on the print bed, plus close-ups of the spike and plate joints. It is a concept model, not a print file. [Screenshot](images/configurator-core.png)
 - **Checks:** choose your 3D printer from a list or enter its print volume. The configurator checks that every part fits, that the LEDs and controller fit, and that WLED has enough segments.
 - **Parts list:** printed and bought parts for the chosen star, with estimated weight and print time. Exports as CSV.
-- **Assembly guide:** step-by-step instructions with steps you can tick off. Exports as Markdown.
-- **Save and load:** settings and progress are stored in a JSON file. Try [`example-star.json`](configurator/example-star.json), [`example-star-16.json`](configurator/example-star-16.json) or [`example-flat-star.json`](configurator/example-flat-star.json) with "Open file". Files are format version 2; version 1 files still load.
+- **Assembly guide:** step-by-step instructions with steps you can tick off. Includes PrusaSlicer settings. Exports as Markdown.
+- **Save and load:** settings and progress are stored in a JSON file. Try [`example-star.json`](configurator/example-star.json), [`example-star-16.json`](configurator/example-star-16.json) or [`example-flat-star.json`](configurator/example-flat-star.json) with "Open file". Files are format version 3; older files still load. In older files with 16 spikes the shape changes to the current one, and the configurator says so.
 
 Weights and times are estimates from the geometry, not from a slicer.
 

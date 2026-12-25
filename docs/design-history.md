@@ -6,7 +6,7 @@ All steps took place on 2026-12-25, in this order.
 2. **Hanging system.** A steel wire through a cut-off top spike was rejected: in wind the thin tip would press on the wire and break. A threaded lamp tube was rejected because the tube should be printed too. The result was a printed tube with an integrated tip, first 16 mm and then reduced to 10 mm outside and 5 mm inside.
 3. **Addressable LEDs.** D1 Mini with WLED inside the core, one LED per spike and two at the top, on both sides of the tube.
 4. **32 spikes** (20 hexagonal, 12 pentagonal), because the spikes in the inspiration photo look hexagonal. It turned out much denser than the inspiration.
-5. **Fewer hexagons and pentagons:** 12, 14 and 16 spikes compared. 14 was recommended because it has one spike straight up and one straight down. The 16-spike version compared here used hexagons and pentagons, not the current triangles.
+5. **Fewer hexagons and pentagons:** 12, 14 and 16 spikes compared. 14 was recommended because it has one spike straight up and one straight down. The 16-spike version compared here used hexagons and pentagons, not triangles.
 6. **Configurator** built to compare shape, colour, light and size.
 7. **LED strip** chosen over round modules because it is self-adhesive.
 8. **Light funnels** and an 8 cm LED ball added, so that each spike can have its own colour.
@@ -28,3 +28,4 @@ All steps took place on 2026-12-25, in this order.
 15. **Flat faceted star** added as a second star type, together with a choice of hanging point. See [flat star](flat-star.md).
 16. **Core rebuilt.** Clips on the thin spike wall and core halves printed as one part were rejected, as were magnets. The new concept uses spikes with a solid flange, flat socket plates with spring clips, and cable ties (ball) or shells with screws (flat star). The default went back to **14 spikes hung at a tip**; 16 spikes stay available. See the [current design](design.md).
 17. **Glue instead of cable ties** on the ball star. Printed clamps hold the numbered plates while the glue sets, and one screwed service plate keeps the electronics reachable.
+18. **Round 16-spike star.** The 16 triangles gave a long core, so this version now uses 12 pentagonal and 4 hexagonal spikes on a round core. Plates got rounded corners, cut-through numbers and shorter LED seats.

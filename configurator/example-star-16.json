@@ -1,6 +1,6 @@
 {
   "format": "christmas-star-configuration",
-  "version": 2,
+  "version": 3,
   "name": "16 spikes, 56 cm",
   "savedAt": "2026-12-25T12:00:00.000Z",
   "parameters": {
@@ -13,7 +13,7 @@
     "shortPercent": 77,
     "bodyPercent": 40,
     "depthPercent": 30,
-    "hang": "valley",
+    "hang": "tip",
     "petgColor": "white",
     "light": "warm-white",
     "wallMm": 0.6,
