@@ -4,19 +4,21 @@ A 3D-printed, LED-lit hanging Christmas star (Weihnachtsstern). Hollow PETG spik
 
 ## Configurator
 
-The [configurator](configurator/index.html) is the centre of this project: it is where you set the parameters of your own star. Download `configurator/index.html` and open it in a browser; it needs no installation or internet connection.
+![Star configurator](images/configurator.png)
 
-| Function | State |
-|---|---|
-| Rotating 3D preview; number of spikes, colour, light, diameter and core size | Available |
-| Spike length, base size, LED count and estimated filament | Available |
-| Save and load the star's parameters as a JSON file | Planned |
-| Parts list and BOM generated for the chosen star | Planned |
-| Step-by-step assembly guide generated for the chosen star | Planned |
+The [configurator](configurator/index.html) is the centre of this project: it is where you set the parameters of your own star. Download `configurator/index.html` and open it in a browser; it is one file and works offline.
+
+- **Design:** rotating 3D preview with a 19 cm banana for scale. Set the number of spikes, diameter, core size, PETG colour, light, spike wall, LED type, controller, cord and cable length.
+- **Checks:** choose your 3D printer from a list or enter its print volume. The configurator checks that every part fits, that the LEDs and controller fit, and that WLED has enough segments.
+- **Parts list:** printed and bought parts for the chosen star, with estimated weight and print time. Exports as CSV.
+- **Assembly guide:** step-by-step instructions with steps you can tick off. Exports as Markdown.
+- **Save and load:** settings and progress are stored in a JSON file. Try [`example-star.json`](configurator/example-star.json) with "Open file".
+
+Weights and times are estimates from the geometry, not from a slicer.
 
 ## Status
 
-**Design phase. No STL or CAD files exist yet.**
+**Design phase. No STL or CAD files exist yet.** Clips and screw positions are still a concept, so the generated parts list and guide are a plan, not a tested build.
 
 The current direction is a star with **16 triangular spikes**. The earlier 14-spike design is outdated and kept only in [`docs/archive`](docs/archive/).
 
@@ -35,8 +37,9 @@ The current direction is a star with **16 triangular spikes**. The earlier 14-sp
 | Path | What it holds |
 |---|---|
 | [`configurator/index.html`](configurator/index.html) | The star configurator |
+| [`configurator/example-star.json`](configurator/example-star.json) | Example configuration, 16 spikes at 56 cm |
 | [`docs/design.md`](docs/design.md) | Requirements, current design, dimensions, open points |
 | [`docs/electronics.md`](docs/electronics.md) | LEDs on hand, wiring, WLED notes |
 | [`docs/design-history.md`](docs/design-history.md) | How the design evolved and why |
 | [`docs/archive/`](docs/archive/) | Outdated 14-spike parts list, BOM and assembly order |
-| [`images/`](images/) | Photos of the LEDs |
+| [`images/`](images/) | Configurator screenshot, photos of the LEDs |

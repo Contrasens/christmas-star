@@ -1,6 +1,6 @@
 # Printed parts and BOM: 14-spike star
 
-> **OUTDATED.** This describes the earlier 14-spike design, replaced by the [16-spike design](../design.md). Do not print or buy parts from this list. A new list for 16 spikes has not been written yet.
+> **OUTDATED.** This describes the earlier 14-spike design, replaced by the [16-spike design](../design.md). Do not print or buy parts from this list. The [configurator](../../configurator/index.html) generates the current list.
 
 56 cm hanging star with 14 detachable spikes and one addressable LED per spike (two at the top).
 

@@ -23,3 +23,4 @@ All steps took place on 2026-12-25, in this order.
     \* Figure from the review. The quantities in the archived parts list add up to 47.
 
 12. **16 triangular spikes** chosen as the new direction: vase mode kept, all bases identical, no tube needed, and scalable to smaller stars. See the [current design](design.md).
+13. **Configurator extended** with JSON save and load, printer and fit checks, a generated parts list and a step-by-step assembly guide.

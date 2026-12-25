@@ -1,86 +1,1015 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Christmas star configurator</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#14161c;color:#eee;font:15px system-ui,sans-serif}
-main{max-width:640px;margin:0 auto;padding:10px}
-canvas{width:100%;aspect-ratio:1;display:block;touch-action:none;cursor:grab;background:#1b1e26;border-radius:12px}
-h2{font-size:13px;margin:12px 0 5px;color:#aab}
-.row{display:flex;flex-wrap:wrap;gap:6px}
-button{background:#262a35;color:#eee;border:1px solid #3a4050;border-radius:8px;padding:8px 12px;font:inherit}
-button[aria-pressed=true]{background:#f2b632;border-color:#f2b632;color:#111;font-weight:600}
-input[type=range]{width:100%;accent-color:#f2b632}
-#info{margin-top:12px;background:#1b1e26;border-radius:10px;padding:10px 12px;line-height:1.7}
-</style></head><body><main>
-<canvas id="c" aria-label="3D star, drag to rotate"></canvas>
-<h2>Shape (number of spikes)</h2><div class="row" id="shape"></div>
-<h2>PETG colour</h2><div class="row" id="mat"></div>
-<h2>Light</h2><div class="row" id="led"></div>
-<h2>Diameter: <b id="dv"></b></h2><input type="range" id="d" min="20" max="70" value="56" aria-label="Diameter">
-<h2>Core size (share of diameter): <b id="cv"></b></h2><input type="range" id="k" min="20" max="40" value="27" aria-label="Core size">
-<div class="row" style="margin-top:10px"><button id="spin" aria-pressed="true">Auto rotate</button><button id="reset">Front view</button></div>
-<div id="info" aria-live="polite"></div>
-</main><script>
-const G={"12":[[[0.7265,0.2361,1.0],[0.0,0.7639,1.0],[-0.7265,0.2361,1.0],[-0.449,-0.618,1.0],[0.449,-0.618,1.0]],[[-0.7265,1.0,-0.2361],[-1.1756,0.382,0.2361],[-0.7265,0.2361,1.0],[0.0,0.7639,1.0],[0.0,1.2361,0.2361]],[[-0.7265,-1.0,0.2361],[-0.449,-0.618,1.0],[-0.7265,0.2361,1.0],[-1.1756,0.382,0.2361],[-1.1756,-0.382,-0.2361]],[[-0.449,0.618,-1.0],[-0.7265,1.0,-0.2361],[0.0,1.2361,0.2361],[0.7265,1.0,-0.2361],[0.449,0.618,-1.0]],[[0.0,-0.7639,-1.0],[0.0,-1.2361,-0.2361],[-0.7265,-1.0,0.2361],[-1.1756,-0.382,-0.2361],[-0.7265,-0.2361,-1.0]],[[1.1756,0.382,0.2361],[0.7265,0.2361,1.0],[0.449,-0.618,1.0],[0.7265,-1.0,0.2361],[1.1756,-0.382,-0.2361]],[[0.7265,-1.0,0.2361],[0.449,-0.618,1.0],[-0.449,-0.618,1.0],[-0.7265,-1.0,0.2361],[0.0,-1.2361,-0.2361]],[[0.7265,1.0,-0.2361],[0.0,1.2361,0.2361],[0.0,0.7639,1.0],[0.7265,0.2361,1.0],[1.1756,0.382,0.2361]],[[-0.7265,-0.2361,-1.0],[-1.1756,-0.382,-0.2361],[-1.1756,0.382,0.2361],[-0.7265,1.0,-0.2361],[-0.449,0.618,-1.0]],[[0.0,-0.7639,-1.0],[-0.7265,-0.2361,-1.0],[-0.449,0.618,-1.0],[0.449,0.618,-1.0],[0.7265,-0.2361,-1.0]],[[1.1756,-0.382,-0.2361],[0.7265,-1.0,0.2361],[0.0,-1.2361,-0.2361],[0.0,-0.7639,-1.0],[0.7265,-0.2361,-1.0]],[[0.7265,-0.2361,-1.0],[0.449,0.618,-1.0],[0.7265,1.0,-0.2361],[1.1756,0.382,0.2361],[1.1756,-0.382,-0.2361]]],"14":[[[0.0,-0.6932,0.9992],[0.6004,-0.3466,0.9992],[0.6004,0.3466,0.9992],[0.0,0.6932,0.9992],[-0.6004,0.3466,0.9992],[-0.6004,-0.3466,0.9992]],[[-0.3466,-0.6004,-0.9992],[-0.6932,-0.0,-0.9992],[-0.3466,0.6004,-0.9992],[0.3466,0.6004,-0.9992],[0.6932,-0.0,-0.9992],[0.3466,-0.6004,-0.9992]],[[1.2129,-0.0,-0.1528],[1.0504,0.6064,0.1528],[0.6004,0.3466,0.9992],[0.6004,-0.3466,0.9992],[1.0504,-0.6064,0.1528]],[[0.0,1.2129,0.1528],[0.0,0.6932,0.9992],[0.6004,0.3466,0.9992],[1.0504,0.6064,0.1528],[0.6064,1.0504,-0.1528]],[[-1.0504,0.6064,0.1528],[-0.6004,0.3466,0.9992],[0.0,0.6932,0.9992],[0.0,1.2129,0.1528],[-0.6064,1.0504,-0.1528]],[[-1.0504,-0.6064,0.1528],[-0.6004,-0.3466,0.9992],[-0.6004,0.3466,0.9992],[-1.0504,0.6064,0.1528],[-1.2129,-0.0,-0.1528]],[[-0.0,-1.2129,0.1528],[0.0,-0.6932,0.9992],[-0.6004,-0.3466,0.9992],[-1.0504,-0.6064,0.1528],[-0.6064,-1.0504,-0.1528]],[[0.6064,-1.0504,-0.1528],[1.0504,-0.6064,0.1528],[0.6004,-0.3466,0.9992],[0.0,-0.6932,0.9992],[-0.0,-1.2129,0.1528]],[[1.2129,-0.0,-0.1528],[0.6932,-0.0,-0.9992],[0.3466,0.6004,-0.9992],[0.6064,1.0504,-0.1528],[1.0504,0.6064,0.1528]],[[0.0,1.2129,0.1528],[0.6064,1.0504,-0.1528],[0.3466,0.6004,-0.9992],[-0.3466,0.6004,-0.9992],[-0.6064,1.0504,-0.1528]],[[-1.0504,0.6064,0.1528],[-0.6064,1.0504,-0.1528],[-0.3466,0.6004,-0.9992],[-0.6932,-0.0,-0.9992],[-1.2129,-0.0,-0.1528]],[[-1.0504,-0.6064,0.1528],[-1.2129,-0.0,-0.1528],[-0.6932,-0.0,-0.9992],[-0.3466,-0.6004,-0.9992],[-0.6064,-1.0504,-0.1528]],[[-0.0,-1.2129,0.1528],[-0.6064,-1.0504,-0.1528],[-0.3466,-0.6004,-0.9992],[0.3466,-0.6004,-0.9992],[0.6064,-1.0504,-0.1528]],[[0.6064,-1.0504,-0.1528],[0.3466,-0.6004,-0.9992],[0.6932,-0.0,-0.9992],[1.2129,-0.0,-0.1528],[1.0504,-0.6064,0.1528]]],"16":[[[0.0,0.0,1.823],[1.1432,0.0,0.6798],[0.0,1.1432,0.6798]],[[0.0,0.0,-1.823],[0.8084,0.8084,-0.6798],[-0.8084,0.8084,-0.6798]],[[1.1432,0.0,0.6798],[0.8084,0.8084,-0.6798],[0.0,1.1432,0.6798]],[[0.8084,0.8084,-0.6798],[0.0,1.1432,0.6798],[-0.8084,0.8084,-0.6798]],[[0.0,0.0,1.823],[0.0,1.1432,0.6798],[-1.1432,0.0,0.6798]],[[0.0,0.0,-1.823],[-0.8084,0.8084,-0.6798],[-0.8084,-0.8084,-0.6798]],[[0.0,1.1432,0.6798],[-0.8084,0.8084,-0.6798],[-1.1432,0.0,0.6798]],[[-0.8084,0.8084,-0.6798],[-1.1432,0.0,0.6798],[-0.8084,-0.8084,-0.6798]],[[0.0,0.0,1.823],[-1.1432,0.0,0.6798],[-0.0,-1.1432,0.6798]],[[0.0,0.0,-1.823],[-0.8084,-0.8084,-0.6798],[0.8084,-0.8084,-0.6798]],[[-1.1432,0.0,0.6798],[-0.8084,-0.8084,-0.6798],[-0.0,-1.1432,0.6798]],[[-0.8084,-0.8084,-0.6798],[-0.0,-1.1432,0.6798],[0.8084,-0.8084,-0.6798]],[[0.0,0.0,1.823],[-0.0,-1.1432,0.6798],[1.1432,0.0,0.6798]],[[0.0,0.0,-1.823],[0.8084,-0.8084,-0.6798],[0.8084,0.8084,-0.6798]],[[-0.0,-1.1432,0.6798],[0.8084,-0.8084,-0.6798],[1.1432,0.0,0.6798]],[[0.8084,-0.8084,-0.6798],[1.1432,0.0,0.6798],[0.8084,0.8084,-0.6798]]],"20":[[[-0.6082,0.4623,1.0],[-0.0963,-0.7578,1.0],[0.7044,0.2956,1.0]],[[0.7044,0.2956,1.0],[-0.0963,-0.7578,1.0],[0.9841,-0.748,0.2361]],[[-1.1398,-0.4782,0.2361],[-0.0963,-0.7578,1.0],[-0.6082,0.4623,1.0]],[[-0.1557,-1.2262,-0.2361],[-0.0963,-0.7578,1.0],[-1.1398,-0.4782,0.2361]],[[0.9841,-0.748,0.2361],[-0.0963,-0.7578,1.0],[-0.1557,-1.2262,-0.2361]],[[-0.6082,0.4623,1.0],[0.7044,0.2956,1.0],[0.1557,1.2262,0.2361]],[[1.1398,0.4782,-0.2361],[0.7044,0.2956,1.0],[0.9841,-0.748,0.2361]],[[0.1557,1.2262,0.2361],[0.7044,0.2956,1.0],[1.1398,0.4782,-0.2361]],[[-1.1398,-0.4782,0.2361],[-0.6082,0.4623,1.0],[-0.9841,0.748,-0.2361]],[[-0.9841,0.748,-0.2361],[-0.6082,0.4623,1.0],[0.1557,1.2262,0.2361]],[[1.1398,0.4782,-0.2361],[0.9841,-0.748,0.2361],[0.6082,-0.4623,-1.0]],[[0.0963,0.7578,-1.0],[0.1557,1.2262,0.2361],[1.1398,0.4782,-0.2361]],[[0.0963,0.7578,-1.0],[1.1398,0.4782,-0.2361],[0.6082,-0.4623,-1.0]],[[-0.7044,-0.2956,-1.0],[-1.1398,-0.4782,0.2361],[-0.9841,0.748,-0.2361]],[[-0.9841,0.748,-0.2361],[0.1557,1.2262,0.2361],[0.0963,0.7578,-1.0]],[[-0.7044,-0.2956,-1.0],[-0.9841,0.748,-0.2361],[0.0963,0.7578,-1.0]],[[-0.1557,-1.2262,-0.2361],[-1.1398,-0.4782,0.2361],[-0.7044,-0.2956,-1.0]],[[0.6082,-0.4623,-1.0],[0.9841,-0.748,0.2361],[-0.1557,-1.2262,-0.2361]],[[0.6082,-0.4623,-1.0],[-0.1557,-1.2262,-0.2361],[-0.7044,-0.2956,-1.0]],[[0.0963,0.7578,-1.0],[0.6082,-0.4623,-1.0],[-0.7044,-0.2956,-1.0]]],"32":[[[-0.4332,0.055,0.9901],[-0.2643,-0.3477,0.9901],[0.169,-0.4027,0.9901],[0.4332,-0.055,0.9901],[0.2643,0.3477,0.9901],[-0.169,0.4027,0.9901]],[[0.8821,-0.3962,0.4859],[0.7898,-0.0518,0.738],[0.4332,-0.055,0.9901],[0.169,-0.4027,0.9901],[0.2612,-0.7471,0.738],[0.6178,-0.7439,0.4859]],[[-0.7842,-0.5658,0.4859],[-0.4397,-0.6581,0.738],[-0.2643,-0.3477,0.9901],[-0.4332,0.055,0.9901],[-0.7777,0.1473,0.738],[-0.9531,-0.1631,0.4859]],[[-0.479,-0.9673,-0.0779],[-0.1346,-1.0596,0.1742],[-0.1149,-0.905,0.5822],[-0.4397,-0.6581,0.738],[-0.7842,-0.5658,0.4859],[-0.8038,-0.7204,0.0779]],[[0.6178,-0.7439,0.4859],[0.2612,-0.7471,0.738],[-0.1149,-0.905,0.5822],[-0.1346,-1.0596,0.1742],[0.222,-1.0563,-0.0779],[0.5982,-0.8985,0.0779]],[[-0.0979,0.962,0.4859],[-0.3501,0.7099,0.738],[-0.169,0.4027,0.9901],[0.2643,0.3477,0.9901],[0.5164,0.5998,0.738],[0.3353,0.907,0.4859]],[[1.0772,0.0688,-0.0779],[0.9849,0.4132,0.1742],[0.8412,0.3529,0.5822],[0.7898,-0.0518,0.738],[0.8821,-0.3962,0.4859],[1.0258,-0.3359,0.0779]],[[0.3353,0.907,0.4859],[0.5164,0.5998,0.738],[0.8412,0.3529,0.5822],[0.9849,0.4132,0.1742],[0.8038,0.7204,-0.0779],[0.479,0.9673,0.0779]],[[-0.9531,-0.1631,0.4859],[-0.7777,0.1473,0.738],[-0.7262,0.552,0.5822],[-0.8503,0.6463,0.1742],[-1.0258,0.3359,-0.0779],[-1.0772,-0.0688,0.0779]],[[-0.5982,0.8985,-0.0779],[-0.8503,0.6463,0.1742],[-0.7262,0.552,0.5822],[-0.3501,0.7099,0.738],[-0.0979,0.962,0.4859],[-0.222,1.0563,0.0779]],[[0.7777,-0.1473,-0.738],[0.9531,0.1631,-0.4859],[1.0772,0.0688,-0.0779],[1.0258,-0.3359,0.0779],[0.8503,-0.6463,-0.1742],[0.7262,-0.552,-0.5822]],[[0.1346,1.0596,-0.1742],[0.479,0.9673,0.0779],[0.8038,0.7204,-0.0779],[0.7842,0.5658,-0.4859],[0.4397,0.6581,-0.738],[0.1149,0.905,-0.5822]],[[0.4332,-0.055,-0.9901],[0.2643,0.3477,-0.9901],[0.4397,0.6581,-0.738],[0.7842,0.5658,-0.4859],[0.9531,0.1631,-0.4859],[0.7777,-0.1473,-0.738]],[[-0.9849,-0.4132,-0.1742],[-1.0772,-0.0688,0.0779],[-1.0258,0.3359,-0.0779],[-0.8821,0.3962,-0.4859],[-0.7898,0.0518,-0.738],[-0.8412,-0.3529,-0.5822]],[[-0.2612,0.7471,-0.738],[-0.6178,0.7439,-0.4859],[-0.5982,0.8985,-0.0779],[-0.222,1.0563,0.0779],[0.1346,1.0596,-0.1742],[0.1149,0.905,-0.5822]],[[-0.7898,0.0518,-0.738],[-0.8821,0.3962,-0.4859],[-0.6178,0.7439,-0.4859],[-0.2612,0.7471,-0.738],[-0.169,0.4027,-0.9901],[-0.4332,0.055,-0.9901]],[[-0.5164,-0.5998,-0.738],[-0.3353,-0.907,-0.4859],[-0.479,-0.9673,-0.0779],[-0.8038,-0.7204,0.0779],[-0.9849,-0.4132,-0.1742],[-0.8412,-0.3529,-0.5822]],[[0.8503,-0.6463,-0.1742],[0.5982,-0.8985,0.0779],[0.222,-1.0563,-0.0779],[0.0979,-0.962,-0.4859],[0.3501,-0.7099,-0.738],[0.7262,-0.552,-0.5822]],[[0.3501,-0.7099,-0.738],[0.0979,-0.962,-0.4859],[-0.3353,-0.907,-0.4859],[-0.5164,-0.5998,-0.738],[-0.2643,-0.3477,-0.9901],[0.169,-0.4027,-0.9901]],[[0.169,-0.4027,-0.9901],[-0.2643,-0.3477,-0.9901],[-0.4332,0.055,-0.9901],[-0.169,0.4027,-0.9901],[0.2643,0.3477,-0.9901],[0.4332,-0.055,-0.9901]],[[-0.1149,-0.905,0.5822],[0.2612,-0.7471,0.738],[0.169,-0.4027,0.9901],[-0.2643,-0.3477,0.9901],[-0.4397,-0.6581,0.738]],[[0.5164,0.5998,0.738],[0.2643,0.3477,0.9901],[0.4332,-0.055,0.9901],[0.7898,-0.0518,0.738],[0.8412,0.3529,0.5822]],[[-0.7262,0.552,0.5822],[-0.7777,0.1473,0.738],[-0.4332,0.055,0.9901],[-0.169,0.4027,0.9901],[-0.3501,0.7099,0.738]],[[0.7842,0.5658,-0.4859],[0.8038,0.7204,-0.0779],[0.9849,0.4132,0.1742],[1.0772,0.0688,-0.0779],[0.9531,0.1631,-0.4859]],[[-0.8821,0.3962,-0.4859],[-1.0258,0.3359,-0.0779],[-0.8503,0.6463,0.1742],[-0.5982,0.8985,-0.0779],[-0.6178,0.7439,-0.4859]],[[0.0979,-0.962,-0.4859],[0.222,-1.0563,-0.0779],[-0.1346,-1.0596,0.1742],[-0.479,-0.9673,-0.0779],[-0.3353,-0.907,-0.4859]],[[-0.9849,-0.4132,-0.1742],[-0.8038,-0.7204,0.0779],[-0.7842,-0.5658,0.4859],[-0.9531,-0.1631,0.4859],[-1.0772,-0.0688,0.0779]],[[1.0258,-0.3359,0.0779],[0.8821,-0.3962,0.4859],[0.6178,-0.7439,0.4859],[0.5982,-0.8985,0.0779],[0.8503,-0.6463,-0.1742]],[[-0.222,1.0563,0.0779],[-0.0979,0.962,0.4859],[0.3353,0.907,0.4859],[0.479,0.9673,0.0779],[0.1346,1.0596,-0.1742]],[[-0.2612,0.7471,-0.738],[0.1149,0.905,-0.5822],[0.4397,0.6581,-0.738],[0.2643,0.3477,-0.9901],[-0.169,0.4027,-0.9901]],[[-0.5164,-0.5998,-0.738],[-0.8412,-0.3529,-0.5822],[-0.7898,0.0518,-0.738],[-0.4332,0.055,-0.9901],[-0.2643,-0.3477,-0.9901]],[[0.169,-0.4027,-0.9901],[0.4332,-0.055,-0.9901],[0.7777,-0.1473,-0.738],[0.7262,-0.552,-0.5822],[0.3501,-0.7099,-0.738]]],"16v":[[0,0,1.823]]};
-const S={shape:"16",mat:"White",led:"Warm white",d:56,k:27,spin:true,yaw:.4,pit:.15};
-try{Object.assign(S,JSON.parse(localStorage.getItem("star2")||"{}"))}catch(e){}
-const MAT={White:[238,236,228],Red:[200,32,40],Clear:[190,215,230]};
-const LED={"Off":null,"Warm white":[255,190,90],"Yellow":[255,200,20],"Red":[255,50,40],"Rainbow":"r"};
-const NOTE={"12":"12 pentagonal","14":"2 hexagonal + 12 pentagonal","16":"16 equal triangles (two spike lengths)","20":"20 triangular","32":"20 hexagonal + 12 pentagonal"};
-const $=i=>document.getElementById(i),cv=$("c"),x=cv.getContext("2d");
-function group(id,keys,prop){for(const k of keys){const b=document.createElement("button");b.textContent=k;b.onclick=()=>{S[prop]=k;ui()};b.dataset.v=k;$(id).append(b)}}
-group("shape",Object.keys(G).filter(k=>k!=="16v").sort((a,b)=>a-b),"shape");group("mat",Object.keys(MAT),"mat");group("led",Object.keys(LED),"led");
-const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],len=a=>Math.hypot(...a),
-cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],mean=p=>p[0].map((_,i)=>p.reduce((s,q)=>s+q[i],0)/p.length);
-let spikes=[],anchor=[0,0,0];
-function build(){
- const R=S.d/2,r=R*S.k/100;let area=0,edge=1e9,maxW=0;const L=[];
- spikes=G[S.shape].map(f=>{const b=f.map(p=>p.map(v=>v*r)),c=mean(b);
-  let n=cross(sub(b[1],b[0]),sub(b[2],b[0]));const l=len(n);n=n.map(v=>v/l);if(dot(n,c)<0)n=n.map(v=>-v);
-  const cn=dot(c,n),h=-cn+Math.sqrt(cn*cn-dot(c,c)+R*R),tip=c.map((v,i)=>v+n[i]*h);
-  b.forEach((p,i)=>{const q=b[(i+1)%b.length];area+=len(cross(sub(q,p),sub(tip,p)))/2;edge=Math.min(edge,len(sub(q,p)));b.forEach(o=>maxW=Math.max(maxW,len(sub(p,o))))});
-  L.push(h);return{b,c,tip}});
- anchor=S.shape==="16"?[0,0,G["16v"][0][2]*r]:[0,0,R];
- const g=area*.06*1.27,n=spikes.length,leds=S.shape==="16"?n:n+1,lo=Math.min(...L).toFixed(1),hi=Math.max(...L).toFixed(1);
- const led=edge>=6?"strip pieces or 10 mm modules":edge>=3?"10 mm modules only (strip pieces are too long)":"too small for one LED per spike";
- $("info").innerHTML=`<b>${n} spikes</b>: ${NOTE[S.shape]}<br>Spike length: <b>${lo===hi?lo:lo+" and "+hi} cm</b> ${+hi<=40?"(fits your printer)":"(too long)"}<br>Base edge: <b>${edge.toFixed(1)} cm</b>, widest base ${maxW.toFixed(1)} cm<br>LEDs: <b>${leds}</b> — ${led}<br>D1 Mini: ${edge>=4.5?"fits inside the core":"probably has to sit outside the star"}<br>Hanging: ${S.shape==="16"?"cord from the frame, between the 4 top spikes":"through the top spike"}<br>Spike filament, 0.6 mm wall: about <b>${g<100?Math.round(g):Math.round(g/10)*10} g</b><br><small>Sizes are estimates.</small>`;
+:root{color-scheme:dark;--bg:#1c1817;--panel:#282220;--line:#4a403b;--ink:#f6f0e6;--dim:#b9ada0;--star:#f6c945;--red:#ff8a75;--ok:#9fd3a6}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+header,main{max-width:1240px;margin:0 auto;padding-inline:max(16px,2.5vw)}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:14px}
+h1{font-size:22px;line-height:1.1;margin:0 auto 0 0;font-weight:650}
+h2{font-size:26px;line-height:1.15;margin:0 0 12px;font-weight:650}
+h3{font-size:20px;line-height:1.2;margin:34px 0 10px;font-weight:650}
+fieldset{border:0;margin:0;padding:0}legend,.lab{padding:0;font-size:15px;color:var(--dim);margin-bottom:7px;display:flex;justify-content:space-between;width:100%}
+.lab b{color:var(--ink);font-size:17px}
+button,select,input[type=number],input[type=text],textarea{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:8px 13px;min-height:44px}
+button{cursor:pointer}button:hover{border-color:var(--star)}button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true],.main{background:var(--star);border-color:var(--star);color:#241c05;font-weight:600}
+.quiet{background:none;border-color:transparent;color:var(--dim)}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--star)}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--star);flex:none;margin:0}
+input[type=number],select{width:100%}
+nav{border-block:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+nav div{max-width:1240px;margin:auto;padding-inline:max(16px,2.5vw);display:flex;gap:26px}
+nav a{color:var(--dim);text-decoration:none;padding:12px 0 9px;border-bottom:3px solid transparent;font-weight:600}
+nav a[aria-current]{color:var(--ink);border-color:var(--star)}
+main{padding-block:22px 60px}
+.row{display:flex;flex-wrap:wrap;gap:8px}.dim{color:var(--dim)}
+#name{width:210px}
+#tab-design{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:30px;align-items:start}
+.stagebox{position:sticky;top:70px}
+#star{width:100%;height:min(calc(100vw * .5),calc(100vh - 330px),600px);min-height:330px;display:block;touch-action:none;cursor:grab;border-radius:10px;background:radial-gradient(circle at 50% 52%,#4b382c,#241d1b 68%)}
+.stagebox .row{margin:10px 0 14px}
+#facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 18px;margin:0}
+dt{font-size:14px;color:var(--dim)}dd{margin:0;font-weight:600}
+.controls{display:grid;gap:22px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.trio label{font-size:14px;color:var(--dim)}
+#checks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#checks li{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;padding-left:26px;position:relative}
+#checks li::before{position:absolute;left:0;top:0;font-weight:700}#checks li span{flex:1 1 220px}
+.ok::before{content:"✓";color:var(--ok)}.bad::before{content:"!";color:var(--red);font-size:20px;line-height:1.2}.info::before{content:"i";color:var(--star)}.bad span{color:var(--red)}
+#library{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}#library li:not(.dim){display:flex;flex-wrap:wrap;gap:10px;align-items:center}#library span{flex:1;color:var(--dim);font-size:15px}
+.files-note{border-left:0;background:#46291f;padding:12px 16px;border-radius:7px;margin:0 0 22px;max-width:80ch}
+.head{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:start;margin-bottom:12px}.head h2{margin:6px 0}
+#totals{display:flex;flex-wrap:wrap;gap:14px 40px;margin-bottom:8px}#totals b{display:block;font-size:30px;line-height:1.1;color:var(--star);font-weight:650}#totals span{color:var(--dim);font-size:15px}
+table{border-collapse:collapse;width:100%}th{text-align:left;font-size:14px;color:var(--dim);font-weight:500}
+th,td{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}td small{display:block;color:var(--dim);font-size:14px}
+td label{display:flex;gap:9px;align-items:center;white-space:nowrap}tr.done b{opacity:.55;text-decoration:line-through}
+td:nth-child(n+3){white-space:nowrap}
+#progress{color:var(--dim)}#progress b{color:var(--ink)}#progress div{height:8px;background:var(--panel);border-radius:4px;margin-top:6px;overflow:hidden}#progress i{display:block;height:100%;background:var(--star)}
+article{border-top:1px solid var(--line);padding:14px 0 16px}article>label{display:flex;gap:12px;align-items:center;font-weight:650;font-size:18px;line-height:1.3;min-height:32px}
+.body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 34px;padding-left:34px}.body>div:only-child{grid-column:1/-1;max-width:72ch}.body p{margin:8px 0}
+article.done>label span{opacity:.6}article.done .body{display:none}
+.uses{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--star)}
+.stage{width:100%;height:300px;border-radius:10px;background:radial-gradient(circle at 50% 52%,#4b382c,#241d1b 68%)}
+.maps{display:grid;grid-template-columns:1fr 1fr;gap:12px}.body:has(.maps),.body:has(.wiring){grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.body>.key{grid-column:1/-1;margin:0}
+figure{margin:0}figure svg{width:100%;display:block}figcaption,.key{font-size:14px;color:var(--dim);text-align:center}.key{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:center}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}.key .w{height:3px;vertical-align:4px;background:#fff}
+polygon{stroke:var(--bg);stroke-width:2.5}.tA{fill:#c79a24;background:#c79a24}.tB{fill:#a8483a;background:#a8483a}.tC{fill:#5d7f8c;background:#5d7f8c}.wire{fill:none;stroke:#fff;stroke-width:2}
+circle{fill:var(--bg);stroke:#fff;stroke-width:1.5}figure text{fill:#fff;text-anchor:middle;font-weight:700}
+.scroll{overflow-x:auto}.wiring{min-width:560px;width:100%;display:block}.wiring rect{fill:var(--panel);stroke:var(--dim)}.wiring text{fill:var(--ink);text-anchor:middle;font-size:15px;font-weight:600}.wiring .s{font-size:13px;font-weight:400;fill:var(--dim)}.wiring .l{text-anchor:start;font-size:14px}
+.wiring path{fill:none;stroke-width:3}.v5{stroke:#ff6b57}.gnd{stroke:#a59a90}.data{stroke:#79c7e8}.wiring .c5{fill:#ff8a75}.wiring .cg{fill:#c9bfb5}.wiring .cd{fill:#79c7e8}
+dialog{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;width:min(680px,94vw);padding:20px}dialog::backdrop{background:#000a}
+textarea{width:100%;height:min(52vh,420px);font:14px/1.45 ui-monospace,Menlo,Consolas,monospace;margin-bottom:10px}#dlg-msg{color:var(--red);min-height:1.5em}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#241c17;border-radius:8px;padding:11px 18px;width:max-content;max-width:min(92vw,620px);z-index:20}#toast button{margin-left:12px;color:#241c17;background:none;border-color:#241c17;min-height:32px;padding:2px 10px}
+@media(max-width:800px){#tab-design{grid-template-columns:minmax(0,1fr)}.stagebox{position:static}#star{height:min(92vw,440px)}.body,.body:has(.maps),.body:has(.wiring){grid-template-columns:minmax(0,1fr);padding-left:0}h1{flex:1 0 100%}
+#printed-table thead{display:none}#printed-table tr{display:grid;grid-template-columns:76px 1fr auto;border-bottom:1px solid var(--line);padding-block:8px}#printed-table td{border:0;padding:2px 10px 2px 0}#printed-table td:nth-child(3){font-weight:650}#printed-table td:nth-child(3)::before{content:"x "}#printed-table td:nth-child(4){grid-column:2;color:var(--dim);font-size:14px}#printed-table td:nth-child(5),#printed-table td:nth-child(6){grid-column:2;font-size:14px;color:var(--dim)}td:last-child{padding-right:0}#bought-table td:nth-child(3){white-space:normal;text-align:right}}
+@media print{:root{color-scheme:light;--bg:#fff;--panel:#fff;--line:#bbb;--ink:#000;--dim:#444;--star:#000;--red:#900}header button,header input,nav,#toast,.head .row{display:none!important}article{break-inside:avoid}.files-note{background:none;border:1px solid #900}article.done .body{display:grid}.wire,circle{stroke:#000}figure text{fill:#000}}
+</style></head><body>
+<header><h1>Christmas star configurator</h1>
+<input type="text" id="name" maxlength="60" aria-label="Name of this star">
+<button type="button" id="undo">Undo</button><button type="button" id="open">Open file</button><button type="button" id="show-json">Show JSON</button><button type="button" id="save" class="main">Save as JSON</button>
+<input type="file" id="file" accept=".json,application/json" hidden></header>
+<nav aria-label="Sections"><div><a href="#design" id="nav-design">Design</a><a href="#parts" id="nav-parts">Parts list</a><a href="#assembly" id="nav-assembly">Assembly guide</a></div></nav>
+<main>
+<div id="tab-design">
+  <div class="stagebox"><canvas id="star" tabindex="0" role="img" aria-label="3D star. Drag or use the arrow keys to rotate. A real-size banana hangs to the right for scale."></canvas>
+    <div class="row"><button type="button" id="spin">Rotate</button><button type="button" id="numbers">Position numbers</button><button type="button" id="banana">Banana for scale</button><button type="button" id="front">Front view</button></div>
+    <dl id="facts"></dl></div>
+  <div class="controls">
+    <fieldset><legend>Start from</legend><div class="row" id="presets"></div></fieldset>
+    <fieldset><legend>Number of spikes</legend><div class="row" id="c-spikes"></div></fieldset>
+    <div><label class="lab" for="f-diameter">Diameter <b id="f-diameter-v"></b></label><input type="range" id="f-diameter"></div>
+    <div><label class="lab" for="f-core">Core size, share of diameter <b id="f-core-v"></b></label><input type="range" id="f-core"></div>
+    <div><label class="lab" for="f-printer">Your 3D printer</label><select id="f-printer"></select>
+      <div class="trio" style="margin-top:10px"><label>Width, mm<input type="number" id="f-x" step="1"></label><label>Depth, mm<input type="number" id="f-y" step="1"></label><label>Height, mm<input type="number" id="f-z" step="1"></label></div></div>
+    <div><div class="lab">Can it be built?</div><ul id="checks" aria-live="polite"></ul></div>
+    <fieldset><legend>PETG colour</legend><div class="row" id="c-color"></div></fieldset>
+    <fieldset><legend>Light in the preview</legend><div class="row" id="c-light"></div></fieldset>
+    <fieldset><legend>LED type</legend><div class="row" id="c-led"></div></fieldset>
+    <fieldset><legend>Controller</legend><div class="row" id="c-controller"></div></fieldset>
+    <fieldset><legend>Spike wall, one line wide</legend><div class="row" id="c-wall"></div></fieldset>
+    <div class="trio"><label>Hanging cord, cm<input type="number" id="f-cord" step="1"></label><label>Power cable, cm<input type="number" id="f-cable" step="1"></label><label>Print flow, mm³/s<input type="number" id="f-flow" step="0.5"></label></div>
+    <div><div class="lab">Stars kept in this browser</div><button type="button" id="keep">Keep this star</button><ul id="library"></ul></div>
+    <p class="dim" style="margin:0;font-size:14px">Weights and times are estimates from the geometry, not from a slicer. Print volumes leave 4 mm free around each part for a brim.</p>
+  </div>
+</div>
+<div id="tab-parts" hidden>
+  <div class="head"><h2>Parts list</h2><div class="row"><button type="button" id="csv">Save as CSV</button></div></div>
+  <p class="files-note"></p><div id="totals"></div>
+  <h3>Print</h3><table id="printed-table"><thead><tr><th>ID</th><th>Part</th><th>Qty</th><th>Print mode</th><th>PETG</th><th>Time</th></tr></thead><tbody id="printed"></tbody></table>
+  <h3>Buy or find at home</h3><table id="bought-table"><thead><tr><th>ID</th><th>Part</th><th>Qty</th></tr></thead><tbody id="bought"></tbody></table>
+</div>
+<div id="tab-assembly" hidden>
+  <div class="head"><h2>Assembly guide</h2><div class="row"><button type="button" id="md">Save guide as Markdown</button><button type="button" id="print">Print</button></div></div>
+  <p class="files-note"></p><div id="progress"></div><div id="steps"></div>
+</div>
+</main>
+<dialog id="dlg" aria-labelledby="dlg-title"><h2 id="dlg-title"></h2><textarea id="json" spellcheck="false" aria-label="JSON text"></textarea><div id="dlg-msg" role="alert"></div>
+<div class="row"><button type="button" id="dlg-copy" class="main">Copy</button><button type="button" id="dlg-load">Load this text</button><button type="button" id="dlg-close" class="quiet">Close</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+// ---------------------------------------------------------------------------
+// Model: parameters -> geometry -> parts list -> assembly guide. No page access.
+// ---------------------------------------------------------------------------
+
+// Core outlines: for each spike count, the corner points of every core face,
+// as multiples of the core radius. +z is up.
+const FACES = {"12":[[[0.7265,0.2361,1.0],[0.0,0.7639,1.0],[-0.7265,0.2361,1.0],[-0.449,-0.618,1.0],[0.449,-0.618,1.0]],[[-0.7265,1.0,-0.2361],[-1.1756,0.382,0.2361],[-0.7265,0.2361,1.0],[0.0,0.7639,1.0],[0.0,1.2361,0.2361]],[[-0.7265,-1.0,0.2361],[-0.449,-0.618,1.0],[-0.7265,0.2361,1.0],[-1.1756,0.382,0.2361],[-1.1756,-0.382,-0.2361]],[[-0.449,0.618,-1.0],[-0.7265,1.0,-0.2361],[0.0,1.2361,0.2361],[0.7265,1.0,-0.2361],[0.449,0.618,-1.0]],[[0.0,-0.7639,-1.0],[0.0,-1.2361,-0.2361],[-0.7265,-1.0,0.2361],[-1.1756,-0.382,-0.2361],[-0.7265,-0.2361,-1.0]],[[1.1756,0.382,0.2361],[0.7265,0.2361,1.0],[0.449,-0.618,1.0],[0.7265,-1.0,0.2361],[1.1756,-0.382,-0.2361]],[[0.7265,-1.0,0.2361],[0.449,-0.618,1.0],[-0.449,-0.618,1.0],[-0.7265,-1.0,0.2361],[0.0,-1.2361,-0.2361]],[[0.7265,1.0,-0.2361],[0.0,1.2361,0.2361],[0.0,0.7639,1.0],[0.7265,0.2361,1.0],[1.1756,0.382,0.2361]],[[-0.7265,-0.2361,-1.0],[-1.1756,-0.382,-0.2361],[-1.1756,0.382,0.2361],[-0.7265,1.0,-0.2361],[-0.449,0.618,-1.0]],[[0.0,-0.7639,-1.0],[-0.7265,-0.2361,-1.0],[-0.449,0.618,-1.0],[0.449,0.618,-1.0],[0.7265,-0.2361,-1.0]],[[1.1756,-0.382,-0.2361],[0.7265,-1.0,0.2361],[0.0,-1.2361,-0.2361],[0.0,-0.7639,-1.0],[0.7265,-0.2361,-1.0]],[[0.7265,-0.2361,-1.0],[0.449,0.618,-1.0],[0.7265,1.0,-0.2361],[1.1756,0.382,0.2361],[1.1756,-0.382,-0.2361]]],"14":[[[0.0,-0.6932,0.9992],[0.6004,-0.3466,0.9992],[0.6004,0.3466,0.9992],[0.0,0.6932,0.9992],[-0.6004,0.3466,0.9992],[-0.6004,-0.3466,0.9992]],[[-0.3466,-0.6004,-0.9992],[-0.6932,-0.0,-0.9992],[-0.3466,0.6004,-0.9992],[0.3466,0.6004,-0.9992],[0.6932,-0.0,-0.9992],[0.3466,-0.6004,-0.9992]],[[1.2129,-0.0,-0.1528],[1.0504,0.6064,0.1528],[0.6004,0.3466,0.9992],[0.6004,-0.3466,0.9992],[1.0504,-0.6064,0.1528]],[[0.0,1.2129,0.1528],[0.0,0.6932,0.9992],[0.6004,0.3466,0.9992],[1.0504,0.6064,0.1528],[0.6064,1.0504,-0.1528]],[[-1.0504,0.6064,0.1528],[-0.6004,0.3466,0.9992],[0.0,0.6932,0.9992],[0.0,1.2129,0.1528],[-0.6064,1.0504,-0.1528]],[[-1.0504,-0.6064,0.1528],[-0.6004,-0.3466,0.9992],[-0.6004,0.3466,0.9992],[-1.0504,0.6064,0.1528],[-1.2129,-0.0,-0.1528]],[[-0.0,-1.2129,0.1528],[0.0,-0.6932,0.9992],[-0.6004,-0.3466,0.9992],[-1.0504,-0.6064,0.1528],[-0.6064,-1.0504,-0.1528]],[[0.6064,-1.0504,-0.1528],[1.0504,-0.6064,0.1528],[0.6004,-0.3466,0.9992],[0.0,-0.6932,0.9992],[-0.0,-1.2129,0.1528]],[[1.2129,-0.0,-0.1528],[0.6932,-0.0,-0.9992],[0.3466,0.6004,-0.9992],[0.6064,1.0504,-0.1528],[1.0504,0.6064,0.1528]],[[0.0,1.2129,0.1528],[0.6064,1.0504,-0.1528],[0.3466,0.6004,-0.9992],[-0.3466,0.6004,-0.9992],[-0.6064,1.0504,-0.1528]],[[-1.0504,0.6064,0.1528],[-0.6064,1.0504,-0.1528],[-0.3466,0.6004,-0.9992],[-0.6932,-0.0,-0.9992],[-1.2129,-0.0,-0.1528]],[[-1.0504,-0.6064,0.1528],[-1.2129,-0.0,-0.1528],[-0.6932,-0.0,-0.9992],[-0.3466,-0.6004,-0.9992],[-0.6064,-1.0504,-0.1528]],[[-0.0,-1.2129,0.1528],[-0.6064,-1.0504,-0.1528],[-0.3466,-0.6004,-0.9992],[0.3466,-0.6004,-0.9992],[0.6064,-1.0504,-0.1528]],[[0.6064,-1.0504,-0.1528],[0.3466,-0.6004,-0.9992],[0.6932,-0.0,-0.9992],[1.2129,-0.0,-0.1528],[1.0504,-0.6064,0.1528]]],"16":[[[0.0,0.0,1.823],[1.1432,0.0,0.6798],[0.0,1.1432,0.6798]],[[0.0,0.0,-1.823],[0.8084,0.8084,-0.6798],[-0.8084,0.8084,-0.6798]],[[1.1432,0.0,0.6798],[0.8084,0.8084,-0.6798],[0.0,1.1432,0.6798]],[[0.8084,0.8084,-0.6798],[0.0,1.1432,0.6798],[-0.8084,0.8084,-0.6798]],[[0.0,0.0,1.823],[0.0,1.1432,0.6798],[-1.1432,0.0,0.6798]],[[0.0,0.0,-1.823],[-0.8084,0.8084,-0.6798],[-0.8084,-0.8084,-0.6798]],[[0.0,1.1432,0.6798],[-0.8084,0.8084,-0.6798],[-1.1432,0.0,0.6798]],[[-0.8084,0.8084,-0.6798],[-1.1432,0.0,0.6798],[-0.8084,-0.8084,-0.6798]],[[0.0,0.0,1.823],[-1.1432,0.0,0.6798],[-0.0,-1.1432,0.6798]],[[0.0,0.0,-1.823],[-0.8084,-0.8084,-0.6798],[0.8084,-0.8084,-0.6798]],[[-1.1432,0.0,0.6798],[-0.8084,-0.8084,-0.6798],[-0.0,-1.1432,0.6798]],[[-0.8084,-0.8084,-0.6798],[-0.0,-1.1432,0.6798],[0.8084,-0.8084,-0.6798]],[[0.0,0.0,1.823],[-0.0,-1.1432,0.6798],[1.1432,0.0,0.6798]],[[0.0,0.0,-1.823],[0.8084,-0.8084,-0.6798],[0.8084,0.8084,-0.6798]],[[-0.0,-1.1432,0.6798],[0.8084,-0.8084,-0.6798],[1.1432,0.0,0.6798]],[[0.8084,-0.8084,-0.6798],[1.1432,0.0,0.6798],[0.8084,0.8084,-0.6798]]],"20":[[[-0.6082,0.4623,1.0],[-0.0963,-0.7578,1.0],[0.7044,0.2956,1.0]],[[0.7044,0.2956,1.0],[-0.0963,-0.7578,1.0],[0.9841,-0.748,0.2361]],[[-1.1398,-0.4782,0.2361],[-0.0963,-0.7578,1.0],[-0.6082,0.4623,1.0]],[[-0.1557,-1.2262,-0.2361],[-0.0963,-0.7578,1.0],[-1.1398,-0.4782,0.2361]],[[0.9841,-0.748,0.2361],[-0.0963,-0.7578,1.0],[-0.1557,-1.2262,-0.2361]],[[-0.6082,0.4623,1.0],[0.7044,0.2956,1.0],[0.1557,1.2262,0.2361]],[[1.1398,0.4782,-0.2361],[0.7044,0.2956,1.0],[0.9841,-0.748,0.2361]],[[0.1557,1.2262,0.2361],[0.7044,0.2956,1.0],[1.1398,0.4782,-0.2361]],[[-1.1398,-0.4782,0.2361],[-0.6082,0.4623,1.0],[-0.9841,0.748,-0.2361]],[[-0.9841,0.748,-0.2361],[-0.6082,0.4623,1.0],[0.1557,1.2262,0.2361]],[[1.1398,0.4782,-0.2361],[0.9841,-0.748,0.2361],[0.6082,-0.4623,-1.0]],[[0.0963,0.7578,-1.0],[0.1557,1.2262,0.2361],[1.1398,0.4782,-0.2361]],[[0.0963,0.7578,-1.0],[1.1398,0.4782,-0.2361],[0.6082,-0.4623,-1.0]],[[-0.7044,-0.2956,-1.0],[-1.1398,-0.4782,0.2361],[-0.9841,0.748,-0.2361]],[[-0.9841,0.748,-0.2361],[0.1557,1.2262,0.2361],[0.0963,0.7578,-1.0]],[[-0.7044,-0.2956,-1.0],[-0.9841,0.748,-0.2361],[0.0963,0.7578,-1.0]],[[-0.1557,-1.2262,-0.2361],[-1.1398,-0.4782,0.2361],[-0.7044,-0.2956,-1.0]],[[0.6082,-0.4623,-1.0],[0.9841,-0.748,0.2361],[-0.1557,-1.2262,-0.2361]],[[0.6082,-0.4623,-1.0],[-0.1557,-1.2262,-0.2361],[-0.7044,-0.2956,-1.0]],[[0.0963,0.7578,-1.0],[0.6082,-0.4623,-1.0],[-0.7044,-0.2956,-1.0]]],"32":[[[-0.4332,0.055,0.9901],[-0.2643,-0.3477,0.9901],[0.169,-0.4027,0.9901],[0.4332,-0.055,0.9901],[0.2643,0.3477,0.9901],[-0.169,0.4027,0.9901]],[[0.8821,-0.3962,0.4859],[0.7898,-0.0518,0.738],[0.4332,-0.055,0.9901],[0.169,-0.4027,0.9901],[0.2612,-0.7471,0.738],[0.6178,-0.7439,0.4859]],[[-0.7842,-0.5658,0.4859],[-0.4397,-0.6581,0.738],[-0.2643,-0.3477,0.9901],[-0.4332,0.055,0.9901],[-0.7777,0.1473,0.738],[-0.9531,-0.1631,0.4859]],[[-0.479,-0.9673,-0.0779],[-0.1346,-1.0596,0.1742],[-0.1149,-0.905,0.5822],[-0.4397,-0.6581,0.738],[-0.7842,-0.5658,0.4859],[-0.8038,-0.7204,0.0779]],[[0.6178,-0.7439,0.4859],[0.2612,-0.7471,0.738],[-0.1149,-0.905,0.5822],[-0.1346,-1.0596,0.1742],[0.222,-1.0563,-0.0779],[0.5982,-0.8985,0.0779]],[[-0.0979,0.962,0.4859],[-0.3501,0.7099,0.738],[-0.169,0.4027,0.9901],[0.2643,0.3477,0.9901],[0.5164,0.5998,0.738],[0.3353,0.907,0.4859]],[[1.0772,0.0688,-0.0779],[0.9849,0.4132,0.1742],[0.8412,0.3529,0.5822],[0.7898,-0.0518,0.738],[0.8821,-0.3962,0.4859],[1.0258,-0.3359,0.0779]],[[0.3353,0.907,0.4859],[0.5164,0.5998,0.738],[0.8412,0.3529,0.5822],[0.9849,0.4132,0.1742],[0.8038,0.7204,-0.0779],[0.479,0.9673,0.0779]],[[-0.9531,-0.1631,0.4859],[-0.7777,0.1473,0.738],[-0.7262,0.552,0.5822],[-0.8503,0.6463,0.1742],[-1.0258,0.3359,-0.0779],[-1.0772,-0.0688,0.0779]],[[-0.5982,0.8985,-0.0779],[-0.8503,0.6463,0.1742],[-0.7262,0.552,0.5822],[-0.3501,0.7099,0.738],[-0.0979,0.962,0.4859],[-0.222,1.0563,0.0779]],[[0.7777,-0.1473,-0.738],[0.9531,0.1631,-0.4859],[1.0772,0.0688,-0.0779],[1.0258,-0.3359,0.0779],[0.8503,-0.6463,-0.1742],[0.7262,-0.552,-0.5822]],[[0.1346,1.0596,-0.1742],[0.479,0.9673,0.0779],[0.8038,0.7204,-0.0779],[0.7842,0.5658,-0.4859],[0.4397,0.6581,-0.738],[0.1149,0.905,-0.5822]],[[0.4332,-0.055,-0.9901],[0.2643,0.3477,-0.9901],[0.4397,0.6581,-0.738],[0.7842,0.5658,-0.4859],[0.9531,0.1631,-0.4859],[0.7777,-0.1473,-0.738]],[[-0.9849,-0.4132,-0.1742],[-1.0772,-0.0688,0.0779],[-1.0258,0.3359,-0.0779],[-0.8821,0.3962,-0.4859],[-0.7898,0.0518,-0.738],[-0.8412,-0.3529,-0.5822]],[[-0.2612,0.7471,-0.738],[-0.6178,0.7439,-0.4859],[-0.5982,0.8985,-0.0779],[-0.222,1.0563,0.0779],[0.1346,1.0596,-0.1742],[0.1149,0.905,-0.5822]],[[-0.7898,0.0518,-0.738],[-0.8821,0.3962,-0.4859],[-0.6178,0.7439,-0.4859],[-0.2612,0.7471,-0.738],[-0.169,0.4027,-0.9901],[-0.4332,0.055,-0.9901]],[[-0.5164,-0.5998,-0.738],[-0.3353,-0.907,-0.4859],[-0.479,-0.9673,-0.0779],[-0.8038,-0.7204,0.0779],[-0.9849,-0.4132,-0.1742],[-0.8412,-0.3529,-0.5822]],[[0.8503,-0.6463,-0.1742],[0.5982,-0.8985,0.0779],[0.222,-1.0563,-0.0779],[0.0979,-0.962,-0.4859],[0.3501,-0.7099,-0.738],[0.7262,-0.552,-0.5822]],[[0.3501,-0.7099,-0.738],[0.0979,-0.962,-0.4859],[-0.3353,-0.907,-0.4859],[-0.5164,-0.5998,-0.738],[-0.2643,-0.3477,-0.9901],[0.169,-0.4027,-0.9901]],[[0.169,-0.4027,-0.9901],[-0.2643,-0.3477,-0.9901],[-0.4332,0.055,-0.9901],[-0.169,0.4027,-0.9901],[0.2643,0.3477,-0.9901],[0.4332,-0.055,-0.9901]],[[-0.1149,-0.905,0.5822],[0.2612,-0.7471,0.738],[0.169,-0.4027,0.9901],[-0.2643,-0.3477,0.9901],[-0.4397,-0.6581,0.738]],[[0.5164,0.5998,0.738],[0.2643,0.3477,0.9901],[0.4332,-0.055,0.9901],[0.7898,-0.0518,0.738],[0.8412,0.3529,0.5822]],[[-0.7262,0.552,0.5822],[-0.7777,0.1473,0.738],[-0.4332,0.055,0.9901],[-0.169,0.4027,0.9901],[-0.3501,0.7099,0.738]],[[0.7842,0.5658,-0.4859],[0.8038,0.7204,-0.0779],[0.9849,0.4132,0.1742],[1.0772,0.0688,-0.0779],[0.9531,0.1631,-0.4859]],[[-0.8821,0.3962,-0.4859],[-1.0258,0.3359,-0.0779],[-0.8503,0.6463,0.1742],[-0.5982,0.8985,-0.0779],[-0.6178,0.7439,-0.4859]],[[0.0979,-0.962,-0.4859],[0.222,-1.0563,-0.0779],[-0.1346,-1.0596,0.1742],[-0.479,-0.9673,-0.0779],[-0.3353,-0.907,-0.4859]],[[-0.9849,-0.4132,-0.1742],[-0.8038,-0.7204,0.0779],[-0.7842,-0.5658,0.4859],[-0.9531,-0.1631,0.4859],[-1.0772,-0.0688,0.0779]],[[1.0258,-0.3359,0.0779],[0.8821,-0.3962,0.4859],[0.6178,-0.7439,0.4859],[0.5982,-0.8985,0.0779],[0.8503,-0.6463,-0.1742]],[[-0.222,1.0563,0.0779],[-0.0979,0.962,0.4859],[0.3353,0.907,0.4859],[0.479,0.9673,0.0779],[0.1346,1.0596,-0.1742]],[[-0.2612,0.7471,-0.738],[0.1149,0.905,-0.5822],[0.4397,0.6581,-0.738],[0.2643,0.3477,-0.9901],[-0.169,0.4027,-0.9901]],[[-0.5164,-0.5998,-0.738],[-0.8412,-0.3529,-0.5822],[-0.7898,0.0518,-0.738],[-0.4332,0.055,-0.9901],[-0.2643,-0.3477,-0.9901]],[[0.169,-0.4027,-0.9901],[0.4332,-0.055,-0.9901],[0.7777,-0.1473,-0.738],[0.7262,-0.552,-0.5822],[0.3501,-0.7099,-0.738]]],"16v":[[0,0,1.823]]};
+
+const FORMAT = "christmas-star-configuration", VERSION = 1;
+
+// Usable print volume in mm (width, depth, height), from the makers' specifications and
+// slicer profiles, checked 2026-12. Where the two differ, the smaller value is used.
+const PRINTERS = {
+  "Bambu Lab": {"A1 mini": [180, 180, 180], "A1": [256, 256, 256], "A2L": [330, 320, 325], "P1P / P1S": [256, 256, 250], "P2S": [256, 256, 256],
+    "X1 / X1 Carbon": [256, 256, 250], "X2D": [256, 256, 260], "H2S": [340, 320, 340], "H2C": [330, 320, 325], "H2D, one nozzle": [325, 320, 325]},
+  "Prusa": {"MINI / MINI+": [180, 180, 180], "MK3S / MK3S+": [250, 210, 210], "MK4S": [250, 210, 220], "CORE One": [250, 220, 270],
+    "CORE One L": [300, 300, 330], "XL": [360, 360, 360]},
+  "Creality": {"Ender-3 / Pro / V2": [220, 220, 250], "Ender-3 S1": [220, 220, 270], "Ender-3 V3 SE": [220, 220, 250], "Ender-3 V3 KE": [220, 220, 240],
+    "Ender-3 V3 Plus": [300, 300, 330], "Ender-5 Plus": [350, 350, 400], "Hi": [260, 260, 300], "K1 / K1C / K1 SE": [220, 220, 250],
+    "K1 Max": [300, 300, 300], "K2": [260, 260, 260], "K2 Pro": [300, 300, 300], "K2 Plus": [350, 350, 350]},
+  "Anycubic": {"Kobra 2 / Neo / Pro": [220, 220, 250], "Kobra 2 Plus": [320, 320, 400], "Kobra 3": [250, 250, 260], "Kobra 3 Max": [420, 420, 500],
+    "Kobra S1": [250, 250, 250], "Kobra S1 Max": [350, 350, 350], "Kobra X": [260, 260, 260]},
+  "Elegoo": {"Centauri / Centauri Carbon": [256, 256, 256], "Neptune 4 / 4 Pro": [225, 225, 265], "Neptune 4 Plus": [320, 320, 385], "Neptune 4 Max": [420, 420, 480]},
+  "Flashforge": {"Adventurer 5M / 5M Pro": [220, 220, 220], "AD5X": [220, 220, 220], "Creator 5": [256, 256, 256]},
+  "Qidi": {"Q1 Pro": [245, 245, 240], "Q2": [270, 270, 256], "Plus 4": [305, 305, 280], "X-Max 3": [325, 325, 315]},
+  "Sovol": {"SV06 / SV06 ACE": [220, 220, 250], "SV06 Plus": [300, 300, 340], "SV08": [350, 350, 345], "SV08 Max": [500, 500, 500]}
+};
+const printerVolume = id => { const [brand, model] = id.split(": "); return PRINTERS[brand]?.[model]; };
+
+const OPTIONS = {
+  spikes: {16: "16", 12: "12", 14: "14", 20: "20", 32: "32"},
+  petgColor: {white: "White", red: "Red", clear: "Clear"},
+  light: {off: "Off", "warm-white": "Warm white", yellow: "Yellow", red: "Red", rainbow: "Rainbow"},
+  wallMm: {0.4: "0.4 mm", 0.6: "0.6 mm", 0.8: "0.8 mm"},
+  ledType: {"strip-30": "Strip, 30 LED/m", "round-rgb": "Round module, RGB", "round-rgbw": "Round module, RGBW"},
+  controller: {"d1-mini-esp8266": "D1 Mini (ESP8266)", "d1-mini-esp32": "D1 Mini (ESP32)"}
+};
+const RANGES = {
+  diameterCm: [20, 70], corePercent: [20, 40], cordLengthCm: [10, 300],
+  cableLengthCm: [50, 500], printXmm: [100, 1000], printYmm: [100, 1000], printZmm: [100, 1000], flowMm3s: [2, 25]
+};
+const NAMES = {
+  spikes: "Number of spikes", diameterCm: "Diameter", corePercent: "Core size", petgColor: "PETG colour", light: "Light",
+  wallMm: "Spike wall", ledType: "LED type", controller: "Controller", cordLengthCm: "Hanging cord", cableLengthCm: "Power cable",
+  printer: "Printer", printXmm: "Print width", printYmm: "Print depth", printZmm: "Print height", flowMm3s: "Print flow"
+};
+const DEFAULTS = {
+  spikes: 16, diameterCm: 56, corePercent: 27, petgColor: "white", light: "warm-white", wallMm: 0.6, ledType: "strip-30",
+  controller: "d1-mini-esp8266", cordLengthCm: 100, cableLengthCm: 200, printer: "custom", printXmm: 400, printYmm: 400, printZmm: 400, flowMm3s: 10
+};
+const LED_INFO = {
+  "strip-30": {name: "WS2812B LED strip, 30 LED/m, 5 V", wled: "WS281x", mA: 60, inradius: 1.7, unit: "strip piece"},
+  "round-rgb": {name: "Round 10 mm LED module, RGB, WS2812B", wled: "WS281x", mA: 60, inradius: 0.85, unit: "round module"},
+  "round-rgbw": {name: "Round 10 mm LED module, RGBW, SK6812", wled: "SK6812 RGBW", mA: 80, inradius: 0.85, unit: "round module"}
+};
+const CONTROLLER_INFO = {
+  "d1-mini-esp8266": {name: "D1 Mini ESP8266", pin: "D4 (GPIO2)", gpio: 2, segments: 16, mA: 300},
+  "d1-mini-esp32": {name: "D1 Mini ESP32", pin: "IO16 (GPIO16)", gpio: 16, segments: 32, mA: 500}
+};
+const PETG_DENSITY = 1.27; // g/cm3
+
+// --- configuration file ----------------------------------------------------
+
+function toFile(name, params, progress) {
+  return {format: FORMAT, version: VERSION, name, savedAt: new Date().toISOString(), parameters: {...params},
+    progress: {parts: [...progress.parts], steps: [...progress.steps]}};
 }
-function ui(){
- S.d=+$("d").value;S.k=+$("k").value;$("dv").textContent=S.d+" cm";$("cv").textContent=S.k+" %";
- for(const id of["shape","mat","led"])for(const b of $(id).children)b.setAttribute("aria-pressed",b.dataset.v===S[id]);
- $("spin").setAttribute("aria-pressed",S.spin);build();draw();
- try{localStorage.setItem("star2",JSON.stringify(S))}catch(e){}
+
+// Returns {name, params, progress, notes}; throws an Error with a readable message.
+function fromFile(text) {
+  let f;
+  try { f = JSON.parse(text); } catch (e) { throw new Error("This is not valid JSON."); }
+  if (!f || typeof f !== "object" || f.format !== FORMAT) throw new Error("This JSON is not a Christmas star configuration.");
+  if (!Number.isInteger(f.version) || f.version < 1) throw new Error("The configuration has no valid version number.");
+  if (f.version > VERSION) throw new Error("This file was made by a newer configurator (version " + f.version + ").");
+  if (!f.parameters || typeof f.parameters !== "object") throw new Error("The file has no parameters.");
+  const {params, notes} = checkParams(f.parameters);
+  const list = v => Array.isArray(v) ? v.filter(x => typeof x === "string") : [];
+  return {name: typeof f.name === "string" && f.name.trim() ? f.name.trim().slice(0, 60) : "Untitled star", params,
+    progress: {parts: list(f.progress?.parts), steps: list(f.progress?.steps)}, notes};
 }
-const hsl=h=>[0,8,4].map(n=>{const k=(n+h/30)%12;return Math.round(255*(.55-.45*Math.max(-1,Math.min(k-3,9-k,1))))});
-function draw(){
- const W=cv.width=cv.clientWidth*devicePixelRatio;cv.height=W;
- const cy=Math.cos(S.yaw),sy=Math.sin(S.yaw),cp=Math.cos(S.pit),sp=Math.sin(S.pit);
- const view=p=>{const a=p[0]*cy-p[1]*sy,b=p[0]*sy+p[1]*cy;return[a,p[2]*cp+b*sp,p[2]*sp-b*cp]};
- const sc=W/(S.d*1.38),P=p=>[W/2+p[0]*sc,W/2+22*devicePixelRatio-p[1]*sc];
- const L=[-.45,.5,.74],T=[],clear=S.mat==="Clear";
- spikes.forEach((s,j)=>{
-  const tip=view(s.tip),c=view(s.c),b=s.b.map(view);
-  let col=LED[S.led];if(col==="r")col=hsl(j*360/spikes.length);
-  b.forEach((p,i)=>{const t=[p,b[(i+1)%b.length],tip];let n=cross(sub(t[1],p),sub(tip,p));const l=len(n);n=n.map(v=>v/l);
-   if(dot(n,mean(t))<0)n=n.map(v=>-v);
-   T.push({t,z:mean(t)[2],n,col,c,tip})})});
- T.sort((a,b)=>a.z-b.z);
- const top=P(view(anchor));x.strokeStyle="#9aa";x.lineWidth=2*devicePixelRatio;x.beginPath();x.moveTo(top[0],top[1]);x.lineTo(top[0],0);x.stroke();
- for(const f of T){
-  const m=MAT[S.mat],sh=.45+.55*Math.max(0,dot(f.n,L)),a=clear?.42:1;
-  const mix=(lit,u)=>{const o=m.map((v,i)=>{if(!f.col)return v*sh;const e=f.col[i]*(S.mat==="Red"?m[i]/200*.9+.1:1);return Math.min(255,e*lit*(.82+.18*sh)+u)});return`rgba(${o.map(Math.round)},${a})`};
-  const q=f.t.map(P);x.beginPath();x.moveTo(...q[0]);x.lineTo(...q[1]);x.lineTo(...q[2]);x.closePath();
-  if(f.col){const g=x.createLinearGradient(...P(f.c),...P(f.tip));g.addColorStop(0,mix(1,45));g.addColorStop(1,mix(.68,0));x.fillStyle=g}else x.fillStyle=mix(1,0);
-  x.fill();x.strokeStyle=clear?"rgba(230,245,255,.55)":"rgba(0,0,0,.28)";x.lineWidth=devicePixelRatio;x.stroke();
- }
+
+function checkParams(input) {
+  const params = {...DEFAULTS}, notes = [];
+  for (const key of Object.keys(DEFAULTS)) {
+    const v = input[key];
+    if (v === undefined) { notes.push(NAMES[key] + " was missing, default used"); continue; }
+    if (key === "printer") {
+      if (v === "custom" || (typeof v === "string" && printerVolume(v))) params.printer = v;
+      else notes.push("Printer is not in the list, its print volume was kept");
+    } else if (OPTIONS[key]) {
+      if ((typeof v === "string" || typeof v === "number") && Object.hasOwn(OPTIONS[key], v)) params[key] = typeof DEFAULTS[key] === "number" ? +v : v;
+      else notes.push(NAMES[key] + " was not recognised, default used");
+    } else if (typeof v !== "number" || !Number.isFinite(v)) notes.push(NAMES[key] + " was not a number, default used");
+    else {
+      const [lo, hi] = RANGES[key];
+      params[key] = Math.min(hi, Math.max(lo, v));
+      if (params[key] !== v) notes.push(`${NAMES[key]} ${v} is out of range, ${params[key]} used`);
+    }
+  }
+  if (params.printer !== "custom") [params.printXmm, params.printYmm, params.printZmm] = printerVolume(params.printer);
+  return {params, notes};
 }
-let last=null;
-cv.onpointerdown=e=>{last=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);S.spin=false;ui()};
-cv.onpointermove=e=>{if(!last)return;S.yaw+=(e.clientX-last[0])*.01;S.pit=Math.max(-1.5,Math.min(1.5,S.pit+(e.clientY-last[1])*.01));last=[e.clientX,e.clientY];draw()};
-cv.onpointerup=cv.onpointercancel=()=>last=null;
-$("d").oninput=$("k").oninput=ui;
-$("spin").onclick=()=>{S.spin=!S.spin;ui()};
-$("reset").onclick=()=>{S.spin=false;S.yaw=0;S.pit=0;ui()};
-if(matchMedia("(prefers-reduced-motion: reduce)").matches)S.spin=false;
-$("d").value=S.d;$("k").value=S.k;ui();addEventListener("resize",draw);
-(function tick(){if(S.spin){S.yaw+=.005;draw()}requestAnimationFrame(tick)})();
+
+// --- geometry (cm) ---------------------------------------------------------
+
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
+  len = a => Math.hypot(...a), dist = (a, b) => len(sub(a, b)),
+  cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]],
+  mean = p => p[0].map((_, i) => p.reduce((s, q) => s + q[i], 0) / p.length);
+
+function geometry(p) {
+  const R = p.diameterCm / 2, r = R * p.corePercent / 100;
+  const spikes = FACES[p.spikes].map(face => {
+    const base = face.map(v => v.map(c => c * r)), c = mean(base);
+    let n = cross(sub(base[1], base[0]), sub(base[2], base[0]));
+    n = n.map(v => v / len(n));
+    if (dot(n, c) < 0) n = n.map(v => -v);
+    const cn = dot(c, n), h = -cn + Math.sqrt(cn * cn - dot(c, c) + R * R), tip = c.map((v, i) => v + n[i] * h);
+    let area = 0, inradius = 1e9, width = 0;
+    const edges = base.map((a, i) => {
+      const b = base[(i + 1) % base.length], e = dist(a, b);
+      area += len(cross(sub(b, a), sub(tip, a))) / 2;
+      inradius = Math.min(inradius, len(cross(sub(b, a), sub(c, a))) / e);
+      base.forEach(o => width = Math.max(width, dist(a, o)));
+      return e;
+    });
+    return {base, c, n, tip, h, area, inradius, width, edges, depth: cn, sides: base.length};
+  });
+  // Spikes of one type are interchangeable: same outline, same length (to 1 mm).
+  const types = [];
+  for (const s of spikes) {
+    const sig = [...s.edges].sort((a, b) => a - b);
+    let t = types.find(t => t.sides === s.sides && Math.abs(t.h - s.h) < .1 && t.sig.every((e, i) => Math.abs(e - sig[i]) < .1));
+    if (!t) types.push(t = {sides: s.sides, h: s.h, sig, area: s.area, width: s.width, count: 0});
+    t.count++;
+    s.type = t;
+  }
+  types.sort((a, b) => b.count - a.count || a.h - b.h).forEach((t, i) => t.letter = "ABCDEFGH"[i]);
+  const tube = p.spikes !== 16; // these shapes have a spike pointing straight up
+  const top = tube ? spikes.reduce((a, b) => b.tip[2] > a.tip[2] ? b : a) : null;
+  // Upper and lower core half, then one LED chain through both.
+  const byZ = [...spikes].sort((a, b) => b.c[2] - a.c[2]);
+  byZ.forEach((s, i) => s.half = i < spikes.length / 2 ? "upper" : "lower");
+  const up = byZ.filter(s => s.half === "upper"), low = byZ.filter(s => s.half === "lower");
+  const chain = shortestPath(up, top);
+  chain.push(...shortestPath(low, low.reduce((a, b) => dist(b.c, chain.at(-1).c) < dist(a.c, chain.at(-1).c) - 1e-6 ? b : a)));
+  let led = 0;
+  chain.forEach((s, i) => { s.no = i + 1; s.leds = s === top ? 2 : 1; s.first = led; led += s.leds; });
+  const edgeSet = new Map();
+  for (const s of spikes) s.base.forEach((a, i) => {
+    const m = mean([a, s.base[(i + 1) % s.sides]]).map(v => v.toFixed(2)).join();
+    edgeSet.set(m, s.edges[i]);
+  });
+  let hops = 0;
+  chain.forEach((s, i) => { if (i) hops += dist(s.c, chain[i - 1].c) * 1.15 + 3; });
+  return {R, r, spikes, types, chain, top, tube, leds: led, hops: hops + 15,
+    anchor: tube ? [0, 0, R] : [0, 0, Math.max(...spikes.flatMap(s => s.base.map(v => v[2])))],
+    edge: Math.min(...spikes.flatMap(s => s.edges)), inradius: Math.min(...spikes.map(s => s.inradius)),
+    room: Math.min(...spikes.map(s => s.depth)), width: Math.max(...spikes.map(s => s.width)),
+    longest: Math.max(...spikes.map(s => s.h)), coreEdges: [...edgeSet.values()].reduce((a, b) => a + b, 0),
+    coreWidth: 2 * Math.max(...spikes.flatMap(s => s.base.map(len)))};
+}
+
+// Nearest-neighbour tour improved by reversing sections; `start` stays first.
+function shortestPath(items, start) {
+  let best = null, bestLen = 1e9;
+  for (const s0 of start ? [start] : items) {
+    const rest = new Set(items), path = [s0];
+    rest.delete(s0);
+    while (rest.size) {
+      const last = path.at(-1);
+      const next = [...rest].reduce((a, b) => dist(b.c, last.c) < dist(a.c, last.c) - 1e-6 ? b : a);
+      rest.delete(next);
+      path.push(next);
+    }
+    const total = q => q.reduce((s, x, i) => i ? s + dist(x.c, q[i - 1].c) : 0, 0);
+    let L = total(path), better = true;
+    while (better) {
+      better = false;
+      for (let i = 1; i < path.length - 1; i++) for (let j = i + 1; j < path.length; j++) {
+        const q = [...path.slice(0, i), ...path.slice(i, j + 1).reverse(), ...path.slice(j + 1)], M = total(q);
+        if (M < L - 1e-6) { path.splice(0, path.length, ...q); L = M; better = true; }
+      }
+    }
+    if (L < bestLen - 1e-6) { best = path; bestLen = L; }
+  }
+  return best;
+}
+
+// --- print volume ----------------------------------------------------------
+
+const BRIM = .4; // cm kept free on every side of a part
+
+// Smallest turn (0-90 degrees) at which the outline fits the bed, or -1.
+function fitsBed(points, x, y) {
+  for (let a = 0; a < 90; a += 2.5) {
+    const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180);
+    const u = points.map(p => p[0] * c - p[1] * s), v = points.map(p => p[0] * s + p[1] * c);
+    const w = Math.max(...u) - Math.min(...u) + 2 * BRIM, d = Math.max(...v) - Math.min(...v) + 2 * BRIM;
+    if ((w <= x && d <= y) || (w <= y && d <= x)) return a;
+  }
+  return -1;
+}
+
+// Names of the parts that do not fit; empty when everything does.
+function tooBig(p, g) {
+  const x = p.printXmm / 10, y = p.printYmm / 10, z = p.printZmm / 10, out = [];
+  for (const t of g.types) {
+    const s = g.spikes.find(s => s.type === t), e1 = sub(s.base[1], s.base[0]).map(v => v / s.edges[0]), e2 = cross(s.n, e1);
+    if (t.h > z || fitsBed(s.base.map(q => [dot(q, e1), dot(q, e2)]), x, y) < 0) out.push(`spike ${t.letter} (${cm(t.h)} tall, ${cm(t.width)} wide)`);
+  }
+  const half = g.spikes.filter(s => s.half === "upper").flatMap(s => s.base), zs = half.map(q => q[2]);
+  if (Math.max(...zs) - Math.min(...zs) > z || fitsBed(half, x, y) < 0) out.push(`core half (${cm(g.coreWidth)} wide)`);
+  if (g.tube && g.top.h + 3 > z) out.push(`hanger tube (${cm(g.top.h + 3)} long)`);
+  return out;
+}
+
+function largestDiameter(p) {
+  for (let d = RANGES.diameterCm[1]; d >= RANGES.diameterCm[0]; d--) {
+    const q = {...p, diameterCm: d};
+    if (!tooBig(q, geometry(q)).length) return d;
+  }
+  return null;
+}
+
+// --- quantities ------------------------------------------------------------
+
+const SIDES = {3: "triangular", 5: "pentagonal", 6: "hexagonal"};
+const cm = v => v.toFixed(1) + " cm";
+const grams = g => (g < 100 ? Math.max(1, Math.round(g)) : Math.round(g / 10) * 10) + " g";
+const metres = c => (Math.ceil(c / 10) / 10).toFixed(1) + " m";
+const hours = h => h < 1 ? Math.max(5, Math.round(h * 12) * 5) + " min" : (h < 10 ? Math.round(h * 2) / 2 : Math.round(h)) + " h";
+
+function quantities(p, g) {
+  const L = LED_INFO[p.ledType], C = CONTROLLER_INFO[p.controller];
+  const spikeGrams = s => s.area * p.wallMm / 10 * PETG_DENSITY;
+  const slowFlow = Math.min(p.flowMm3s, 6);
+  const time = (gr, flow) => gr / PETG_DENSITY * 1000 / flow / 3600;
+  const spikesG = g.spikes.reduce((s, x) => s + spikeGrams(x) * (x === g.top ? .87 : 1), 0);
+  // Core: ribs of 8 x 3 mm on every edge, one 14 x 2 mm LED bar per face.
+  const coreG = (g.coreEdges * .8 * .3 + g.spikes.reduce((s, x) => s + 2 * x.inradius * 1.4 * .2, 0)) * PETG_DENSITY;
+  const tubeLen = g.tube ? g.top.h + 3 : 0, tubeG = tubeLen * Math.PI * (.25 - .0625) * PETG_DENSITY;
+  const ledA = g.leds * L.mA / 1000, totalA = ledA + C.mA / 1000;
+  const supplyA = [1, 2, 3, 4, 5, 6, 8, 10].find(a => a >= totalA * 1.2);
+  const wires = [[22, .053], [20, .0333], [18, .0210]].map(([awg, ohm]) => ({awg, drop: 2 * ohm * p.cableLengthCm / 100 * totalA}));
+  const feed = wires.find(w => w.drop <= .3) || wires.at(-1);
+  const inside = g.room >= 2.9;
+  return {L, C, spikeGrams, time, slowFlow, spikesG, coreG, tubeLen, tubeG, ledA, totalA, supplyA, feed, inside, big: tooBig(p, g),
+    turn: fitsBed(g.spikes.filter(s => s.half === "upper").flatMap(s => s.base), p.printXmm / 10, p.printYmm / 10),
+    ledFits: g.inradius >= L.inradius, roundFits: g.inradius >= LED_INFO["round-rgb"].inradius,
+    segments: p.spikes <= C.segments, weight: spikesG + coreG + tubeG + 100,
+    printHours: time(spikesG, p.flowMm3s) + time(coreG + tubeG, slowFlow)};
+}
+
+// Things that decide whether this star can be built as configured.
+function checks(p, g, q) {
+  const out = [];
+  const volume = `${p.printXmm} x ${p.printYmm} x ${p.printZmm} mm`;
+  if (!q.big.length) out.push({ok: true, text: `Every part fits a print volume of ${volume}.`});
+  else {
+    const d = largestDiameter(p);
+    out.push({text: `Does not fit ${volume}: ${q.big.join(", ")}.` + (d ? "" : " No size in range fits; try a smaller core."),
+      fix: d && {label: `Use ${d} cm`, set: {diameterCm: d}}});
+  }
+  out.push(q.ledFits ? {ok: true, text: `One ${q.L.unit} fits behind each spike.`}
+    : q.roundFits ? {text: "Strip pieces are too long for these core faces.", fix: {label: "Use round modules", set: {ledType: "round-rgb"}}}
+      : {text: "The core faces are too small for one LED each. Make the star or its core bigger."});
+  out.push(q.segments ? {ok: true, text: `${q.C.name} can animate all ${p.spikes} spikes separately.`}
+    : {text: `WLED on ${q.C.name} has ${q.C.segments} segments, so ${p.spikes} spikes cannot all have their own effect.`,
+      fix: {label: "Use ESP32", set: {controller: "d1-mini-esp32"}}});
+  out.push(q.inside ? {ok: true, text: "The controller fits inside the core."}
+    : {info: true, text: "The core is too small for the controller. It sits outside, at the plug end of the cable."});
+  if (q.feed.drop > .3) out.push({text: `The power cable loses about ${q.feed.drop.toFixed(1)} V at full brightness. Shorten it or limit the brightness.`});
+  return out;
+}
+
+function partsList(p, g) {
+  const q = quantities(p, g), color = OPTIONS.petgColor[p.petgColor].toLowerCase(), printed = [], bought = [];
+  let n = 0;
+  const print = (key, name, qty, note, gr, flow, mode) => printed.push({key, id: "P" + ++n, name, qty, note, grams: gr, hours: q.time(gr, flow), mode});
+  for (const t of g.types) {
+    const count = t.count - (g.top?.type === t ? 1 : 0);
+    if (count) print("spike-" + t.letter, `Spike ${t.letter}, ${SIDES[t.sides]}`, count,
+      `${cm(t.h)} tall, ${t.sides === 3 ? "base edge " + cm(t.sig[0]) : "base " + cm(t.width) + " wide"}`, count * q.spikeGrams(t), p.flowMm3s, "Vase, " + color);
+  }
+  if (g.tube) print("spike-top", `Top spike, ${SIDES[g.top.sides]}, open tip`, 1, `cut at ${cm(g.top.h * .63)}, sits under the tube tip`, q.spikeGrams(g.top) * .87, p.flowMm3s, "Vase, " + color);
+  print("core-upper", "Core half, upper", 1, g.tube ? "with tube socket" : "with cord eye at the top corner", q.coreG / 2, q.slowFlow, "Normal, white");
+  print("core-lower", "Core half, lower", 1, `core is ${cm(g.coreWidth)} across`, q.coreG / 2, q.slowFlow, "Normal, white");
+  if (g.tube) {
+    print("tube", "Hanger tube with tip", 1, `10 mm outside, 5 mm inside, ${cm(q.tubeLen)} long`, q.tubeG, q.slowFlow, "Normal, upright, " + color);
+    print("clip", "U-clip", 1, "locks the tube in the core", 2, q.slowFlow, "Normal, flat, white");
+  }
+  let b = 0;
+  const buy = (key, name, qty, note) => bought.push({key, id: "B" + ++b, name, qty, note});
+  const strip = p.ledType === "strip-30";
+  buy("leds", q.L.name, strip ? `${g.leds} pieces` : `${g.leds}`, strip
+    ? `about ${Math.ceil(g.leds / 30 * 100)} cm of strip, one LED per piece` : "one data chain; do not mix RGB and RGBW");
+  buy("controller", q.C.name, "1", "runs WLED");
+  buy("supply", `USB power supply, 5 V, ${q.supplyA} A`, "1", `LEDs up to ${q.ledA.toFixed(1)} A at full white`);
+  buy("feed-wire", `Wire ${q.feed.awg} AWG, red and black`, `${metres(p.cableLengthCm + 20)} each`, `power cable, about ${q.feed.drop.toFixed(2)} V loss`);
+  buy("power-links", "Wire 22 AWG, red and black", `${metres(g.hops)} each`, "power links between LEDs");
+  buy("data-wire", "Wire 26 AWG", metres(g.hops + (q.inside ? 10 : p.cableLengthCm + 20)), q.inside ? "data links" : "data links and data line down the cable");
+  buy("resistor", "Resistor, 330 ohm", "1", "in series with data");
+  buy("capacitor", "Capacitor, 1000 uF, 6.3 V or more", "1", "across 5 V and GND");
+  buy("plug", "USB plug, solderable", "1", "fitted after the cable is threaded");
+  buy("screws", "M3 screws and nuts", "4 each", "join the core halves; length set in CAD");
+  buy("cord", "Hanging cord", metres(p.cordLengthCm + 30), `rated for ${Math.max(5, Math.ceil(q.weight * 10 / 1000))} kg or more, with 30 cm for knots`);
+  buy("hook", "Ceiling hook", "1", "same rating as the cord");
+  buy("ties", "Small cable ties", "3", "strain relief");
+  if (!strip) buy("glue", "Hot glue or superglue", "1", "holds the modules on the core");
+  const spool = (key, col, gr) => buy(key, `PETG filament, ${col}`, grams(gr * 1.1), `10 % spare included, ${Math.ceil(gr * 1.1 / 1000)} spool${gr * 1.1 > 1000 ? "s" : ""} of 1 kg`);
+  if (p.petgColor === "white") spool("petg-white", "white", q.spikesG + q.coreG + q.tubeG);
+  else { spool("petg-spikes", color, q.spikesG + q.tubeG); spool("petg-white", "white", q.coreG); }
+  return {printed, bought, q, pieces: printed.reduce((s, x) => s + x.qty, 0)};
+}
+
+// --- assembly guide --------------------------------------------------------
+
+function guide(p, g, parts) {
+  const q = parts.q, id = {}, strip = p.ledType === "strip-30", outside = !q.inside;
+  for (const x of [...parts.printed, ...parts.bought]) id[x.key] = x.id;
+  const ups = g.chain.filter(s => s.half === "upper").length, n = p.spikes;
+  const typeRows = parts.printed.filter(x => x.key.startsWith("spike-") && x.key !== "spike-top");
+  const typeText = typeRows.map(x => `${x.qty} x ${x.id} (${x.name.split(",")[0]})`).join(", ");
+  const phases = [], phase = title => phases.push({title, steps: []});
+  const step = (key, title, lines, use = [], figure) => phases.at(-1).steps.push({key, title, lines, parts: use.map(k => id[k]).filter(Boolean), figure});
+
+  phase("Test before printing everything");
+  step("test-spike", "Print one spike and check the light", [
+    `Print one ${typeRows[0].id} in vase mode with a ${p.wallMm} mm line, no bottom and no top layers, base on the bed, with a brim.`,
+    `Hold it over one lit LED. The tip should still glow. If the base is far brighter, try a different wall or a lower brightness before you print the rest.`
+  ], [typeRows[0].key, "leds"]);
+  step("test-click", "Check the click fit", [
+    "Print one core half and press the test spike onto a face.",
+    "It must hold when you shake it upside down and still come off by hand. Correct the fit now, because every other spike copies it."
+  ], ["core-upper"]);
+
+  phase("Print the parts");
+  step("print-spikes", "Print the spikes", [
+    `Print ${typeText}${g.tube ? `, and 1 x ${id["spike-top"]}` : ""}. Vase mode prints one spike per job.`,
+    g.types.length > 1 ? "Write the letter inside each spike as it comes off the printer. The types look alike but have different sizes." : "All full spikes are identical, so any of them fits any place.",
+    `Allow about ${hours(q.time(q.spikesG, p.flowMm3s))} of printing at ${p.flowMm3s} mm³/s.`
+  ], parts.printed.filter(x => x.key.startsWith("spike-")).map(x => x.key));
+  step("print-core", "Print the core", [
+    `Print both halves in white, without supports, so they reflect light into the spikes. Allow about ${hours(q.time(q.coreG, q.slowFlow))}.`,
+    ...(q.turn > 0 ? [`Turn each core half about ${Math.round(q.turn)} degrees on the bed, otherwise it does not fit.`] : []),
+    ...(g.tube ? [`Print the tube upright with 4 walls and a brim, and the clip flat.`] : []),
+    `Write the position numbers inside the core as on the map: 1 to ${ups} on the upper half, ${ups + 1} to ${n} on the lower half.`
+  ], ["core-upper", "core-lower", "tube", "clip"], "map");
+
+  phase("Fit and wire the LEDs");
+  if (strip) step("prepare-leds", `Cut ${g.leds} strip pieces`, [
+    "Cut through the middle of the copper pads, one LED per piece.",
+    "Tin the pads at both ends. The arrow on each piece shows the data direction."
+  ], ["leds"]);
+  else step("prepare-leds", `Sort ${g.leds} round modules`, [
+    "Find the data input (DIN) and output (DOUT) on the back of a module.",
+    "Tin all pads before you glue anything."
+  ], ["leds"]);
+  step("place-leds", "Fix the LEDs on the core", [
+    `Put one LED in the centre of every core face, light facing out${g.tube ? ", and two on the top face, one on each side of the tube socket" : ""}.`,
+    strip ? "Wipe the core with isopropyl alcohol first, then use the strip's own adhesive." : "Hold each module with a drop of glue on the back of the board.",
+    "Point every data arrow towards the next number on the map."
+  ], ["leds", "core-upper", "core-lower", "glue"], "core");
+  step("solder-chain", `Solder the chain, 1 to ${n}`, [
+    "Join 5 V to 5 V and GND to GND, and data out to data in of the next position. Run the wires on the inside of the core.",
+    `Between positions ${ups} and ${ups + 1} the chain passes from the upper to the lower half. Leave 15 cm of extra wire there so the core can open.`
+  ], ["power-links", "data-wire"], "map");
+  step("wire-controller", "Connect the controller", [
+    `Connect ${q.C.name} pin ${q.C.pin} through the 330 ohm resistor to the data input of position 1.`,
+    "Take 5 V and GND from the cable to the LEDs and to the controller's 5V pin on separate wires, so the LED current does not pass through the board.",
+    "Put the capacitor across 5 V and GND close to position 1. Its marked leg goes to GND.",
+    outside ? "The controller stays outside at the plug end, so run 5 V, GND and data up the cable. If the light flickers, add a 5 V level shifter such as a 74AHCT125 at the controller."
+      : "Fix the controller inside the upper half with a cable tie. Keep the data wire to position 1 short."
+  ], ["controller", "resistor", "capacitor", "data-wire", "ties"], "wiring");
+
+  phase("Set up WLED and test on the table");
+  step("flash", "Install WLED", [
+    "Do this with the controller on a USB data cable and the star's own supply unplugged. Open install.wled.me in Chrome or Edge.",
+    "Join the Wi-Fi network WLED-AP with the password wled1234, open 4.3.2.1 and enter your Wi-Fi details. Change that password while you are there."
+  ], ["controller"]);
+  step("led-settings", "Enter the LED settings", [
+    `In Config, LED Preferences, set type ${q.L.wled}, length ${g.leds} and data GPIO ${q.C.gpio}.`,
+    `Turn on the automatic brightness limiter and set it to ${Math.floor((q.supplyA * 1000 - q.C.mA) * .9 / 50) * 50} mA. Your supply gives ${q.supplyA} A.`
+  ], ["supply"]);
+  step("bench-test", "Test every LED before closing the core", [
+    "Check 5 V and GND for a short circuit with a multimeter, then plug in the supply.",
+    "Set solid red, then green, then blue. If the colours are swapped, change the colour order in LED Preferences.",
+    "If the chain stops, the fault is at the last lit LED or the first dark one."
+  ], ["supply"]);
+
+  phase("Close and hang the core");
+  if (g.tube) step("hanger", "Fit the tube and the cable", [
+    `Slide the top spike ${id["spike-top"]} onto the top face, push the tube through it into the socket and lock it with the clip.`,
+    "Thread the power cable through the tube and secure it inside the core with a cable tie. Solder the USB plug afterwards, because it does not fit through the tube.",
+    "Tie the cord to the tube tip. The cord carries the weight, never the cable or a spike."
+  ], ["spike-top", "tube", "clip", "feed-wire", "plug", "cord", "ties"], "hanger");
+  else step("hanger", "Tie the cord and lead out the cable", [
+    "Tie the cord to the eye at the top corner of the core, where four spikes will meet.",
+    "Lead the power cable out beside it and secure it inside the core with a cable tie. Leave about 5 cm of slack in the cable at the star, so the cord carries all the weight.",
+    "Solder the USB plug at the far end."
+  ], ["cord", "feed-wire", "plug", "ties"], "hanger");
+  step("close-core", "Close the core", [
+    "Fold the spare wire inside, away from the LEDs, and join the halves with the four M3 screws. Tighten by hand only.",
+    "Switch on once more. All LEDs must still light."
+  ], ["screws", "core-upper", "core-lower"]);
+  step("hang-core", "Hang the bare core", [
+    `Hang it from the hook at working height. The finished star will weigh about ${grams(q.weight)} and needs ${Math.ceil(g.R + 5)} cm of free space around its centre.`,
+    "Fitting spikes on a hanging core is easier, and no spike has to carry the star on the table."
+  ], ["hook", "cord"]);
+
+  phase("Click on the spikes");
+  g.types.forEach((t, i) => {
+    const row = typeRows.find(x => x.key === "spike-" + t.letter);
+    if (!row) return;
+    const at = g.chain.filter(s => s.type === t && s !== g.top).map(s => s.no);
+    step("fit-" + t.letter, `Fit ${row.qty} x spike ${t.letter}`, [
+      `Positions ${at.join(", ")}. Start at the top and work down, on opposite sides in turn.`,
+      t.sides === 3 || t.sig.at(-1) - t.sig[0] < .1 ? "It fits in any rotation. Press at the base, not at the tip." : "The base is not quite regular, so turn it until it sits flush. Press at the base, not at the tip."
+    ], [row.key], "types:" + g.types.slice(0, i + 1).map(x => x.letter).join(""));
+  });
+
+  phase("Set the light");
+  step("segments", q.segments ? "Give every spike its own segment" : "Group the spikes into segments", q.segments ? [
+    `In WLED, add ${n} segments. Position ${g.tube ? "1 covers LED 0 to 2; every later position k runs from LED k to k + 1" : "k runs from LED k - 1 to LED k"}. The stop LED is not included.`,
+    "Each segment then takes its own colour and effect.",
+    ...(g.tube ? ["Set segment 1 to half brightness, because the top spike has two LEDs."] : [])
+  ] : [
+    `${q.C.name} has ${q.C.segments} segments for ${n} spikes. Let neighbouring positions share a segment, or use an ESP32.`
+  ]);
+  step("effect", "Choose an effect and save it", [
+    "Breathe gives a slow pulse. Solid with a warm white or yellow comes closest to a paper star.",
+    "Save the result as a preset and select it as the boot preset, so the star comes on this way after a power cut."
+  ], [], "full");
+  step("store", "Take it down after Christmas", [
+    "Pull off the spikes, stack those of the same type inside each other and keep the core with its cable in one piece."
+  ]);
+  return phases;
+}
+
+// ---------------------------------------------------------------------------
+// Page
+// ---------------------------------------------------------------------------
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+};
+
+// --- state -----------------------------------------------------------------
+let S = {name: "My star", params: {...DEFAULTS}, progress: {parts: [], steps: []}};
+const view = {yaw: .4, pitch: .15, spin: !matchMedia("(prefers-reduced-motion: reduce)").matches, numbers: false, banana: true, bananaTurn: .6};
+let G, B, undo = [], lastKey = "", lastTime = 0;
+
+function restore() {
+  const saved = store.get("star-config");
+  if (saved) { try { S = fromFile(JSON.stringify(saved)); return; } catch (e) { /* start fresh */ } }
+  const old = store.get("star2"); // settings kept by the first version of this page
+  if (old) S.params = checkParams({...DEFAULTS, spikes: +old.shape || 16, diameterCm: old.d, corePercent: old.k,
+    petgColor: String(old.mat).toLowerCase(), light: String(old.led).toLowerCase().replace(" ", "-")}).params;
+}
+const snapshot = () => JSON.stringify({name: S.name, params: S.params, progress: S.progress});
+function change(key, fn) {
+  const now = Date.now();
+  if (key !== lastKey || now - lastTime > 900) { undo.push(snapshot()); if (undo.length > 60) undo.shift(); }
+  lastKey = key; lastTime = now;
+  fn();
+  refresh();
+}
+const setParams = (set, key = Object.keys(set)[0]) => change(key, () => { S.params = checkParams({...S.params, ...set}).params; });
+
+// --- controls --------------------------------------------------------------
+const CHOICES = [["spikes", "c-spikes"], ["petgColor", "c-color"], ["light", "c-light"], ["wallMm", "c-wall"], ["ledType", "c-led"], ["controller", "c-controller"]];
+for (const [key, id] of CHOICES) {
+  const keys = Object.keys(OPTIONS[key]);
+  if (key === "spikes") keys.sort((a, b) => a - b);
+  $(id).innerHTML = keys.map(k => `<button type="button" data-v="${k}">${OPTIONS[key][k]}</button>`).join("");
+  $(id).onclick = e => { const v = e.target.dataset?.v; if (v) setParams({[key]: typeof DEFAULTS[key] === "number" ? +v : v}); };
+}
+const SLIDERS = [["diameterCm", "f-diameter", " cm"], ["corePercent", "f-core", " %"]];
+for (const [key, id] of SLIDERS) {
+  [$(id).min, $(id).max] = RANGES[key];
+  $(id).oninput = e => setParams({[key]: +e.target.value});
+}
+const NUMBERS = [["cordLengthCm", "f-cord"], ["cableLengthCm", "f-cable"], ["flowMm3s", "f-flow"], ["printXmm", "f-x"], ["printYmm", "f-y"], ["printZmm", "f-z"]];
+for (const [key, id] of NUMBERS) {
+  [$(id).min, $(id).max] = RANGES[key];
+  $(id).onchange = e => {
+    const v = parseFloat(e.target.value);
+    if (!Number.isFinite(v)) return refresh();
+    const [lo, hi] = RANGES[key];
+    if (v < lo || v > hi) toast(`${NAMES[key]} goes from ${lo} to ${hi}.`);
+    setParams(key.startsWith("print") ? {printer: "custom", [key]: v} : {[key]: v}, key);
+  };
+}
+$("f-printer").innerHTML = `<option value="custom">Other printer, enter its volume</option>` + Object.entries(PRINTERS).map(([brand, m]) =>
+  `<optgroup label="${brand}">` + Object.keys(m).map(k => `<option value="${brand}: ${k}">${brand} ${k}</option>`).join("") + "</optgroup>").join("");
+$("f-printer").onchange = e => setParams({printer: e.target.value});
+
+const PRESETS = [
+  ["Classic, 56 cm", {spikes: 16, diameterCm: 56, corePercent: 27}],
+  ["Slim spikes, 56 cm", {spikes: 16, diameterCm: 56, corePercent: 21}],
+  ["Medium, 40 cm", {spikes: 16, diameterCm: 40, corePercent: 27, ledType: "strip-30"}],
+  ["Window, 25 cm", {spikes: 16, diameterCm: 25, corePercent: 29, ledType: "round-rgb"}]
+];
+$("presets").innerHTML = PRESETS.map((p, i) => `<button type="button" data-i="${i}">${p[0]}</button>`).join("");
+$("presets").onclick = e => { const i = e.target.dataset?.i; if (i) setParams(PRESETS[i][1], "preset" + i); };
+
+$("name").oninput = e => { const v = e.target.value; change("name", () => { S.name = v.slice(0, 60); }); };
+$("undo").onclick = () => {
+  if (!undo.length) return;
+  const s = JSON.parse(undo.pop());
+  S = {name: s.name, params: s.params, progress: s.progress};
+  lastKey = "";
+  refresh();
+};
+
+// --- files -----------------------------------------------------------------
+const slug = () => (S.name.normalize("NFKD").replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "star").toLowerCase();
+const configText = () => JSON.stringify(toFile(S.name.trim() || "Untitled star", S.params, S.progress), null, 2);
+
+// A page that embeds the configurator can supply window.starHost.save(filename, text) -> "saved", "declined" or "unavailable".
+async function saveFile(filename, text, type) {
+  if (window.starHost?.save) {
+    const r = await window.starHost.save(filename, text);
+    if (r === "saved") toast(`Saved ${filename}`);
+    else if (r === "unavailable") showText(filename, text);
+    return;
+  }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], {type}));
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  toast(`Saved ${filename}`);
+}
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); toast("Copied"); }
+  catch (e) { $("json").select(); toast("Select the text and copy it"); }
+}
+function showText(title, text) {
+  $("dlg-title").textContent = title;
+  $("json").value = text;
+  $("dlg-msg").textContent = "";
+  if (!$("dlg").open) $("dlg").showModal();
+}
+function load(text) {
+  const f = fromFile(text);
+  change("load" + Date.now(), () => { S = {name: f.name, params: f.params, progress: f.progress}; });
+  if ($("dlg").open) $("dlg").close();
+  toast(f.notes.length ? `Loaded "${f.name}". Please check: ${f.notes.join("; ")}.` : `Loaded "${f.name}"`, f.notes.length ? 12000 : 4000);
+}
+const tryLoad = text => { try { load(text); } catch (e) { toast(e.message, 7000); $("dlg-msg").textContent = e.message; } };
+const readFile = f => f && (f.size > 1e6 ? toast("That file is too large to be a configuration.") : f.text().then(tryLoad));
+
+$("save").onclick = () => saveFile(slug() + ".json", configText(), "application/json");
+$("open").onclick = () => $("file").click();
+$("file").onchange = e => { readFile(e.target.files[0]); e.target.value = ""; };
+$("show-json").onclick = () => showText("Configuration as JSON", configText());
+$("dlg-copy").onclick = () => copy($("json").value);
+$("dlg-load").onclick = () => tryLoad($("json").value);
+$("dlg-close").onclick = () => $("dlg").close();
+addEventListener("dragover", e => { if (e.dataTransfer?.types.includes("Files")) e.preventDefault(); });
+addEventListener("drop", e => { if (e.dataTransfer?.files.length) { e.preventDefault(); readFile(e.dataTransfer.files[0]); } });
+
+const library = () => (Array.isArray(store.get("star-library")) ? store.get("star-library") : []);
+$("keep").onclick = () => {
+  const f = JSON.parse(configText()), list = library().filter(x => x.name !== f.name);
+  toast(store.set("star-library", [f, ...list].slice(0, 30)) ? `"${f.name}" is kept in this browser` : "This browser does not allow storage. Save a file instead.");
+  drawLibrary();
+};
+$("library").onclick = e => {
+  const {load: l, del} = e.target.dataset, list = library();
+  if (l) tryLoad(JSON.stringify(list[l]));
+  if (del) {
+    const [gone] = list.splice(del, 1);
+    store.set("star-library", list);
+    drawLibrary();
+    toast(`Removed "${gone.name}"`, 7000, {label: "Undo", run() { store.set("star-library", [gone, ...library()]); drawLibrary(); }});
+  }
+};
+function drawLibrary() {
+  const list = library();
+  $("library").innerHTML = list.length ? list.map((f, i) => `<li><button type="button" data-load="${i}">${esc(f.name)}</button>
+    <span>${esc(f.parameters?.spikes)} spikes, ${esc(f.parameters?.diameterCm)} cm</span>
+    <button type="button" class="quiet" data-del="${i}" aria-label="Remove ${esc(f.name)}">Remove</button></li>`).join("") : "<li class=dim>None yet. Give the star a name and keep it here to compare versions.</li>";
+}
+
+let toastTimer;
+function toast(text, ms = 4000, action) {
+  $("toast").textContent = text;
+  if (action) { const b = document.createElement("button"); b.textContent = action.label; b.onclick = () => { action.run(); $("toast").hidden = true; }; $("toast").append(b); }
+  $("toast").hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { $("toast").hidden = true; }, ms);
+}
+
+// --- banana for scale: an average one, 19 cm along the curve, 3.6 cm thick ---
+const BANANA = (() => {
+  const LENGTH = 19, BEND = 13, N = 40, M = 20, rings = [];
+  // Radius along the fruit: stem, shoulder, body, blossom end.
+  const PROFILE = [[0, .55], [.03, .45], [.13, .5], [.2, 1.05], [.32, 1.6], [.55, 1.8], [.75, 1.6], [.9, 1.0], [.965, .5], [1, .32]];
+  const radius = t => { const i = Math.max(1, PROFILE.findIndex(p => p[0] >= t)), [a, ra] = PROFILE[i - 1], [b, rb] = PROFILE[i], u = (t - a) / (b - a); return ra + (rb - ra) * u * u * (3 - 2 * u); };
+  for (let i = 0; i <= N; i++) {
+    const t = i / N, a = (t - .5) * LENGTH / BEND, out = [Math.cos(a), 0, -Math.sin(a)];
+    const at = [out[0] * BEND, 0, out[2] * BEND], r = radius(t);
+    rings.push({t, r, at, pts: Array.from({length: M}, (_, j) => {
+      const b = j / M * 2 * Math.PI, k = r * (1 + .06 * Math.cos(5 * b)); // five soft ridges
+      return [at[0] + out[0] * k * Math.cos(b), k * Math.sin(b), at[2] + out[2] * k * Math.cos(b)];
+    })});
+  }
+  // Hang it from the stem: the centre of mass comes to rest below the thread.
+  const top = rings[0].at, weight = rings.reduce((s, q) => s + q.r * q.r, 0);
+  const com = [0, 2].map(k => rings.reduce((s, q) => s + q.at[k] * q.r * q.r, 0) / weight - top[k]);
+  const tilt = Math.atan2(com[0], -com[1]), c = Math.cos(tilt), s = Math.sin(tilt);
+  const turn = p => { const x = p[0] - top[0], z = p[2] - top[2]; return [x * c + z * s, p[1], -x * s + z * c]; };
+  const pts = rings.map(q => q.pts.map(turn)), all = pts.flat(), height = -Math.min(...all.map(p => p[2]));
+  const quads = [];
+  for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) {
+    const t = (i + .5) / N;
+    quads.push({p: [pts[i][j], pts[i][(j + 1) % M], pts[i + 1][(j + 1) % M], pts[i + 1][j]], mid: mean([mean(pts[i]), mean(pts[i + 1])]),
+      col: t < .03 ? [92, 70, 38] : t < .16 ? [186, 176, 62] : t < .22 ? [222, 198, 58] : t > .97 ? [58, 42, 28] : t > .92 ? [196, 170, 58] : (i * 7 + j * 11) % 97 === 0 ? [204, 160, 46] : [250, 212, 62]});
+  }
+  return {quads, height, reach: Math.max(...all.map(p => Math.hypot(p[0], p[1])))};
+})();
+
+function drawBanana(x, cx, cyMid, sc, turn, pitch, dpr) {
+  const c = Math.cos(turn), s = Math.sin(turn), cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const see = p => { const a = p[0] * c - p[1] * s, b = p[0] * s + p[1] * c, z = p[2] + BANANA.height / 2; return [a, z * cp + b * sp, z * sp - b * cp]; };
+  const P = p => [cx + p[0] * sc, cyMid - p[1] * sc], sun = [-.45, .5, .74], top = P(see([0, 0, 0])), Q = [];
+  for (const q of BANANA.quads) {
+    const v = q.p.map(see);
+    let n = cross(sub(v[1], v[0]), sub(v[3], v[0]));
+    n = n.map(k => k / (len(n) || 1));
+    if (dot(n, sub(mean(v), see(q.mid))) < 0) n = n.map(k => -k);
+    if (n[2] > -.05) Q.push({v, n, z: mean(v)[2], col: q.col});
+  }
+  Q.sort((a, b) => a.z - b.z);
+  x.strokeStyle = "#cfc6b8"; x.lineWidth = 1.6 * dpr; x.beginPath(); x.moveTo(...top); x.lineTo(top[0], 0); x.stroke();
+  for (const q of Q) {
+    const l = .42 + .62 * Math.max(0, dot(q.n, sun));
+    x.fillStyle = x.strokeStyle = `rgb(${q.col.map(k => Math.round(Math.min(255, k * l)))})`;
+    x.lineWidth = .8 * dpr;
+    x.beginPath(); q.v.forEach((p, i) => i ? x.lineTo(...P(p)) : x.moveTo(...P(p))); x.closePath(); x.fill(); x.stroke();
+  }
+  x.fillStyle = "#d8ccbd"; x.font = `${13 * dpr}px system-ui, sans-serif`; x.textAlign = "center"; x.textBaseline = "top";
+  x.fillText("Banana, 19 cm", Math.min(cx, x.canvas.width - 50 * dpr), cyMid + (BANANA.height / 2 * Math.abs(cp) + BANANA.reach * Math.abs(sp)) * sc + 10 * dpr);
+}
+
+// --- 3D drawing ------------------------------------------------------------
+const PETG = {white: [240, 236, 226], red: [205, 34, 40], clear: [190, 212, 222]};
+const GLOW = {off: null, "warm-white": [255, 196, 104], yellow: [255, 204, 30], red: [255, 52, 40], rainbow: "r"};
+const hue = h => [0, 8, 4].map(n => { const k = (n + h / 30) % 12; return Math.round(255 * (.55 - .45 * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); });
+
+// opt: spikes(s) -> show this spike; half: only this core half; numbers; yaw; pitch; zoom
+function render(cv, opt = {}) {
+  const w = cv.clientWidth, h = cv.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2);
+  if (!w) return;
+  cv.width = w * dpr; cv.height = h * dpr;
+  const x = cv.getContext("2d"), W = cv.width, H = cv.height, yaw = opt.yaw ?? .4, pitch = opt.pitch ?? .15;
+  const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const see = p => { const a = p[0] * cy - p[1] * sy, b = p[0] * sy + p[1] * cy; return [a, p[2] * cp + b * sp, p[2] * sp - b * cp]; };
+  const D = S.params.diameterCm, size = opt.core ? G.coreWidth * 1.25 : D * 1.2;
+  const side = opt.banana ? 2 * BANANA.reach + 3 : 0; // room for the banana, same scale as the star
+  const sc = side ? Math.min((W - 24 * dpr) / (D + side), H / Math.max(size, BANANA.height * 1.35)) : Math.min(W, H) / size;
+  const mid = W / 2 - side / 2 * sc;
+  const P = p => [mid + p[0] * sc, H / 2 + H * .03 - p[1] * sc];
+  const sun = [-.45, .5, .74], clear = S.params.petgColor === "clear", m = PETG[S.params.petgColor], show = opt.spikes || (() => true), T = [];
+  G.spikes.forEach((s, j) => {
+    if (opt.half && s.half !== opt.half) return;
+    const c = see(s.c), tip = see(s.tip), b = s.base.map(see), n = see(s.n);
+    let glow = GLOW[S.params.light];
+    if (glow === "r") glow = hue(j * 360 / G.spikes.length);
+    if (!show(s)) { T.push({core: s, pts: b, c, n, z: c[2] - .01, glow}); return; }
+    b.forEach((p, i) => {
+      const t = [p, b[(i + 1) % b.length], tip];
+      let nn = cross(sub(t[1], p), sub(tip, p));
+      nn = nn.map(v => v / len(nn));
+      if (dot(nn, sub(mean(t), c)) < 0) nn = nn.map(v => -v);
+      if (nn[2] < 0 && !clear) return;
+      T.push({t, z: mean(t)[2], nn, glow, c, tip});
+    });
+  });
+  T.sort((a, b) => a.z - b.z);
+  if (side) drawBanana(x, mid + (D / 2 + 3 + BANANA.reach) * sc, H / 2 + H * .03, sc, opt.bananaTurn, pitch, dpr);
+  const line = (a, b, col, lw) => { x.strokeStyle = col; x.lineWidth = lw * dpr; x.beginPath(); x.moveTo(...a); x.lineTo(...b); x.stroke(); };
+  if (!opt.half || opt.cord) { const a = P(see(G.anchor)); line(a, [a[0], 0], "#cfc6b8", 1.6); }
+  const poly = pts => { x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(...P(p)) : x.moveTo(...P(p))); x.closePath(); };
+  for (const f of T) {
+    if (f.core) {
+      const front = f.n[2] > 0;
+      poly(f.pts);
+      if (front) { x.fillStyle = "rgba(58,50,46,.93)"; x.fill(); } else if (opt.half) { x.fillStyle = "rgba(40,34,32,.9)"; x.fill(); }
+      x.strokeStyle = front ? "#efe9dd" : "#8d8378"; x.lineWidth = (front ? 3 : 2) * dpr; x.lineJoin = "round"; x.stroke();
+      if (front) {
+        const [u, v] = P(f.c), r = Math.max(3 * dpr, Math.min(f.core.inradius * .3, .7) * sc);
+        x.fillStyle = f.glow ? `rgb(${f.glow})` : "#8f8a80";
+        x.beginPath(); x.arc(u, v, r, 0, 7); x.fill();
+        if (opt.numbers) label(x, f.core.no, u, v - r - 8 * dpr, dpr);
+      }
+      continue;
+    }
+    const sh = .45 + .55 * Math.max(0, dot(f.nn, sun));
+    const mix = (lit, u) => `rgba(${m.map((v, i) => {
+      if (!f.glow) return Math.round(v * sh);
+      const e = f.glow[i] * (S.params.petgColor === "red" ? m[i] / 205 * .9 + .1 : 1);
+      return Math.round(Math.min(255, e * lit * (.74 + .26 * sh) + u));
+    })},${clear ? .42 : 1})`;
+    x.beginPath(); f.t.forEach((p, i) => i ? x.lineTo(...P(p)) : x.moveTo(...P(p))); x.closePath();
+    if (f.glow) { const g = x.createLinearGradient(...P(f.c), ...P(f.tip)); g.addColorStop(0, mix(1, 45)); g.addColorStop(1, mix(.68, 0)); x.fillStyle = g; }
+    else x.fillStyle = mix(1, 0);
+    x.fill();
+    x.strokeStyle = clear ? "rgba(230,245,255,.5)" : "rgba(60,30,0,.3)"; x.lineWidth = dpr; x.stroke();
+  }
+  if (opt.numbers) for (const s of G.spikes) {
+    if (!show(s) || (opt.half && s.half !== opt.half)) continue;
+    const n = see(s.n), t = see(s.tip.map((v, i) => s.c[i] + (v - s.c[i]) * .55));
+    if (n[2] > .12) label(x, s.no, ...P(t), dpr);
+  }
+}
+function label(x, text, u, v, dpr) {
+  x.font = `700 ${13 * dpr}px system-ui, sans-serif`; x.textAlign = "center"; x.textBaseline = "middle";
+  x.lineWidth = 4 * dpr; x.strokeStyle = "#1c1817"; x.lineJoin = "round"; x.strokeText(text, u, v);
+  x.fillStyle = "#fff"; x.fillText(text, u, v);
+}
+
+const cv = $("star");
+const drawStar = () => render(cv, view);
+let drag = null;
+cv.onpointerdown = e => { drag = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); view.spin = false; toggles(); };
+cv.onpointermove = e => {
+  if (!drag) return;
+  view.yaw += (e.clientX - drag[0]) * .01;
+  view.pitch = Math.max(-1.5, Math.min(1.5, view.pitch + (e.clientY - drag[1]) * .01));
+  drag = [e.clientX, e.clientY];
+  drawStar();
+};
+cv.onpointerup = cv.onpointercancel = () => { drag = null; };
+cv.onkeydown = e => {
+  const d = {ArrowLeft: [-.1, 0], ArrowRight: [.1, 0], ArrowUp: [0, -.1], ArrowDown: [0, .1]}[e.key];
+  if (!d) return;
+  e.preventDefault(); view.spin = false; view.yaw += d[0]; view.pitch = Math.max(-1.5, Math.min(1.5, view.pitch + d[1])); toggles(); drawStar();
+};
+const toggles = () => { $("spin").setAttribute("aria-pressed", view.spin); $("numbers").setAttribute("aria-pressed", view.numbers); $("banana").setAttribute("aria-pressed", view.banana); };
+$("spin").onclick = () => { view.spin = !view.spin; toggles(); };
+$("numbers").onclick = () => { view.numbers = !view.numbers; toggles(); drawStar(); };
+$("banana").onclick = () => { view.banana = !view.banana; toggles(); drawStar(); };
+$("front").onclick = () => { view.spin = false; view.yaw = view.pitch = 0; toggles(); drawStar(); };
+// The banana keeps turning on its thread while the star is held still.
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+(function tick() {
+  const swing = view.banana && (view.spin || !calm.matches);
+  if (G && cv.clientWidth && !document.hidden && (view.spin || swing)) {
+    if (view.spin) view.yaw += .005;
+    if (swing) view.bananaTurn += .012;
+    drawStar();
+  }
+  requestAnimationFrame(tick);
+})();
+
+// --- figures for the guide -------------------------------------------------
+// Flat map of one core half, seen from outside along the axis.
+function halfMap(half) {
+  const up = half === "upper", flat = v => {
+    const l = len(v), z = up ? v[2] : -v[2], a = Math.acos(Math.max(-1, Math.min(1, z / l))), r = Math.hypot(v[0], v[1]) || 1;
+    return [(up ? 1 : -1) * v[0] / r * a * 100, -v[1] / r * a * 100];
+  };
+  const list = G.chain.filter(s => s.half === half);
+  const shapes = list.map(s => ({s, pts: s.base.map(flat), at: flat(s.c)}));
+  const all = shapes.flatMap(o => o.pts), m = Math.max(...all.map(p => Math.hypot(...p))) + 6, f = p => p.map(v => v.toFixed(1)).join();
+  const fs = Math.max(13, Math.min(24, 62 / Math.sqrt(list.length) + 2));
+  return `<figure><svg viewBox="${-m} ${-m} ${2 * m} ${2 * m}" role="img" aria-label="Position map, ${half} half">
+    ${shapes.map(o => `<polygon points="${o.pts.map(f).join(" ")}" class="t${o.s.type.letter}"/>`).join("")}
+    <polyline points="${shapes.map(o => f(o.at)).join(" ")}" class="wire"/>
+    ${shapes.map(o => `<circle cx="${o.at[0].toFixed(1)}" cy="${o.at[1].toFixed(1)}" r="${(fs * .82).toFixed(1)}"/><text x="${o.at[0].toFixed(1)}" y="${(o.at[1] + fs * .36).toFixed(1)}" font-size="${fs.toFixed(1)}">${o.s.no}</text>`).join("")}
+  </svg><figcaption>${up ? "Upper half, seen from above" : "Lower half, seen from below"}</figcaption></figure>`;
+}
+const mapFigure = () => `<div class="maps">${halfMap("upper")}${halfMap("lower")}</div><p class="key">${G.types.map(t =>
+  `<span><i class="t${t.letter}"></i>Spike ${t.letter}, ${cm(t.h)}</span>`).join("")}<span><i class="w"></i>Data direction, 1 to ${G.spikes.length}</span></p>`;
+
+function wiringFigure() {
+  const q = B.q, box = (x, y, w, h, t, sub) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/><text x="${x + w / 2}" y="${y + (sub ? h / 2 - 3 : h / 2 + 5)}">${t}</text>${sub ? `<text x="${x + w / 2}" y="${y + h / 2 + 15}" class="s">${sub}</text>` : ""}`;
+  return `<div class="scroll"><svg class="wiring" viewBox="0 0 640 262" role="img" aria-label="Wiring diagram">
+    <path class="v5" d="M130 60H640M190 60V110M350 60V88"/><path class="gnd" d="M130 224H640M190 224V172M350 224V108"/>
+    <path class="v5" d="M480 60V110M590 60V110"/><path class="gnd" d="M480 224V172M590 224V172"/>
+    <path class="data" d="M240 141H440M520 141H555M625 141H640"/>
+    <path class="gnd" d="M335 108H365"/><path class="v5" d="M335 88H365"/>
+    ${box(10, 48, 120, 188, `5 V, ${q.supplyA} A`, "USB supply")}
+    ${box(140, 110, 100, 62, q.C.name.replace("D1 Mini ", ""), q.C.pin)}
+    ${box(262, 128, 58, 26, "330 Ω")}
+    ${box(440, 110, 80, 62, "LED 1", "DIN, DOUT")}${box(555, 110, 70, 62, "LED 2", "DIN, DOUT")}
+    <text x="372" y="103" class="l">1000 µF</text><text x="560" y="50" class="l c5">5 V</text><text x="560" y="246" class="l cg">GND</text><text x="380" y="133" class="l cd">data</text>
+  </svg></div><p class="key"><span>Continue the same way to LED ${G.leds}.</span></p>`;
+}
+function figureHtml(kind, i) {
+  if (!kind) return "";
+  if (kind === "map") return mapFigure();
+  if (kind === "wiring") return wiringFigure();
+  return `<canvas class="stage" data-kind="${kind}" id="stage-${i}" role="img" aria-label="Drawing of this step"></canvas>`;
+}
+function drawStages() {
+  for (const c of document.querySelectorAll("canvas.stage")) {
+    const k = c.dataset.kind, o = {yaw: .4, pitch: .3};
+    if (k === "core") render(c, {...o, core: true, spikes: () => false, half: "upper", numbers: true});
+    else if (k === "hanger") render(c, {...o, core: !G.tube, spikes: s => s === G.top});
+    else if (k.startsWith("types:")) render(c, {...o, spikes: s => s === G.top || k.slice(6).includes(s.type.letter)});
+    else render(c, {...o, pitch: .15});
+  }
+}
+
+// --- parts and guide -------------------------------------------------------
+const FILES_NOTE = "The print files do not exist yet. Clips and screw positions are still a concept, so treat this as the plan, and print the test parts first.";
+function drawParts() {
+  const q = B.q, done = new Set(S.progress.parts), key = x => x.key;
+  $("totals").innerHTML = [[B.pieces, "printed parts"], [hours(q.printHours), "print time"], [grams((q.spikesG + q.coreG + q.tubeG) * 1.1), "PETG"], [q.totalA.toFixed(1) + " A", "at full white"], [grams(q.weight), "finished weight"]]
+    .map(([v, t]) => `<div><b>${v}</b><span>${t}</span></div>`).join("");
+  const row = (x, cells) => `<tr class="${done.has(key(x)) ? "done" : ""}"><td><label><input type="checkbox" id="p-${x.key}" data-part="${x.key}" ${done.has(key(x)) ? "checked" : ""}><span>${x.id}</span></label></td><td><b>${x.name}</b><small>${x.note}</small></td>${cells}</tr>`;
+  $("printed").innerHTML = B.printed.map(x => row(x, `<td>${x.qty}</td><td>${x.mode}</td><td>${grams(x.grams)}</td><td>${hours(x.hours)}</td>`)).join("");
+  $("bought").innerHTML = B.bought.map(x => row(x, `<td>${x.qty}</td>`)).join("");
+}
+function drawGuide() {
+  const phases = guide(S.params, G, B), done = new Set(S.progress.steps), all = phases.flatMap(p => p.steps), n = all.filter(s => done.has(s.key)).length;
+  const names = Object.fromEntries([...B.printed, ...B.bought].map(x => [x.id, x.name]));
+  $("progress").innerHTML = `<b>${n} of ${all.length}</b> steps done<div><i style="width:${n / all.length * 100}%"></i></div>`;
+  let i = 0;
+  $("steps").innerHTML = phases.map(p => `<section><h3>${p.title}</h3>${p.steps.map(s => { i++; return `<article class="${done.has(s.key) ? "done" : ""}">
+    <label><input type="checkbox" id="s-${s.key}" data-step="${s.key}" ${done.has(s.key) ? "checked" : ""}><span>${i}. ${s.title}</span></label>
+    <div class="body"><div>${s.lines.map(l => `<p>${l}</p>`).join("")}${s.parts.length ? `<p class="uses">${s.parts.map(id => `<span>${id} ${names[id].split(",")[0]}</span>`).join("")}</p>` : ""}</div>${figureHtml(s.figure, i)}</div></article>`; }).join("")}</section>`).join("");
+  drawStages();
+}
+const tick = (list, key, on) => on ? [...new Set([...list, key])] : list.filter(k => k !== key);
+document.addEventListener("change", e => {
+  const {part, step} = e.target.dataset;
+  if (part) change("part" + part, () => { S.progress = {...S.progress, parts: tick(S.progress.parts, part, e.target.checked)}; });
+  if (step) change("step" + step, () => { S.progress = {...S.progress, steps: tick(S.progress.steps, step, e.target.checked)}; });
+  if (part || step) $(e.target.id)?.focus({preventScroll: true});
+});
+
+const csv = v => /[",\n]/.test(v) ? `"${String(v).replace(/"/g, '""')}"` : v;
+$("csv").onclick = () => saveFile(slug() + "-parts.csv", [["ID", "Group", "Part", "Quantity", "Print mode", "Grams", "Hours", "Note"],
+  ...B.printed.map(x => [x.id, "Printed", x.name, x.qty, x.mode, x.grams.toFixed(0), x.hours.toFixed(1), x.note]),
+  ...B.bought.map(x => [x.id, "Bought", x.name, x.qty, "", "", "", x.note])].map(r => r.map(csv).join(",")).join("\r\n"), "text/csv");
+function markdown() {
+  const p = S.params, q = B.q, out = [`# ${S.name}`, "", `${p.spikes} spikes, ${p.diameterCm} cm, core ${p.corePercent} %, ${OPTIONS.petgColor[p.petgColor]} PETG, ${p.wallMm} mm wall.`, "", `> ${FILES_NOTE}`, "",
+    "## Printed parts", "", "| ID | Part | Qty | Print mode | PETG | Time |", "|---|---|---|---|---|---|",
+    ...B.printed.map(x => `| ${x.id} | ${x.name}: ${x.note} | ${x.qty} | ${x.mode} | ${grams(x.grams)} | ${hours(x.hours)} |`), "",
+    "## Bought parts", "", "| ID | Part | Qty |", "|---|---|---|", ...B.bought.map(x => `| ${x.id} | ${x.name}: ${x.note} | ${x.qty} |`), "", "## Assembly", ""];
+  let i = 0;
+  for (const ph of guide(p, G, B)) {
+    out.push(`### ${ph.title}`, "");
+    for (const s of ph.steps) { out.push(`${++i}. **${s.title}**${s.parts.length ? ` (${s.parts.join(", ")})` : ""}`, ...s.lines.map(l => `   - ${l}`), ""); }
+  }
+  out.push("## Positions", "", "| Position | Spike | Core half | First LED | WLED stop |", "|---|---|---|---|---|",
+    ...G.chain.map(s => `| ${s.no} | ${s === G.top ? "Top" : s.type.letter} | ${s.half} | ${s.first} | ${s.first + s.leds} |`), "");
+  return out.join("\n");
+}
+$("md").onclick = () => saveFile(slug() + "-build-guide.md", markdown(), "text/markdown");
+$("print").hidden = !!window.starHost;
+$("print").onclick = () => window.print();
+document.querySelectorAll(".files-note").forEach(n => { n.textContent = FILES_NOTE; });
+
+// --- refresh ---------------------------------------------------------------
+function refresh() {
+  const p = S.params;
+  G = geometry(p); B = partsList(p, G);
+  for (const [key, id] of CHOICES) for (const b of $(id).children) b.setAttribute("aria-pressed", b.dataset.v === String(p[key]));
+  for (const [key, id, unit] of SLIDERS) { $(id).value = p[key]; $(id + "-v").textContent = p[key] + unit; }
+  for (const [key, id] of NUMBERS) if (document.activeElement !== $(id) || +$(id).value !== p[key]) $(id).value = p[key];
+  if ($("name").value !== S.name) $("name").value = S.name;
+  $("f-printer").value = p.printer;
+  $("undo").disabled = !undo.length;
+  PRESETS.forEach((x, i) => $("presets").children[i].setAttribute("aria-pressed", Object.entries(x[1]).every(([k, v]) => p[k] === v)));
+  const lengths = G.types.map(t => `${t.count} x ${cm(t.h)}`).join(", ");
+  $("facts").innerHTML = [["Spikes", lengths], ["Base edge", cm(G.edge)], ["LEDs", G.leds], ["Core", cm(G.coreWidth) + " wide"], ["PETG", grams((B.q.spikesG + B.q.coreG + B.q.tubeG) * 1.1)], ["Print time", hours(B.q.printHours)]]
+    .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+  const list = checks(p, G, B.q);
+  $("checks").innerHTML = list.map((c, i) => `<li class="${c.ok ? "ok" : c.info ? "info" : "bad"}"><span>${c.text}</span>${c.fix ? `<button type="button" data-fix="${i}">${c.fix.label}</button>` : ""}</li>`).join("");
+  $("checks").onclick = e => { const i = e.target.dataset?.fix; if (i) setParams(list[i].fix.set, "fix" + i); };
+  toggles(); drawStar(); drawTab();
+  store.set("star-config", toFile(S.name, S.params, S.progress));
+}
+const TABS = ["design", "parts", "assembly"];
+let tab = "design";
+function drawTab() { if (tab === "parts") drawParts(); if (tab === "assembly") drawGuide(); }
+function route() {
+  tab = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "design";
+  for (const t of TABS) { $("tab-" + t).hidden = t !== tab; $("nav-" + t).toggleAttribute("aria-current", t === tab); }
+  drawTab(); drawStar();
+}
+addEventListener("hashchange", () => { route(); scrollTo(0, 0); });
+let resizeTimer;
+addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { drawStar(); drawStages(); }, 80); });
+
+restore();
+refresh();
+route();
+drawLibrary();
+}
+
 </script></body></html>

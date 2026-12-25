@@ -31,7 +31,7 @@ At 56 cm the default core gives rather wide spikes. A core of 20-22 % makes them
 
 ## Construction
 
-Proposed, not yet drawn or tested:
+Proposed, not yet drawn in CAD or tested. The [configurator](../configurator/index.html) generates the parts list and assembly guide for it:
 
 - **Core:** two identical halves, printed flat.
 - **Spikes:** hollow vase-mode shells that click onto the core.
@@ -61,7 +61,7 @@ An earlier design review also proposed the following for the 14-spike star. They
 - [ ] Accept or reject the simplified core
 - [ ] Choose strip pieces or round modules
 - [ ] Confirm nozzle size (0.6 mm assumed)
-- [ ] Add JSON save/load, BOM and assembly guide to the configurator
+- [x] Add JSON save/load, BOM and assembly guide to the configurator
 - [ ] Print test pieces: one spike and one core face with its click fit
 - [ ] Test light evenness with one spike
 - [ ] Generate the full STL set
