@@ -27,3 +27,4 @@ All steps took place on 2026-12-25, in this order.
 14. **3D core model** added to the configurator, still as a concept.
 15. **Flat faceted star** added as a second star type, together with a choice of hanging point. See [flat star](flat-star.md).
 16. **Core rebuilt.** Clips on the thin spike wall and core halves printed as one part were rejected, as were magnets. The new concept uses spikes with a solid flange, flat socket plates with spring clips, and cable ties (ball) or shells with screws (flat star). The default went back to **14 spikes hung at a tip**; 16 spikes stay available. See the [current design](design.md).
+17. **Glue instead of cable ties** on the ball star. Printed clamps hold the numbered plates while the glue sets, and one screwed service plate keeps the electronics reachable.

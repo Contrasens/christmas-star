@@ -27,7 +27,9 @@ The default is the **14-spike star hung at a tip**. The 16-spike star stays avai
 | Core | 18.3 cm wide, 15.1 cm tall | 17.3 cm wide, 27.6 cm tall |
 | Hangs from | printed tube through the top spike | cord between the spikes |
 | LEDs | 15 (two at the top) | 16 |
-| Cable ties in the core | 36 | 24 |
+| Glued edges in the core | 31 | 21 |
+| Glue clamps, reused | 12 | 8 |
+| Service plate, screwed | number 2 | number 1 |
 | PETG, with 10 % spare | about 680 g | about 880 g |
 | Print time | about 16 h | about 21 h |
 
@@ -40,12 +42,14 @@ The configurator's Core section shows all of this in 3D, and it generates the ma
 - **Spikes:** vase mode with 3 mm of solid bottom layers. These layers form a stiff flange with a large opening for the light, and a single wall rises above it.
 - **Socket plates:** one flat plate per spike, 5 mm thick, printed in white with the clips up.
 - **Click joint:** one spring clip per side of the plate hooks 0.8 mm over the flange, not over the thin wall. The calculated pull-off force is about 20 N; it has not been tested. A straight pull at the base takes the spike off.
-- **Core:** the plates have bevelled edges that set the angles. One cable tie holds each shared edge. There are no screws and no large core halves to print.
-- **LEDs:** fixed on the plates while they lie flat on the table, shining straight into the spikes.
+- **Core:** the plates have bevelled edges that set the angles. The edges are glued with thin superglue. While the glue sets, small printed clamps sit in notches in the middle of each edge; they come off afterwards and are reused.
+- **Service plate:** one plate is never glued. Three M3 x 10 screws with nuts hold it, so the controller and the wiring stay reachable.
+- **Numbers:** every plate carries its own number and, at each edge, the number of its neighbour. The 3D view, parts list, position maps and assembly guide use the same numbers.
+- **LEDs:** on the outside of the plates, under the spikes, shining straight into them.
 - **Hanging at a tip:** a printed tube with a collar that rests behind plate 1. The cord ties to the tube tip, and the power cable runs inside the tube.
 - **Hanging between tips:** a cord with a printed button inside the core.
 
-In PrusaSlicer, sample spikes came out with a single wall above the flange, and sample plates and spikes needed no supports.
+In PrusaSlicer, sample spikes came out with a single wall above the flange, and sample plates, spikes and the glue clamp needed no supports.
 
 ## Small stars
 
@@ -57,7 +61,7 @@ In PrusaSlicer, sample spikes came out with a single wall above the flange, and 
 - Grip and feel of the click joint, and whether the clips survive repeated use.
 - Light may be much brighter at the base of a spike than at the tip.
 - The thin spike tip in vase mode.
-- Stiffness of the core held by cable ties.
+- Strength of the glued edges, and whether the clamps hold well and come off cleanly.
 
 ## Open points
 
@@ -65,4 +69,5 @@ In PrusaSlicer, sample spikes came out with a single wall above the flange, and 
 - [ ] Confirm nozzle size (0.6 mm assumed)
 - [ ] Create STL files, starting with one spike and one socket plate
 - [ ] Print those two parts; test the click joint and the light
+- [ ] Glue two sample plates with a clamp; test the joint
 - [ ] Create the full STL set
